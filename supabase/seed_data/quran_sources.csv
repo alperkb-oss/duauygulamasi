@@ -1,0 +1,17 @@
+source_id,language_code,language_name,direction,author,source_platform,source_url,license,commercial_use_status,verification_status,publication_approved
+ar,ar,عربي,RTL,Tanzil Project,Tanzil Project,https://tanzil.net/,CC BY 3.0; verbatim only,conditional_verbatim,source_file_checked,False
+ortak,ortak,pronunciation,LTR,Muhammet Abay,QuranExcel,,,pending,pending,False
+tr,tr,Türkçe,LTR,Süleyman Ateş,Quranexcel,,,pending,pending,False
+en,en,English,LTR,Saheeh International,Quranexcel,,,pending,pending,False
+de,de,Deutsch,LTR,Adel Theodor Khoury,Quranexcel,,,pending,pending,False
+fr,fr,Français,LTR,Mohammed Hamidullah,Quranexcel,,,pending,pending,False
+ur,ur,اردو,RTL,Fateh Muhammad Khan Jalandhar,Quranexcel,,,pending,pending,False
+ms,ms,Bahasa Melayu,LTR,Absullah Muhammad Basmeih,Quranexcel,,,pending,pending,False
+tg,tg,Тоҷикӣ,LTR,Abdol Mohammad Ayati,Quranexcel,,,pending,pending,False
+id,id,Bahasa Indonesia,LTR,Indonesian Ministry of Religious Affairs,Quranexcel,,,pending,pending,False
+jv,jv,Basa Jawi,LTR,Kementerian Agama RI,SurahQuran,,,pending,pending,False
+bn,bn,বাংলা,LTR,Zahurul Haque,Quranexcel,,,pending,pending,False
+fa,fa,فارسی,RTL,Rowad Center,Quranenc,,,pending,pending,False
+prs,prs,دری,RTL,Mawlawi Muhammad Anwar Badkhashani,Quranenc,,,pending,pending,False
+ps,ps,پښتو,RTL,Rowad Center,Quranenc,,,pending,pending,False
+pa,pa,ਪੰਜਾਬੀ,LTR,Arif Halim,Quranenc,,,pending,pending,False
