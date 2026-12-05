@@ -22,22 +22,21 @@
 - Manual completion bypass exists so users can correct missed prayers without streak-lock.
 - Stack constrained to JSX + Tailwind + React hooks + lucide-react; no extra UI/icon packages unless needed.
 - Supabase is the active backend data layer; read-only SQL inspection used for audits.
-- Migrations: repo now has **14** migration files (13 original + `20261205120000_quran_schema_reconciliation.sql`, unapplied) vs 13 applied in live DB. The five Quran tables were originally created outside migration history (drift); reconciliation migration written but **not executed**.
+- Repo has 14 migration files (13 applied in live DB) vs 13 applied; Quran tables were created outside migration history (drift); reconciliation migration written but **not executed** (Phase 3J pending).
 - Quran tables (verified, live): `quran_sources` (16 rows), `quran_surahs` (114), `quran_verses` (6,236), `quran_opening_basmala` (112), `quran_translations` (88,872).
-- DB types live in `src/lib/supabase.ts`; Quran table types appended in supabase.ts during reconciliation prep.
-- Known referential gap (confirmed via audit): `quran_translations` has FKs only to `quran_surahs` and `quran_sources(source_id, language_code)` — no FK to `quran_verses`/`quran_opening_basmala`. Deleting/renaming a verse or basmala key orphans translations silently (validation trigger only fires on translation INSERT/UPDATE).
-- Audit gap: the reconciliation migration contains **no explicit REVOKEs** (PUBLIC/anon/authenticated). Live DB is safe via RLS-with-zero-policies (default deny) and no grants to anon/authenticated, but the file itself lacks revokes.
+- DB types live in `src/lib/supabase.ts`; Quran table types appended during reconciliation prep.
+- Known referential gap: `quran_translations` has FKs only to `quran_surahs` and `quran_sources(source_id, language_code)` — no FK to `quran_verses`/`quran_opening_basmala`; deleting verses/basmala keys orphans translations silently.
+- Reconciliation migration now includes explicit `REVOKE ALL PRIVILEGES ... FROM PUBLIC, anon, authenticated` for all five Quran tables (added in Phase 3I, not yet applied). Live DB already safe via RLS-with-zero-policies (default deny).
 - Security posture: RLS enabled with zero policies on Quran tables; privileges held only by `postgres`/`service_role`.
-- Quran row data (~95k records) has no seed migration; **no backup file exists** — only a documented backup/restore procedure (`supabase/seed_data/README.txt`).
-- Audit-confirmed clean scope: only the migration file, `src/lib/supabase.ts`, and `supabase/seed_data/README.txt` changed; no dependency or unrelated app file modifications.
-- Tooling: `dev`, `build`, `preview`, `lint`, `typecheck`; TypeScript typechecking is part of the workflow.
+- Quran row data (~95k records) has no seed migration and **no backup file** — only a documented backup/restore procedure (`supabase/seed_data/README.txt`).
+- Workflow discipline: phases restrict changes to named files only; no execution, no typecheck/build reruns unless requested.
+- Tooling: `dev`, `build`, `preview`, `lint`, `typecheck`.
 
 ## Open questions & assumptions
 
 - Assumed: priority dashboard ranks plans by missed/stale status (algorithm not yet specified).
 - Unresolved: offline sync, notifications, or prayer-time APIs needed?
 - Unresolved: how Quran tables surface in the UI (reader, verse lookup, translation display?) and whether 88k+ translation rows imply multi-translation selection.
-- Open: whether explicit REVOKE statements should be added to the reconciliation migration before applying.
 - Open: whether to add FK from `quran_translations` to verses/basmala (or soft-key enforcement) to close the orphaning gap.
 - Open: whether the Quran data backfill will become a seed/data migration or a documented restore step.
 - Open: Phase 3J execution of the pending reconciliation migration.
