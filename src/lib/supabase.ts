@@ -122,3 +122,64 @@ export type PlanDetailWithPrayer = PlanDetail & {
 export type PlanDetailWithProgress = PlanDetailWithPrayer & {
   user_daily_progress: UserDailyProgress[];
 };
+
+export type QuranDirection = 'LTR' | 'RTL';
+
+export type QuranLanguageCode =
+  | 'tr'
+  | 'en'
+  | 'de'
+  | 'fr'
+  | 'bn'
+  | 'jv'
+  | 'prs'
+  | 'id'
+  | 'fa'
+  | 'ms'
+  | 'pa'
+  | 'ps'
+  | 'tg'
+  | 'ur';
+
+export type QuranSource = {
+  source_id: string;
+  language_code: string;
+  language_name: string;
+  direction: QuranDirection;
+  author: string | null;
+  source_platform: string | null;
+  source_url: string | null;
+  license: string | null;
+  commercial_use_status: string | null;
+  verification_status: string | null;
+  publication_approved: boolean;
+};
+
+export type QuranSurah = {
+  surah_number: number;
+  name_ar: string;
+  name_latin: string;
+  verse_count: number;
+  has_opening_basmala: boolean;
+};
+
+export type QuranVerse = {
+  surah_number: number;
+  ayah_number: number;
+  arabic_text: string;
+  pronunciation: string;
+  has_embedded_basmala: boolean;
+};
+
+export type QuranOpeningBasmala = {
+  surah_number: number;
+  pronunciation: string;
+};
+
+export type QuranTranslation = {
+  surah_number: number;
+  ayah_number: number;
+  language_code: QuranLanguageCode;
+  source_id: string;
+  translation_text: string;
+};
