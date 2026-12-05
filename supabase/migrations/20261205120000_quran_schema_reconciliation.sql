@@ -177,8 +177,13 @@ ALTER TABLE public.quran_verses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.quran_opening_basmala ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.quran_translations ENABLE ROW LEVEL SECURITY;
 
--- Deliberately NO policies and NO grants to anon/authenticated.
--- Default deny under RLS: anon and authenticated cannot read or write.
--- Privileges on the live tables are held only by postgres and service_role
--- (implicit owner + Supabase default grant, not re-stated here to avoid
--- widening access).
+REVOKE ALL PRIVILEGES ON TABLE
+public.quran_sources,
+public.quran_surahs,
+public.quran_verses,
+public.quran_opening_basmala,
+public.quran_translations
+FROM PUBLIC, anon, authenticated;
+
+-- Deliberately NO policies. Default deny under RLS: anon and authenticated
+-- cannot read or write.
