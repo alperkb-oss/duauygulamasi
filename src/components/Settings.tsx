@@ -69,7 +69,7 @@ export function Settings({ onBack }: SettingsProps) {
           onClick={onBack}
           className="w-10 h-10 rounded-full bg-emerald-900/60 flex items-center justify-center text-midnight-300 hover:text-gold-400 transition-colors border border-emerald-800/40"
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-5 h-5 rtl:rotate-180" />
         </button>
         <h1 className="text-2xl font-display font-bold text-gold-100">{t('settings.title')}</h1>
       </div>

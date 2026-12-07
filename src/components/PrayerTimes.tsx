@@ -3,7 +3,7 @@ import {
   ChevronLeft, MapPin, Navigation, Map, Clock,
   Sunrise, Sun, Sunset, Moon, CloudSun, RefreshCw, AlertCircle,
 } from 'lucide-react';
-import { useI18n } from '@/lib/i18n';
+import { localeTag, useI18n } from '@/lib/i18n';
 import { usePrayerTimes } from '@/lib/usePrayerTimes';
 import { LocationPicker } from './LocationPicker';
 import type { PrayerId, NextPrayerInfo } from '@/lib/prayerTimesTypes';
@@ -31,10 +31,7 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
   } = usePrayerTimes();
   const [showPicker, setShowPicker] = useState(false);
 
-  const localeMap: Record<string, string> = {
-    tr: 'tr-TR', en: 'en-US', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR',
-  };
-  const locale = localeMap[lang] || 'en-US';
+  const locale = localeTag(lang);
 
   const locationLabel = useMemo(() => {
     if (!location) return '';
@@ -81,7 +78,7 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
           className="w-10 h-10 rounded-full bg-emerald-900/60 flex items-center justify-center text-midnight-300 hover:text-gold-400 transition-colors border border-emerald-800/40"
           aria-label={t('common.back')}
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-5 h-5 rtl:rotate-180" />
         </button>
         <h1 className="text-2xl font-display font-bold text-gold-100">{t('prayerTimes.title')}</h1>
       </div>

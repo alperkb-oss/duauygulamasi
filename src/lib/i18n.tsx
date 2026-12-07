@@ -49,3 +49,20 @@ export function useI18n(): I18nContextValue {
   if (!ctx) throw new Error('useI18n must be used within I18nProvider');
   return ctx;
 }
+
+// BCP 47 tags for Intl date formatting; falls back safely at runtime.
+const INTL_LOCALES: Record<LanguageCode, string> = {
+  tr: 'tr-TR', en: 'en-US', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR',
+  bn: 'bn-BD', jv: 'jv-ID', prs: 'fa-AF', id: 'id-ID', fa: 'fa-IR',
+  ms: 'ms-MY', pa: 'pa-IN', ps: 'ps-AF', tg: 'tg-TJ', ur: 'ur-PK',
+};
+
+export function localeTag(lang: LanguageCode): string {
+  const tag = INTL_LOCALES[lang];
+  try {
+    Intl.DateTimeFormat.supportedLocalesOf([tag]);
+    return tag;
+  } catch {
+    return 'en-US';
+  }
+}

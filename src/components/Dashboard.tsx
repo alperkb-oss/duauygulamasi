@@ -6,7 +6,7 @@ import { DhikrCounter } from './DhikrCounter';
 import { DailyQuote } from './DailyQuote';
 import { AuthModal } from './AuthModal';
 import { useAuth, isAuthenticated } from '@/lib/auth';
-import { useI18n } from '@/lib/i18n';
+import { localeTag, useI18n } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/translations';
 import {
   ensureDailyProgress,
@@ -199,10 +199,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
       ? Math.min(Math.round((dailyRepetitionsDone / dailyRepetitionsTarget) * 100), 100)
       : 0;
 
-  const localeMap: Record<string, string> = {
-    tr: 'tr-TR', en: 'en-US', ar: 'ar-SA', de: 'de-DE', fr: 'fr-FR',
-  };
-  const locale = localeMap[lang] || 'en-US';
+  const locale = localeTag(lang);
 
   const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih'; color: string }[] = [
     { key: 'nav.myPlans', icon: BookOpen, page: 'plans', color: 'text-gold-400' },

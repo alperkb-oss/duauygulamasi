@@ -1,9 +1,9 @@
 import { Quote } from 'lucide-react';
-import { useI18n } from '@/lib/i18n';
+import { localeTag, useI18n } from '@/lib/i18n';
 
 export function DailyQuote() {
-  const { t } = useI18n();
-  const today = new Date().toLocaleDateString(undefined, {
+  const { t, lang } = useI18n();
+  const today = new Date().toLocaleDateString(localeTag(lang), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

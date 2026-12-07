@@ -1,4 +1,18 @@
-export type LanguageCode = 'tr' | 'en' | 'ar' | 'de' | 'fr';
+import bn from './locales/bn';
+import jv from './locales/jv';
+import id from './locales/id';
+import ms from './locales/ms';
+import tg from './locales/tg';
+import pa from './locales/pa';
+import fa from './locales/fa';
+import prs from './locales/prs';
+import ps from './locales/ps';
+import ur from './locales/ur';
+
+export type LanguageCode =
+  | 'tr' | 'en' | 'ar' | 'de' | 'fr'
+  | 'bn' | 'jv' | 'prs' | 'id' | 'fa'
+  | 'ms' | 'pa' | 'ps' | 'tg' | 'ur';
 
 export const LANGUAGES: { code: LanguageCode; nativeName: string; flag: string }[] = [
   { code: 'tr', nativeName: 'Türkçe', flag: '🇹🇷' },
@@ -6,9 +20,19 @@ export const LANGUAGES: { code: LanguageCode; nativeName: string; flag: string }
   { code: 'ar', nativeName: 'العربية', flag: '🇸🇦' },
   { code: 'de', nativeName: 'Deutsch', flag: '🇩🇪' },
   { code: 'fr', nativeName: 'Français', flag: '🇫🇷' },
+  { code: 'bn', nativeName: 'বাংলা', flag: '🇧🇩' },
+  { code: 'jv', nativeName: 'Basa Jawa', flag: '🇮🇩' },
+  { code: 'prs', nativeName: 'دری', flag: '🇦🇫' },
+  { code: 'id', nativeName: 'Bahasa Indonesia', flag: '🇮🇩' },
+  { code: 'fa', nativeName: 'فارسی', flag: '🇮🇷' },
+  { code: 'ms', nativeName: 'Bahasa Melayu', flag: '🇲🇾' },
+  { code: 'pa', nativeName: 'ਪੰਜਾਬੀ', flag: '🇮🇳' },
+  { code: 'ps', nativeName: 'پښتو', flag: '🇦🇫' },
+  { code: 'tg', nativeName: 'Тоҷикӣ', flag: '🇹🇯' },
+  { code: 'ur', nativeName: 'اردو', flag: '🇵🇰' },
 ];
 
-export const RTL_LANGUAGES: LanguageCode[] = ['ar'];
+export const RTL_LANGUAGES: LanguageCode[] = ['ar', 'prs', 'fa', 'ps', 'ur'];
 
 export type TranslationKey =
   | 'appName'
@@ -244,7 +268,7 @@ export type TranslationKey =
   | 'home.repetitionsCompleted'
   | 'counter.errorUpdate';
 
-type TranslationDict = Record<TranslationKey, string>;
+export type TranslationDict = Record<TranslationKey, string>;
 
 const tr: TranslationDict = {
   'appName': 'Dua ve Zikir Takip',
@@ -1411,7 +1435,10 @@ const fr: TranslationDict = {
   'prayerTimes.confirm': 'Confirmer',
 };
 
-export const translations: Record<LanguageCode, TranslationDict> = { tr, en, ar, de, fr };
+export const translations: Record<LanguageCode, TranslationDict> = {
+  tr, en, ar, de, fr,
+  bn, jv, prs, id, fa, ms, pa, ps, tg, ur,
+};
 
 export function detectLanguage(): LanguageCode {
   const stored = localStorage.getItem('app-language') as LanguageCode | null;
