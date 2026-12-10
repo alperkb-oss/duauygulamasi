@@ -24,6 +24,12 @@ export default {
           gold: 'rgb(var(--natural-gold) / <alpha-value>)',
           error: 'rgb(var(--natural-error) / <alpha-value>)',
           'error-surface': 'rgb(var(--natural-error-surface) / <alpha-value>)',
+          'surface-quran': 'rgb(var(--natural-surface-quran) / <alpha-value>)',
+          'surface-tasbih': 'rgb(var(--natural-surface-tasbih) / <alpha-value>)',
+          'surface-qibla': 'rgb(var(--natural-surface-qibla) / <alpha-value>)',
+          'surface-library': 'rgb(var(--natural-surface-library) / <alpha-value>)',
+          'surface-plans': 'rgb(var(--natural-surface-plans) / <alpha-value>)',
+          'surface-stories': 'rgb(var(--natural-surface-stories) / <alpha-value>)',
         },
         midnight: {
           50: '#f8f6ef',

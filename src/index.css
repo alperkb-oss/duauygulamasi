@@ -20,6 +20,12 @@
   --natural-gold: 181 160 82;
   --natural-error: 158 64 53;
   --natural-error-surface: 255 240 235;
+  --natural-surface-quran: 240 227 206;
+  --natural-surface-tasbih: 220 236 229;
+  --natural-surface-qibla: 223 234 243;
+  --natural-surface-library: 241 233 217;
+  --natural-surface-plans: 224 233 216;
+  --natural-surface-stories: 235 227 240;
 }
 
 * {
@@ -57,7 +63,7 @@ body {
 @layer components {
   .glass-card {
     @apply rounded-2xl border border-natural-border/90 bg-natural-ivory/90 backdrop-blur-xl;
-    box-shadow: 0 4px 24px rgb(var(--natural-ink) / 0.06), inset 0 1px 0 rgb(var(--natural-ivory) / 0.8);
+    box-shadow: 0 2px 12px rgb(var(--natural-ink) / 0.05);
   }
 
   .gold-text {

@@ -3,7 +3,6 @@ import { Sun, Moon, ChevronRight, Calendar, Sparkles, TrendingUp, Settings as Se
 import { supabase } from '@/lib/supabase';
 import type { ReadingPlan, PlanDetailWithProgress, UserDailyProgress } from '@/lib/supabase';
 import { DhikrCounter } from './DhikrCounter';
-import { DailyQuote } from './DailyQuote';
 import { AuthModal } from './AuthModal';
 import { useAuth, isAuthenticated } from '@/lib/auth';
 import { localeTag, useI18n } from '@/lib/i18n';
@@ -201,11 +200,11 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
   const locale = localeTag(lang);
 
-  const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih'; color: string }[] = [
-    { key: 'nav.myPlans', icon: BookOpen, page: 'plans', color: 'text-gold-400' },
-    { key: 'nav.prayerLibrary', icon: LibraryIcon, page: 'library', color: 'text-emerald2-400' },
-    { key: 'nav.prayerTimes', icon: Clock, page: 'prayer-times', color: 'text-gold-300' },
-    { key: 'nav.tasbihCounter', icon: CircleDot, page: 'tasbih', color: 'text-emerald2-400' },
+  const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih'; bg: string; iconColor: string }[] = [
+    { key: 'nav.myPlans', icon: BookOpen, page: 'plans', bg: 'bg-natural-surface-plans', iconColor: 'text-natural-teal' },
+    { key: 'nav.prayerLibrary', icon: LibraryIcon, page: 'library', bg: 'bg-natural-surface-library', iconColor: 'text-natural-teal' },
+    { key: 'nav.prayerTimes', icon: Clock, page: 'prayer-times', bg: 'bg-natural-surface-qibla', iconColor: 'text-natural-teal' },
+    { key: 'nav.tasbihCounter', icon: CircleDot, page: 'tasbih', bg: 'bg-natural-surface-tasbih', iconColor: 'text-natural-teal' },
   ];
 
   if (loading || authState.status === 'loading') {
@@ -227,7 +226,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           <img
             src="/wird_logo.png"
             alt="wird"
-            className="mt-2 h-14 w-14 rounded-2xl object-cover shadow-lg shadow-teal-950/20"
+            className="mt-2 h-20 w-20 rounded-2xl object-cover shadow-sm"
           />
         </div>
         <button
@@ -240,23 +239,24 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
       {/* Quick navigation cards */}
       <div>
-        <h2 className="text-sm font-semibold text-midnight-200 mb-3 px-1">{t('home.quickActions')}</h2>
+        <h2 className="text-sm font-semibold text-natural-secondary mb-3 px-1">{t('home.quickActions')}</h2>
         <div className="grid grid-cols-2 gap-3">
-          {navCards.map(({ key, icon: Icon, page, color }) => (
+          {navCards.map(({ key, icon: Icon, page, bg, iconColor }) => (
             <button
               key={key}
               onClick={() => onNavigate(page)}
-              className="glass-card p-4 flex flex-col items-start gap-2 active:scale-95 transition-transform"
+              className={`rounded-2xl border border-natural-border/70 ${bg} p-4 flex flex-col items-start gap-2.5 active:scale-95 transition-transform`}
             >
-              <Icon className={`w-6 h-6 ${color}`} />
-              <span className="text-sm font-medium text-midnight-100 text-start">{t(key)}</span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-natural-ivory/80 border border-natural-border/60">
+                <Icon className={`h-7 w-7 ${iconColor}`} strokeWidth={1.8} />
+              </span>
+              <span className="text-sm font-medium text-natural-ink text-start">{t(key)}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Daily Quote */}
-      <DailyQuote />
+      {/* Daily quote placeholder hidden until real daily content is available */}
 
       {/* Guest state: show sign-in prompt instead of personal plans/progress */}
       {!isAuthed ? (
