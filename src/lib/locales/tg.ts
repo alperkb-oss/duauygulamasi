@@ -1,7 +1,7 @@
 import type { TranslationDict } from '../translations';
 
 const tg: TranslationDict = {
-  'appName': 'Худови дуо ва зикр',
+  'appName': 'wird',
   'tab.home': 'Асосӣ',
   'tab.plans': 'Нақшаҳои ман',
   'tab.library': 'Китобхонаи дуо',

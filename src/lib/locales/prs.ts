@@ -2,7 +2,7 @@ import type { TranslationDict } from '../translations';
 
 // Dari (prs) — distinct from Persian (fa): Afghan vocabulary and orthography.
 const prs: TranslationDict = {
-  'appName': 'پیگیر دعا و ذکر',
+  'appName': 'wird',
   'tab.home': 'خانه',
   'tab.plans': 'پلان‌های من',
   'tab.library': 'کتابخانه دعا',

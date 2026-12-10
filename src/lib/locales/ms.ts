@@ -1,7 +1,7 @@
 import type { TranslationDict } from '../translations';
 
 const ms: TranslationDict = {
-  'appName': 'Penjejak Dua & Zikir',
+  'appName': 'wird',
   'tab.home': 'Laman Utama',
   'tab.plans': 'Rancangan Saya',
   'tab.library': 'Perpustakaan Dua',

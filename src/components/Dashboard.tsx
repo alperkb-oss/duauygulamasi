@@ -224,9 +224,11 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           <p className="text-xs text-midnight-400 uppercase tracking-wider font-medium">
             {new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
-          <h1 className="text-2xl font-display font-bold text-gold-100 mt-1">
-            {t('appName')}
-          </h1>
+          <img
+            src="/wird_logo.png"
+            alt="wird"
+            className="mt-2 h-14 w-14 rounded-2xl object-cover shadow-lg shadow-teal-950/20"
+          />
         </div>
         <button
           onClick={() => onNavigate('settings')}

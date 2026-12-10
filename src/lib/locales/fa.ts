@@ -1,7 +1,7 @@
 import type { TranslationDict } from '../translations';
 
 const fa: TranslationDict = {
-  'appName': 'ردیاب دعا و ذکر',
+  'appName': 'wird',
   'tab.home': 'خانه',
   'tab.plans': 'برنامه‌های من',
   'tab.library': 'کتابخانه دعا',

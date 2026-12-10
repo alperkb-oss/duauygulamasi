@@ -271,7 +271,7 @@ export type TranslationKey =
 export type TranslationDict = Record<TranslationKey, string>;
 
 const tr: TranslationDict = {
-  'appName': 'Dua ve Zikir Takip',
+  'appName': 'wird',
   'tab.home': 'Ana Sayfa',
   'tab.plans': 'Planlarım',
   'tab.library': 'Dua Kütüphanesi',
@@ -504,7 +504,7 @@ const tr: TranslationDict = {
 };
 
 const en: TranslationDict = {
-  'appName': 'Prayer & Dhikr Tracker',
+  'appName': 'wird',
   'tab.home': 'Home',
   'tab.plans': 'My Plans',
   'tab.library': 'Prayer Library',
@@ -737,7 +737,7 @@ const en: TranslationDict = {
 };
 
 const ar: TranslationDict = {
-  'appName': 'متتبع الدعاء والذكر',
+  'appName': 'wird',
   'tab.home': 'الرئيسية',
   'tab.plans': 'خططي',
   'tab.library': 'مكتبة الأدعية',
@@ -970,7 +970,7 @@ const ar: TranslationDict = {
 };
 
 const de: TranslationDict = {
-  'appName': 'Gebet & Dhikr Tracker',
+  'appName': 'wird',
   'tab.home': 'Startseite',
   'tab.plans': 'Meine Pläne',
   'tab.library': 'Gebetbibliothek',
@@ -1203,7 +1203,7 @@ const de: TranslationDict = {
 };
 
 const fr: TranslationDict = {
-  'appName': 'Suivi des Prières et Dhikr',
+  'appName': 'wird',
   'tab.home': 'Accueil',
   'tab.plans': 'Mes Plans',
   'tab.library': 'Bibliothèque de Prières',

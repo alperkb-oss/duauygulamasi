@@ -1,7 +1,7 @@
 import type { TranslationDict } from '../translations';
 
 const pa: TranslationDict = {
-  'appName': 'ਦੁਆ ਅਤੇ ਜ਼ਿਕਰ ਟਰੈਕਰ',
+  'appName': 'wird',
   'tab.home': 'ਘਰ',
   'tab.plans': 'ਮੇਰੀਆਂ ਯੋਜਨਾਵਾਂ',
   'tab.library': 'ਦੁਆ ਲਾਇਬਰੇਰੀ',

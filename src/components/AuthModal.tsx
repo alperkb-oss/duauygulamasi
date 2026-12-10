@@ -89,20 +89,20 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
   if (confirmationSent) {
     return (
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/70 backdrop-blur-sm animate-fade-in"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#f5efe4]/70 p-6 backdrop-blur-sm animate-fade-in"
         onClick={handleClose}
       >
         <div
-          className="glass-card max-w-sm w-full p-6 animate-scale-in text-center"
+          className="max-w-sm w-full rounded-3xl border border-[#dfe7dd] bg-[#fffaf0] p-6 text-center shadow-2xl shadow-[#173b35]/20 animate-scale-in"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="w-16 h-16 rounded-full bg-emerald2-500/10 flex items-center justify-center mb-4 border border-emerald2-500/30 mx-auto">
-            <CheckCircle2 className="w-8 h-8 text-emerald2-400" />
+            <CheckCircle2 className="w-8 h-8 text-[#16766d]" />
           </div>
-          <h3 className="text-lg font-display font-bold text-gold-100 mb-2">
+          <h3 className="text-lg font-display font-bold text-[#173b35] mb-2">
             {t('auth.confirmationTitle')}
           </h3>
-          <p className="text-sm text-midnight-300 leading-relaxed mb-6">
+          <p className="text-sm text-[#55706a] leading-relaxed mb-6">
             {t('auth.confirmationDesc')}
           </p>
           <button onClick={handleClose} className="btn-primary w-full">
@@ -115,31 +115,38 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/70 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#f5efe4]/70 p-6 backdrop-blur-sm animate-fade-in"
       onClick={handleClose}
     >
       <div
-        className="glass-card max-w-sm w-full p-6 animate-scale-in"
+        className="max-w-sm w-full rounded-3xl border border-[#dfe7dd] bg-[#fffaf0] p-6 shadow-2xl shadow-[#173b35]/20 animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-5">
-          <h3 className="text-lg font-display font-bold text-gold-100">
-            {mode === 'signin' ? t('auth.signInTitle') : t('auth.signUpTitle')}
-          </h3>
-          <button onClick={handleClose} className="text-midnight-400 hover:text-midnight-200 transition-colors">
+          <div className="flex items-center gap-3">
+            <img
+              src="/wird_logo.png"
+              alt="wird"
+              className="h-12 w-12 rounded-2xl object-cover shadow-md shadow-teal-950/15"
+            />
+            <h3 className="text-lg font-display font-bold text-[#173b35]">
+              {mode === 'signin' ? t('auth.signInTitle') : t('auth.signUpTitle')}
+            </h3>
+          </div>
+          <button onClick={handleClose} className="text-[#55706a] hover:text-[#173b35] transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Mode tabs */}
-        <div className="flex gap-1 mb-5 bg-midnight-900/60 rounded-xl p-1">
+        <div className="flex gap-1 mb-5 rounded-xl bg-[#edf3ed] p-1">
           <button
             onClick={() => switchMode('signin')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-sm font-medium transition-all ${
               mode === 'signin'
                 ? 'bg-gold-400 text-midnight-950'
-                : 'text-midnight-300 hover:text-midnight-100'
+                : 'text-[#55706a] hover:text-[#173b35]'
             }`}
           >
             <LogIn className="w-4 h-4" />
@@ -150,7 +157,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-sm font-medium transition-all ${
               mode === 'signup'
                 ? 'bg-gold-400 text-midnight-950'
-                : 'text-midnight-300 hover:text-midnight-100'
+                : 'text-[#55706a] hover:text-[#173b35]'
             }`}
           >
             <UserPlus className="w-4 h-4" />
@@ -168,7 +175,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t('auth.email')}
-              className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl pl-10 rtl:pl-4 rtl:pr-10 pr-4 py-3 text-sm text-midnight-100 placeholder-midnight-500 focus:outline-none focus:border-gold-400/50 transition-colors"
+              className="w-full rounded-xl border border-[#d5e1d7] bg-[#f7fbf5] pl-10 pr-4 py-3 text-sm text-[#173b35] placeholder-[#8aa19a] transition-colors focus:border-[#16766d] focus:outline-none rtl:pl-4 rtl:pr-10"
               autoComplete="email"
               autoFocus
               onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
@@ -183,7 +190,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t('auth.password')}
-              className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl pl-10 rtl:pl-4 rtl:pr-10 pr-4 py-3 text-sm text-midnight-100 placeholder-midnight-500 focus:outline-none focus:border-gold-400/50 transition-colors"
+              className="w-full rounded-xl border border-[#d5e1d7] bg-[#f7fbf5] pl-10 pr-4 py-3 text-sm text-[#173b35] placeholder-[#8aa19a] transition-colors focus:border-[#16766d] focus:outline-none rtl:pl-4 rtl:pr-10"
               autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
               onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
             />
@@ -198,7 +205,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder={t('auth.confirmPassword')}
-                className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl pl-10 rtl:pl-4 rtl:pr-10 pr-4 py-3 text-sm text-midnight-100 placeholder-midnight-500 focus:outline-none focus:border-gold-400/50 transition-colors"
+                className="w-full rounded-xl border border-[#d5e1d7] bg-[#f7fbf5] pl-10 pr-4 py-3 text-sm text-[#173b35] placeholder-[#8aa19a] transition-colors focus:border-[#16766d] focus:outline-none rtl:pl-4 rtl:pr-10"
                 autoComplete="new-password"
                 onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
               />
@@ -207,7 +214,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
 
           {/* Error message */}
           {errorKey && (
-            <p className="text-sm text-red-400 bg-red-900/20 border border-red-900/30 rounded-lg px-3 py-2">
+            <p className="rounded-lg border border-[#e7b8ad] bg-[#fff0eb] px-3 py-2 text-sm text-[#9e4035]">
               {t(errorKey)}
             </p>
           )}
@@ -219,7 +226,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
-              <div className="w-5 h-5 border-2 border-midnight-900/30 border-t-midnight-900 rounded-full animate-spin" />
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#173b35]/30 border-t-[#173b35]" />
             ) : (
               <>
                 {mode === 'signin' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
@@ -230,11 +237,11 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
         </div>
 
         {/* Switch mode link */}
-        <p className="text-center text-xs text-midnight-400 mt-4">
+        <p className="mt-4 text-center text-xs text-[#55706a]">
           {mode === 'signin' ? t('auth.noAccount') : t('auth.haveAccount')}{' '}
           <button
             onClick={() => switchMode(mode === 'signin' ? 'signup' : 'signin')}
-            className="text-gold-400 hover:text-gold-300 font-medium transition-colors"
+            className="font-medium text-[#16766d] transition-colors hover:text-[#0f5b54]"
           >
             {mode === 'signin' ? t('auth.signUp') : t('auth.signIn')}
           </button>
