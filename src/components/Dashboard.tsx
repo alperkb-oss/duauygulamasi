@@ -3,6 +3,7 @@ import { Sun, Moon, ChevronRight, Calendar, Sparkles, TrendingUp, Settings as Se
 import { supabase } from '@/lib/supabase';
 import type { ReadingPlan, PlanDetailWithProgress, UserDailyProgress } from '@/lib/supabase';
 import { DhikrCounter } from './DhikrCounter';
+import { PrayerTimesSummary } from './PrayerTimesSummary';
 import { AuthModal } from './AuthModal';
 import { useAuth, isAuthenticated } from '@/lib/auth';
 import { localeTag, useI18n } from '@/lib/i18n';
@@ -236,6 +237,9 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           <SettingsIcon className="w-5 h-5" />
         </button>
       </div>
+
+      {/* Prayer-time summary (opens Prayer Times screen) */}
+      <PrayerTimesSummary onOpen={() => onNavigate('prayer-times')} />
 
       {/* Quick navigation cards */}
       <div>
