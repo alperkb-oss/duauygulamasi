@@ -11,49 +11,48 @@
 ## Brand personality & voice
 
 - Spiritual, calm, respectful; UI fully localized with native language names in the selector.
-- Brand identity per Phase 3J.1: lowercase "wird" everywhere; supplied logo asset is authoritative — never redrawn, recolored, or recreated; original teal background preserved within the logo itself.
-- Voice direction: exclusively light, peaceful, pastel aesthetics; warm ivory/natural cream surfaces; no dark mode anywhere in newly branded or themed areas.
+- Lowercase "wird" everywhere; supplied logo asset is authoritative — never redrawn, recolored, or recreated; must stay unchanged in every theme.
+- Voice direction: exclusively light, peaceful, pastel aesthetics; warm ivory/cream surfaces; dark mode explicitly out of scope (no dark mode or system dark switching).
 
 ## Visual design & UX direction
 
-- **Natural theme (Phase 3J.2, applied globally)**: light pastel design system replaced the dark theme app-wide. Approved palette tokens as CSS variables + `natural` scale in Tailwind config: bg #F8F6EF, sage #E8EFE5, mint #E4F0EC, sand #F3EBDD, sky #EDF1F5, ivory #FFFDF8, teal accent #176E65, text #344A43, secondary #526B5D, border #E0E5DC, muted gold #B5A052.
-- **Quick-access surface tokens (Phase 3J.3)**: Quran #F0E3CE, Tasbih #DCECE5, Qibla Finder #DFEAF3, Prayer Library #F1E9D9, Reading Plans #E0E9D8, Quran Stories #EBE3F0 — centralized tokens (stylesheet + Tailwind config), not hardcoded in components.
-- **Prayer-time summary card (Phase 3J.3 completion)**: compact pastel sage card between dashboard header and Quick Access; shows location label, next prayer name/time, all six daily entries (incl. sunrise) in a 3-column grid; next prayer highlighted with teal text + brighter ivory tile; card tap opens existing Prayer Times screen. User approved dashboard visual changes; do not redesign approved cards, logo size, spacing, or plan sections.
-- Dashboard quick-access cards use distinct pastel backgrounds (never identical ivory); icons ~28px in small ivory badges; hierarchy: logo header → prayer summary → quick-access band → daily plan/progress, each with section labels.
-- Daily quote placeholder hidden on dashboard (component kept intact, no translation keys removed); no unfinished features or fabricated content shown anywhere.
-- Token architecture prepared for future light themes (default: Natural); no theme selector implemented.
-- Existing color class names re-pointed to light values (role-aware mapping where names were "inverted"); built-in `emerald` scale also remapped pastel. Avoid hardcoded colors in components.
-- Surface semantics: Quran/reading → ivory/sand; dhikr/tasbih → soft mint; plans/progress → sage; prayer times/location → sky blue.
-- Teal reserved for icons, selected states, links, small accents; compact primary buttons may use solid teal for accessibility. Tasbih pulse animation glows soft teal; count digits plain ink.
-- Style rules: soft rounded corners, subtle borders, minimal shadows, no neon/strong gradients; warm ivory over pure white; visible keyboard focus states; WCAG AA contrast on every pastel surface. Dark overlays → translucent warm ink veil.
-- Amiri font covers Arabic-script languages via `html[dir='rtl']`; Inter covers Latin/Cyrillic; bn/pa use system fallbacks. Arabic religious text stays RTL regardless of UI language; logical CSS properties prevent clipping.
-- RTL: five RTL languages (ar, prs, fa, ps, ur); `document.documentElement.dir` toggles; back-chevrons flip via Tailwind `rtl:rotate-180`.
-- Brand assets: original `public/wird_logo.png` (2000×2000, untouched); derived `icon-192.png`, `icon-512.png`.
+- **Six selectable light pastel themes (Phase 3J.4, default Natural)**, exact approved IDs/values:
+  - Natural (bg #F8F6EF, surface #E8EFE5, accent #176E65, Plans #E0E9D8, Library #F1E9D9, Prayer #DFEAF3, Tasbih #DCECE5)
+  - Earth (#FAF5EC / #EDE1CF / #806447 / #E6DCC8 / #F1E2CE / #E9DFD4 / #E1E5D6)
+  - Sky (#F3F7FA / #E0EAF1 / #416D86 / #DDE8EF / #E9EDF4 / #D4E4EF / #DDECE9)
+  - Sage (#F2F6EF / #DCE9D8 / #496E50 / #D8E6D3 / #E9E9D9 / #DFE9E4 / #D2E6DB)
+  - Lavender (#F7F4FA / #EAE2F1 / #75618D / #E5DDF0 / #F0E3E8 / #E0E5F2 / #E6E8F0)
+  - Sunlight (#FFF9EC / #F3E6C7 / #876B32 / #F2E5C8 / #F5E0CB / #EEEBDD / #E5EBD5)
+- Turkish theme names: Doğal, Toprak, Gökyüzü, Adaçayı, Lavanta, Gün Işığı; translated in all 15 locales.
+- Architecture: one centralized token set as CSS variables; each theme redefines full token block (bg, sage/mint/sand/sky/ivory, accent, ink/secondary/muted, border, gold, derived Quran/Qibla/Quran Stories/Tasbih/Plans/Library surfaces) in single stylesheet blocks; Tailwind config and legacy aliases (midnight, gold, emerald2, teal2, built-in emerald scale) repointed to variables — no per-theme components or stylesheets, no hardcoded colors in components.
+- Applied via `data-theme` attribute on root; instant switch without reload; persisted locally (no DB write); falls back to Natural on invalid stored value; anti-flash boot script runs before app render.
+- Approved dashboard design (Phase 3J.3) preserved — do not redesign approved cards, logo size, spacing, or plan sections. Quick-access cards keep distinct pastel backgrounds; hierarchy: logo header → prayer summary → quick-access band → daily plan/progress.
+- State colors (success/error/warning/disabled/focus) semantically distinct from decorative theme colors; selected indicator uses check + ring, not color alone.
+- Style rules: soft rounded corners, subtle borders, minimal shadows, no neon/strong gradients; warm ivory over pure white; visible keyboard focus states; WCAG AA contrast (4.5:1 normal text, 3:1 large/UI); dark overlays → translucent warm ink veil.
+- Contrast tuning: per-theme softer accent tones for hover/secondary where main accent too dark on pastel; body inks ~8:1+, secondary ≥4.5:1 (computed from palette, not browser-measured).
+- Surface semantics: Quran/reading → ivory/sand; dhikr/tasbih → soft mint; plans/progress → sage; prayer times/location → sky blue. Teal-family accents reserved for icons, selected states, links.
+- Amiri for Arabic-script languages via `html[dir='rtl']`; Inter for Latin/Cyrillic; bn/pa system fallbacks. Arabic religious text stays RTL; logical CSS properties. Five RTL languages (ar, prs, fa, ps, ur); back-chevrons flip via Tailwind `rtl:rotate-180`.
+- Brand assets: original `public/wird_logo.png` (2000×2000, untouched); derived icon-192/512.png.
 - Lucide icons, Tailwind classes, `@/` path alias.
 
 ## Decisions, constraints & rationale
 
-- Single i18n system: `I18nProvider` (lang/setLang/t/isRTL), `'app-language'` localStorage, `detectLanguage()`; 230 keys × 15 locales with type-enforced parity; 2 pre-existing harmless duplicate keys in `TranslationKey` union.
-- Locale dictionaries: tr/en/ar/de/fr in `src/lib/translations.ts`; other 10 in `src/lib/locales/`. Locale-aware dates via shared `localeTag()` helper in `src/lib/i18n.tsx`.
-- Stack: React 18 + Vite 5 + TypeScript, JSX + Tailwind + lucide-react only; Supabase backend.
-- Phase 3J.3 completion: prayer-time summary card added, consuming the existing prayer-time hook (same calculation, location preferences, cache, next-prayer computation). No new translation keys needed — all strings reused. Grid uses truncate + logical alignment for narrow screens/RTL.
-- Location label rule: saved city+country shown; "current location" for auto mode; existing "no location selected" text when unset — **never fabricate a location name**. Reverse geocoding deferred to Phase 3J.5.
-- Countdown: existing logic has no live-ticking countdown; implementation deferred to Phase 3J.5 per instruction.
-- Phase 3J.1–3J.2 complete: branding applied; global light pastel Natural theme with central token layer; dark one-offs converted app-wide.
-- Standing restrictions honored: no DB/Supabase/migration/RLS changes, no auth/counter/plan/progress/prayer-time calculation/business logic/service-worker changes, no home page redesign, no nav item changes, no religious content or localization architecture changes. No deploy/publish; stop after phase completion.
-- DB state (as of Phase 3I): 14 migration files vs 13 applied; Quran tables created outside migration history; reconciliation migration (incl. REVOKE ALL on five Quran tables) written but **not executed**.
-- Quran tables live: `quran_sources` (16), `quran_surahs` (114), `quran_verses` (6,236), `quran_opening_basmala` (112), `quran_translations` (88,872); ~95,350 rows have no seed migration or backup (restore documented in `supabase/seed_data/README.txt`).
-- Known gap: `quran_translations` lacks FK to verses/basmala; RLS enabled with zero policies (default deny).
-- Workflow discipline: phases restrict changes to named files; no DB writes, no migration application, no auto-advancing phases.
-- Tooling: `dev`, `build`, `preview`, `lint`, `typecheck` — typecheck + build pass after 3J.3 completion (pre-existing >500 kB chunk + Browserslist warnings).
+- Single i18n system: `I18nProvider` (lang/setLang/t/isRTL), `'app-language'` localStorage, `detectLanguage()`; 15 locales with type-enforced parity; 2 pre-existing harmless duplicate keys. Locale dictionaries: tr/en/ar/de/fr in `src/lib/translations.ts`, other 10 in `src/lib/locales/`. Shared `localeTag()` in `src/lib/i18n.tsx`.
+- Phase 3J.4 added 7 translation keys (Appearance label + description + 6 theme names) to all 15 dictionaries with full parity; theme names defined in Turkish spec.
+- Stack: React 18 + Vite 5 + TypeScript, JSX + Tailwind + lucide-react only; Supabase backend. Theme system uses only CSS variables + Tailwind config + small registry/boot script; no new dependencies.
+- Theme behavior contract: Natural default, local persistence only, no reload, anti-flash, Natural fallback, guest-access restrictions preserved, no DB write.
+- Phase 3J.3 complete: prayer-time summary card (sage, 3-col six-entry grid, next-prayer highlight, tap to Prayer Times) reusing existing prayer-time hook; no fabricated location names ever shown.
+- Standing restrictions honored: no DB/Supabase/migration/RLS changes, no auth/counter/plan/progress/prayer-calc/business logic/service-worker changes, no dashboard redesign, no nav/route changes, no religious content changes, no countdown/reverse geocoding (deferred to Phase 3J.5), no deploy.
+- DB state (as of Phase 3I): 14 migration files vs 13 applied; Quran tables created outside migration history; reconciliation migration (incl. REVOKE ALL on five Quran tables) written but not executed. Quran tables: sources 16, surahs 114, verses 6,236, basmala 112, translations 88,872; ~95,350 rows lack seed migration/backup (restore in `supabase/seed_data/README.txt`). `quran_translations` lacks FK; RLS enabled with zero policies.
+- Workflow discipline: phases restrict changes to named files; no DB writes or auto-advancing phases.
+- Tooling: `dev`, `build`, `preview`, `lint`, `typecheck` — typecheck + build pass after 3J.4; pre-existing >500 kB chunk + Browserslist warnings remain. Legacy alias audit: no hardcoded dark hexes remain outside the untouched logo asset.
 
 ## Open questions & assumptions
 
 - Assumed: priority dashboard ranks plans by missed/stale status (algorithm unspecified).
 - Unresolved: offline sync, notifications, or prayer-time APIs needed?
 - Unresolved: how Quran tables surface in UI (reader deferred); multi-translation selection implied by 88k+ rows?
-- Open: FK from `quran_translations` to verses/basmala; Quran data backfill as seed migration vs documented restore step.
-- Open: Phase 3J.4/3K scope (next phases include 3J.5: reverse geocoding + prayer countdown); pending reconciliation migration still unexecuted.
-- Open: visual verification of prayer-time summary card (six-tile grid readability on narrow screens, RTL rendering esp. ar/ur, sage contrast, tap-to-navigate) — no browser in env; typecheck + build only. User should verify in Preview.
-- Open: future light themes beyond Natural — token architecture ready, selector not yet requested.
+- Open: FK from `quran_translations` to verses/basmala; Quran data backfill as seed migration vs documented restore.
+- Open: pending reconciliation migration still unexecuted; Phase 3J.5 scope (reverse geocoding + prayer countdown) pending.
+- Open: runtime visual verification of all six themes (Settings preview grid, RTL rendering esp. ar/ur, per-theme pastel contrast, anti-flash behavior) — no browser in env; typecheck + build only. User should verify in Preview.
 - Open: when real daily content becomes available, reintroduce the hidden DailyQuote component.
