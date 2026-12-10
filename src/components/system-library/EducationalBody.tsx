@@ -58,7 +58,7 @@ function EducationTable({ rows }: { rows: EducationalRow[] }) {
 
   return (
     <div className="overflow-x-auto rounded-xl border border-emerald-800/40">
-      <table className="w-full text-left text-xs">
+      <table className="w-full text-start text-xs">
         <tbody>
           {rows.map((row, rowIndex) => (
             <tr key={rowIndex} className="border-t border-emerald-800/30 first:border-t-0">

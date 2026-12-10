@@ -74,7 +74,7 @@ function PrayerEntryItem({
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      className="glass-card group w-full p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-400/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+      className="glass-card group w-full p-4 text-start transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-400/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-1">

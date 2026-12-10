@@ -127,7 +127,7 @@ export function Settings({ onBack }: SettingsProps) {
         >
           <div className="flex items-center gap-3">
             <Sparkles className="w-5 h-5 text-gold-400" />
-            <div className="text-left">
+            <div className="text-start">
               <span className={`text-sm font-medium block ${methodMode === 'auto' ? 'text-gold-100' : 'text-midnight-200'}`}>
                 {t('prayerTimes.methodAuto')}
               </span>
@@ -155,7 +155,7 @@ export function Settings({ onBack }: SettingsProps) {
                     : 'bg-emerald-950/30 border border-emerald-800/30 hover:border-emerald-700/50'
                 }`}
               >
-                <span className={`text-sm font-medium text-left ${active ? 'text-gold-100' : 'text-midnight-200'}`}>
+                <span className={`text-sm font-medium text-start ${active ? 'text-gold-100' : 'text-midnight-200'}`}>
                   {t(method.labelKey as TranslationKey)}
                 </span>
                 {active && <Check className="w-5 h-5 text-gold-400" />}

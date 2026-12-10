@@ -246,7 +246,7 @@ export function Plans() {
             <div key={plan.id} className="glass-card overflow-hidden">
               <button
                 onClick={() => setExpandedPlanId(isExpanded ? null : plan.id)}
-                className="w-full flex items-center justify-between p-4 text-left"
+                className="w-full flex items-center justify-between p-4 text-start"
               >
                 <div className="flex items-center gap-3">
                   <div
@@ -442,7 +442,7 @@ function AddPrayerModal({
               <button
                 key={prayer.id}
                 onClick={() => onAdd(prayer)}
-                className="w-full flex items-center justify-between bg-midnight-700/30 rounded-xl p-3 hover:bg-midnight-700/50 transition-colors text-left"
+                className="w-full flex items-center justify-between bg-midnight-700/30 rounded-xl p-3 hover:bg-midnight-700/50 transition-colors text-start"
               >
                 <div className="flex-1 min-w-0">
                   <h4 className="text-sm font-medium text-midnight-100 truncate">{prayer.name}</h4>

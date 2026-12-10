@@ -247,7 +247,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
               className="glass-card p-4 flex flex-col items-start gap-2 active:scale-95 transition-transform"
             >
               <Icon className={`w-6 h-6 ${color}`} />
-              <span className="text-sm font-medium text-midnight-100 text-left">{t(key)}</span>
+              <span className="text-sm font-medium text-midnight-100 text-start">{t(key)}</span>
             </button>
           ))}
         </div>
@@ -375,7 +375,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                         setSelectedDetailId(pd.id);
                         setExpandedDetailId(isExpanded ? null : pd.id);
                       }}
-                      className={`w-full flex items-center gap-3 p-4 text-left ${
+                      className={`w-full flex items-center gap-3 p-4 text-start ${
                         fullyDone ? 'opacity-50' : ''
                       }`}
                     >
@@ -522,7 +522,7 @@ function SessionSlot({
   return (
     <button
       onClick={onTap}
-      className={`relative rounded-xl p-3 text-left transition-all active:scale-95 ${
+      className={`relative rounded-xl p-3 text-start transition-all active:scale-95 ${
         completed
           ? 'bg-emerald2-500/10 border border-emerald2-500/30'
           : 'bg-midnight-700/40 border border-midnight-600/30 hover:border-gold-400/30'

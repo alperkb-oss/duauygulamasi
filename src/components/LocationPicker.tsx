@@ -131,7 +131,7 @@ export function LocationPicker({ onSelect, onCancel }: LocationPickerProps) {
             <button
               key={country}
               onClick={() => handleCountrySelect(country)}
-              className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-left bg-emerald-950/30 border border-emerald-800/20 hover:border-gold-400/30 transition-colors active:scale-95"
+              className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-start bg-emerald-950/30 border border-emerald-800/20 hover:border-gold-400/30 transition-colors active:scale-95"
             >
               <span className="text-sm font-medium text-midnight-100">{country}</span>
               <ChevronLeft className="w-4 h-4 text-midnight-500 rtl:rotate-180" />
@@ -143,7 +143,7 @@ export function LocationPicker({ onSelect, onCancel }: LocationPickerProps) {
             <button
               key={city}
               onClick={() => handleCitySelect(city)}
-              className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-left bg-emerald-950/30 border border-emerald-800/20 hover:border-gold-400/30 transition-colors active:scale-95"
+              className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-start bg-emerald-950/30 border border-emerald-800/20 hover:border-gold-400/30 transition-colors active:scale-95"
             >
               <span className="text-sm font-medium text-midnight-100">{city}</span>
               <Check className="w-4 h-4 text-gold-400/50" />
