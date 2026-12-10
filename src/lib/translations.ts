@@ -266,7 +266,15 @@ export type TranslationKey =
   | 'home.errorLoadPlans'
   | 'home.retry'
   | 'home.repetitionsCompleted'
-  | 'counter.errorUpdate';
+  | 'counter.errorUpdate'
+  | 'settings.appearance'
+  | 'settings.appearanceDesc'
+  | 'theme.natural'
+  | 'theme.earth'
+  | 'theme.sky'
+  | 'theme.sage'
+  | 'theme.lavender'
+  | 'theme.sunlight';
 
 export type TranslationDict = Record<TranslationKey, string>;
 
@@ -401,6 +409,14 @@ const tr: TranslationDict = {
   'settings.title': 'Ayarlar',
   'settings.language': 'Dil',
   'settings.languageDesc': 'Uygulama dilini seçin',
+  'settings.appearance': 'Görünüm',
+  'settings.appearanceDesc': 'Tema seçin',
+  'theme.natural': 'Doğal',
+  'theme.earth': 'Toprak',
+  'theme.sky': 'Gökyüzü',
+  'theme.sage': 'Adaçayı',
+  'theme.lavender': 'Lavanta',
+  'theme.sunlight': 'Gün Işığı',
   'prayerTimes.title': 'Namaz Vakitleri',
   'prayerTimes.placeholder': 'Namaz vakitleri yakında burada görünecek.',
   'tasbih.title': 'Tesbihat',
@@ -634,6 +650,14 @@ const en: TranslationDict = {
   'settings.title': 'Settings',
   'settings.language': 'Language',
   'settings.languageDesc': 'Select app language',
+  'settings.appearance': 'Appearance',
+  'settings.appearanceDesc': 'Choose a theme',
+  'theme.natural': 'Natural',
+  'theme.earth': 'Earth',
+  'theme.sky': 'Sky',
+  'theme.sage': 'Sage',
+  'theme.lavender': 'Lavender',
+  'theme.sunlight': 'Sunlight',
   'prayerTimes.title': 'Prayer Times',
   'prayerTimes.placeholder': 'Prayer times will appear here soon.',
   'tasbih.title': 'Tasbih Counter',
@@ -867,6 +891,14 @@ const ar: TranslationDict = {
   'settings.title': 'الإعدادات',
   'settings.language': 'اللغة',
   'settings.languageDesc': 'اختر لغة التطبيق',
+  'settings.appearance': 'المظهر',
+  'settings.appearanceDesc': 'اختر سمة',
+  'theme.natural': 'طبيعي',
+  'theme.earth': 'ترابي',
+  'theme.sky': 'سماوي',
+  'theme.sage': 'مريمية',
+  'theme.lavender': 'خزامى',
+  'theme.sunlight': 'ضوء الشمس',
   'prayerTimes.title': 'مواقيت الصلاة',
   'prayerTimes.placeholder': 'ستظهر مواقيت الصلاة هنا قريباً.',
   'tasbih.title': 'عداد التسبيح',
@@ -1100,6 +1132,14 @@ const de: TranslationDict = {
   'settings.title': 'Einstellungen',
   'settings.language': 'Sprache',
   'settings.languageDesc': 'App-Sprache wählen',
+  'settings.appearance': 'Erscheinungsbild',
+  'settings.appearanceDesc': 'Design wählen',
+  'theme.natural': 'Natur',
+  'theme.earth': 'Erde',
+  'theme.sky': 'Himmel',
+  'theme.sage': 'Salbei',
+  'theme.lavender': 'Lavendel',
+  'theme.sunlight': 'Sonnenlicht',
   'prayerTimes.title': 'Gebetszeiten',
   'prayerTimes.placeholder': 'Gebetszeiten werden hier bald erscheinen.',
   'tasbih.title': 'Tasbih Zähler',
@@ -1333,6 +1373,14 @@ const fr: TranslationDict = {
   'settings.title': 'Paramètres',
   'settings.language': 'Langue',
   'settings.languageDesc': 'Choisir la langue de l\'application',
+  'settings.appearance': 'Apparence',
+  'settings.appearanceDesc': 'Choisir un thème',
+  'theme.natural': 'Naturel',
+  'theme.earth': 'Terre',
+  'theme.sky': 'Ciel',
+  'theme.sage': 'Sauge',
+  'theme.lavender': 'Lavande',
+  'theme.sunlight': 'Lumière du jour',
   'prayerTimes.title': 'Heures de Prière',
   'prayerTimes.placeholder': 'Les heures de prière apparaîtront bientôt ici.',
   'tasbih.title': 'Compteur Tasbih',

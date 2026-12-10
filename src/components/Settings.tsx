@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { ChevronLeft, Globe, Check, Clock, Sparkles, User, LogOut, LogIn } from 'lucide-react';
+import { ChevronLeft, Globe, Check, Clock, Sparkles, User, LogOut, LogIn, Palette } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { LANGUAGES, type LanguageCode, type TranslationKey } from '@/lib/translations';
 import { CALCULATION_METHODS, getMethodById } from '@/lib/prayerTimesTypes';
 import { useAuth, isAuthenticated } from '@/lib/auth';
+import { THEMES, applyTheme, getStoredTheme, storeTheme, type ThemeId } from '@/lib/themes';
 import { AuthModal } from './AuthModal';
 
 type SettingsProps = {
@@ -30,6 +31,7 @@ export function Settings({ onBack }: SettingsProps) {
   const { authState, signOut } = useAuth();
   const [selectedLang, setSelectedLang] = useState<LanguageCode>(lang);
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [theme, setTheme] = useState<ThemeId>(() => getStoredTheme());
   const isAuthed = isAuthenticated(authState);
 
   const [methodMode, setMethodMode] = useState<MethodMode>(() => loadMethodMode());
@@ -38,6 +40,12 @@ export function Settings({ onBack }: SettingsProps) {
   const handleSelect = (code: LanguageCode) => {
     setSelectedLang(code);
     setLang(code);
+  };
+
+  const handleThemeSelect = (id: ThemeId) => {
+    setTheme(id);
+    storeTheme(id);
+    applyTheme(id);
   };
 
   const handleMethodModeChange = (mode: MethodMode) => {
@@ -102,6 +110,51 @@ export function Settings({ onBack }: SettingsProps) {
                   </span>
                 </div>
                 {active && <Check className="w-5 h-5 text-gold-400" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Appearance / Theme section */}
+      <div className="glass-card p-5">
+        <div className="flex items-center gap-2 mb-1">
+          <Palette className="w-4 h-4 text-gold-400" />
+          <h2 className="text-base font-display font-bold text-gold-100">{t('settings.appearance')}</h2>
+        </div>
+        <p className="text-xs text-midnight-400 mb-4">{t('settings.appearanceDesc')}</p>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {THEMES.map(({ id, nameKey, previewBg, previewSurface, previewAccent }) => {
+            const active = theme === id;
+            return (
+              <button
+                key={id}
+                onClick={() => handleThemeSelect(id)}
+                aria-pressed={active}
+                className={`relative rounded-2xl border p-3 text-start transition-all active:scale-95 ${
+                  active
+                    ? 'border-gold-400 ring-1 ring-gold-400'
+                    : 'border-natural-border hover:border-gold-400/50'
+                }`}
+              >
+                <div
+                  className="h-12 w-full rounded-xl border border-black/5"
+                  style={{ background: previewBg }}
+                >
+                  <div className="flex h-full items-end gap-1 p-1.5">
+                    <span className="h-5 flex-1 rounded-md" style={{ background: previewSurface }} />
+                    <span className="h-5 w-5 rounded-full" style={{ background: previewAccent }} />
+                  </div>
+                </div>
+                <span className="mt-2 block text-xs font-medium text-natural-ink">
+                  {t(nameKey as TranslationKey)}
+                </span>
+                {active && (
+                  <span className="absolute top-1.5 end-1.5 flex items-center justify-center rounded-full bg-gold-400 p-0.5">
+                    <Check className="h-3 w-3 text-natural-ivory" strokeWidth={3} />
+                  </span>
+                )}
               </button>
             );
           })}

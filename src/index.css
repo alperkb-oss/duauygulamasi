@@ -6,6 +6,12 @@
 
 :root {
   color-scheme: light;
+
+  /* Shared semantic state colors (theme-independent) */
+  --natural-error: 158 64 53;
+  --natural-error-surface: 255 240 235;
+
+  /* Default theme: Natural */
   --natural-background: 248 246 239;
   --natural-sage: 232 239 229;
   --natural-mint: 228 240 236;
@@ -13,19 +19,128 @@
   --natural-sky: 237 241 245;
   --natural-ivory: 255 253 248;
   --natural-teal: 23 110 101;
+  --natural-accent-soft: 79 145 135;
   --natural-ink: 52 74 67;
   --natural-secondary: 82 107 93;
   --natural-muted: 96 119 106;
   --natural-border: 224 229 220;
   --natural-gold: 181 160 82;
-  --natural-error: 158 64 53;
-  --natural-error-surface: 255 240 235;
   --natural-surface-quran: 240 227 206;
   --natural-surface-tasbih: 220 236 229;
   --natural-surface-qibla: 223 234 243;
   --natural-surface-library: 241 233 217;
   --natural-surface-plans: 224 233 216;
   --natural-surface-stories: 235 227 240;
+}
+
+html[data-theme='earth'] {
+  --natural-background: 250 245 236;
+  --natural-sage: 237 225 207;
+  --natural-mint: 231 235 221;
+  --natural-sand: 242 231 210;
+  --natural-sky: 240 237 226;
+  --natural-ivory: 255 251 244;
+  --natural-teal: 128 100 71;
+  --natural-accent-soft: 160 134 100;
+  --natural-ink: 74 59 42;
+  --natural-secondary: 110 93 73;
+  --natural-muted: 125 110 91;
+  --natural-border: 228 218 198;
+  --natural-gold: 176 141 79;
+  --natural-surface-quran: 240 227 206;
+  --natural-surface-tasbih: 225 229 214;
+  --natural-surface-qibla: 233 223 212;
+  --natural-surface-library: 241 226 206;
+  --natural-surface-plans: 230 220 200;
+  --natural-surface-stories: 235 223 208;
+}
+
+html[data-theme='sky'] {
+  --natural-background: 243 247 250;
+  --natural-sage: 228 238 243;
+  --natural-mint: 226 240 236;
+  --natural-sand: 240 238 230;
+  --natural-sky: 224 234 241;
+  --natural-ivory: 252 254 255;
+  --natural-teal: 65 109 134;
+  --natural-accent-soft: 110 147 168;
+  --natural-ink: 46 67 83;
+  --natural-secondary: 78 107 126;
+  --natural-muted: 94 123 140;
+  --natural-border: 220 228 234;
+  --natural-gold: 168 154 107;
+  --natural-surface-quran: 239 230 214;
+  --natural-surface-tasbih: 221 236 233;
+  --natural-surface-qibla: 212 228 239;
+  --natural-surface-library: 233 237 244;
+  --natural-surface-plans: 221 232 239;
+  --natural-surface-stories: 227 227 240;
+}
+
+html[data-theme='sage'] {
+  --natural-background: 242 246 239;
+  --natural-sage: 220 233 216;
+  --natural-mint: 225 239 231;
+  --natural-sand: 240 235 221;
+  --natural-sky: 229 238 234;
+  --natural-ivory: 251 253 248;
+  --natural-teal: 73 110 80;
+  --natural-accent-soft: 111 146 118;
+  --natural-ink: 49 64 47;
+  --natural-secondary: 84 104 90;
+  --natural-muted: 99 120 102;
+  --natural-border: 217 226 212;
+  --natural-gold: 167 158 92;
+  --natural-surface-quran: 239 229 208;
+  --natural-surface-tasbih: 210 230 219;
+  --natural-surface-qibla: 223 233 228;
+  --natural-surface-library: 233 233 217;
+  --natural-surface-plans: 216 230 211;
+  --natural-surface-stories: 228 232 218;
+}
+
+html[data-theme='lavender'] {
+  --natural-background: 247 244 250;
+  --natural-sage: 234 226 241;
+  --natural-mint: 229 239 240;
+  --natural-sand: 242 236 223;
+  --natural-sky: 228 231 242;
+  --natural-ivory: 254 252 255;
+  --natural-teal: 117 97 141;
+  --natural-accent-soft: 148 130 172;
+  --natural-ink: 66 58 80;
+  --natural-secondary: 101 90 120;
+  --natural-muted: 117 106 135;
+  --natural-border: 226 220 234;
+  --natural-gold: 169 155 122;
+  --natural-surface-quran: 239 228 210;
+  --natural-surface-tasbih: 230 232 240;
+  --natural-surface-qibla: 224 229 242;
+  --natural-surface-library: 240 227 232;
+  --natural-surface-plans: 229 221 240;
+  --natural-surface-stories: 235 227 240;
+}
+
+html[data-theme='sunlight'] {
+  --natural-background: 255 249 236;
+  --natural-sage: 243 230 199;
+  --natural-mint: 234 240 220;
+  --natural-sand: 246 236 214;
+  --natural-sky: 245 239 221;
+  --natural-ivory: 255 253 246;
+  --natural-teal: 135 107 50;
+  --natural-accent-soft: 172 142 78;
+  --natural-ink: 76 61 30;
+  --natural-secondary: 111 92 51;
+  --natural-muted: 126 108 70;
+  --natural-border: 239 227 200;
+  --natural-gold: 181 160 82;
+  --natural-surface-quran: 242 228 200;
+  --natural-surface-tasbih: 229 235 213;
+  --natural-surface-qibla: 238 235 221;
+  --natural-surface-library: 245 224 203;
+  --natural-surface-plans: 242 229 200;
+  --natural-surface-stories: 240 227 216;
 }
 
 * {

@@ -20,6 +20,17 @@
   <body>
     <div id="root"></div>
     <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('app-theme');
+          var valid = ['natural', 'earth', 'sky', 'sage', 'lavender', 'sunlight'];
+          document.documentElement.setAttribute('data-theme', valid.indexOf(t) !== -1 ? t : 'natural');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'natural');
+        }
+      })();
+    </script>
+    <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js').catch(() => {});
