@@ -54,21 +54,14 @@ export function Tasbih({ onBack }: TasbihProps) {
       {/* LCD-style counter display */}
       <div className="flex justify-center pt-4">
         <div
-          className="relative w-full max-w-xs"
-          style={{
-            background: 'linear-gradient(180deg, #0a1f1a 0%, #051512 100%)',
-            borderRadius: '1.5rem',
-            padding: '1.5rem 2rem',
-            border: '2px solid rgba(217, 119, 6, 0.15)',
-            boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 2px 8px rgba(0,0,0,0.5)',
-          }}
+          className="relative w-full max-w-xs rounded-3xl border-2 border-natural-border bg-natural-mint p-6 shadow-lg"
         >
           {/* LCD label */}
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] uppercase tracking-widest text-emerald2-400/50 font-mono">
+            <span className="text-[10px] uppercase tracking-widest text-natural-teal/70 font-mono">
               TASBIH
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-emerald2-400/30 font-mono">
+            <span className="text-[10px] uppercase tracking-widest text-natural-teal/50 font-mono">
               {t('tasbih.count')}
             </span>
           </div>
@@ -83,8 +76,6 @@ export function Tasbih({ onBack }: TasbihProps) {
             <span
               className="font-mono text-7xl font-bold tabular-nums tracking-wider"
               style={{
-                color: '#34d399',
-                textShadow: '0 0 12px rgba(52, 211, 153, 0.4), 0 0 4px rgba(52, 211, 153, 0.2)',
                 fontVariantNumeric: 'tabular-nums',
               }}
             >
@@ -106,15 +97,12 @@ export function Tasbih({ onBack }: TasbihProps) {
         <button
           onClick={handleIncrement}
           aria-label={t('tasbih.increment')}
-          className={`w-48 h-48 rounded-full bg-gradient-to-b from-emerald-800 to-emerald-950 border-2 border-gold-400/40 flex flex-col items-center justify-center transition-all duration-100 active:scale-90 hover:border-gold-400/60 ${
+          className={`w-48 h-48 rounded-full bg-natural-teal border-2 border-natural-gold/60 shadow-lg flex flex-col items-center justify-center transition-all duration-100 active:scale-90 hover:border-natural-gold ${
             tapPulse ? 'scale-95' : ''
           }`}
-          style={{
-            boxShadow: '0 8px 24px rgba(0,0,0,0.3), inset 0 2px 8px rgba(255,255,255,0.05), inset 0 -4px 12px rgba(0,0,0,0.3)',
-          }}
         >
-          <span className="text-5xl font-display font-bold text-gold-100 mb-1">+</span>
-          <span className="text-xs text-midnight-400 uppercase tracking-wider">{t('tasbih.increment')}</span>
+          <span className="text-5xl font-display font-bold text-natural-ivory mb-1">+</span>
+          <span className="text-xs text-natural-ivory/80 uppercase tracking-wider">{t('tasbih.increment')}</span>
         </button>
       </div>
 

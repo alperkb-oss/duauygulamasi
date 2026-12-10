@@ -75,7 +75,7 @@ export function PersonalEntryForm({ entry, purposes, onClose, onSaved }: Persona
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/70 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-natural-ink/20 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div
@@ -180,7 +180,7 @@ export function PersonalEntryForm({ entry, purposes, onClose, onSaved }: Persona
             />
           </Field>
 
-          {error && <p className="text-sm text-red-300">{error}</p>}
+          {error && <p className="text-sm text-red-700">{error}</p>}
         </div>
 
         <div className="flex gap-3 w-full mt-6">

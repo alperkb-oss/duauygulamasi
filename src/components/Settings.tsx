@@ -186,7 +186,7 @@ export function Settings({ onBack }: SettingsProps) {
             </div>
             <button
               onClick={() => signOut()}
-              className="w-full flex items-center justify-center gap-2 rounded-xl p-3.5 text-sm font-medium text-red-400/80 bg-red-900/10 border border-red-900/20 hover:bg-red-900/20 hover:text-red-400 transition-all active:scale-95"
+              className="w-full flex items-center justify-center gap-2 rounded-xl p-3.5 text-sm font-medium text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 hover:text-red-800 transition-all active:scale-95"
             >
               <LogOut className="w-4 h-4" />
               {t('auth.signOut')}

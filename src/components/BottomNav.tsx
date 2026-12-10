@@ -19,7 +19,7 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   const { t } = useI18n();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-emerald-950/90 backdrop-blur-xl border-t border-gold-400/15 safe-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-natural-ivory/90 backdrop-blur-xl border-t border-natural-border safe-bottom">
       <div className="flex items-center justify-around px-2 pt-2 pb-2">
         {TABS.map(({ key, labelKey, icon: Icon }) => {
           const active = activeTab === key;

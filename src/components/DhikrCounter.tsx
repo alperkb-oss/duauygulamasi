@@ -141,7 +141,7 @@ export function DhikrCounter({
   const sessionLabel = isMorning ? t('counter.morningSession') : t('counter.eveningSession');
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-emerald-950/95 backdrop-blur-xl animate-fade-in">
+    <div className="fixed inset-0 z-50 flex flex-col bg-natural-background/95 backdrop-blur-xl animate-fade-in">
       <div className="flex items-center justify-between px-5 pt-6 pb-2">
         <button
           onClick={onClose}
@@ -172,14 +172,14 @@ export function DhikrCounter({
             viewBox="0 0 280 280"
             className={isCompleted ? 'animate-pulse-gold' : ''}
           >
-            <circle cx="140" cy="140" r="120" fill="none" stroke="#0d3527" strokeWidth="6" />
+            <circle cx="140" cy="140" r="120" fill="none" className="stroke-natural-border" strokeWidth="6" />
             <circle
               ref={ringRef}
               cx="140"
               cy="140"
               r="120"
               fill="none"
-              stroke={isCompleted ? '#34d399' : '#d97706'}
+              className={isCompleted ? 'stroke-natural-teal' : 'stroke-natural-gold'}
               strokeWidth="8"
               strokeLinecap="round"
               strokeDasharray={circumference}
@@ -206,7 +206,7 @@ export function DhikrCounter({
               </>
             ) : (
               <>
-                <span className="text-5xl font-display font-bold text-gold-100 tabular-nums drop-shadow-[0_0_12px_rgba(217,119,6,0.3)]">
+                <span className="text-5xl font-display font-bold text-natural-ink tabular-nums drop-shadow-sm">
                   {count}
                 </span>
                 <span className="text-sm text-midnight-400 mt-1">/ {targetCount}</span>
@@ -229,9 +229,9 @@ export function DhikrCounter({
 
       <div className="px-6 pb-8 space-y-3 safe-bottom">
         {dbError && (
-          <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-red-900/20 border border-red-800/30">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-            <p className="text-xs text-red-300">{t('counter.errorUpdate')}</p>
+          <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-red-50 border border-red-200">
+            <AlertCircle className="w-4 h-4 text-red-700 shrink-0" />
+            <p className="text-xs text-red-700">{t('counter.errorUpdate')}</p>
           </div>
         )}
         {!isCompleted && (

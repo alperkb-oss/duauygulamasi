@@ -93,8 +93,8 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
 
           {geoErrorMessage && (
             <div className="glass-card p-4 flex items-start gap-3 max-w-xs">
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-              <p className="text-xs text-red-300 leading-relaxed">{t(geoErrorMessage)}</p>
+              <AlertCircle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
+              <p className="text-xs text-red-700 leading-relaxed">{t(geoErrorMessage)}</p>
             </div>
           )}
 
@@ -128,8 +128,8 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
       {/* Error with no cached data */}
       {error && !loading && !data && (
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center space-y-4">
-          <div className="w-14 h-14 rounded-full bg-red-900/20 flex items-center justify-center border border-red-800/30">
-            <AlertCircle className="w-7 h-7 text-red-400" />
+          <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center border border-red-200">
+            <AlertCircle className="w-7 h-7 text-red-700" />
           </div>
           <p className="text-sm text-midnight-400 max-w-xs">{t('prayerTimes.error')}</p>
           <button onClick={retry} className="btn-primary flex items-center gap-2">
@@ -167,9 +167,9 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
           <div className="flex items-center justify-between px-1">
             <p className="text-xs text-midnight-400">{todayLabel}</p>
             {isCached && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-900/20 border border-amber-700/30">
-                <Clock className="w-3 h-3 text-amber-400" />
-                <span className="text-[10px] text-amber-300">{t('prayerTimes.cachedData')}</span>
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-natural-sand border border-natural-gold/40">
+                <Clock className="w-3 h-3 text-natural-ink" />
+                <span className="text-[10px] text-natural-secondary">{t('prayerTimes.cachedData')}</span>
               </div>
             )}
           </div>

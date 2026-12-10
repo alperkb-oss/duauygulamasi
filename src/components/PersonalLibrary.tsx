@@ -149,7 +149,7 @@ export function PersonalLibrary() {
       </div>
 
       {atLimit && <p className="text-sm text-gold-300">{t('library.personalLimit')}</p>}
-      {actionError && <p className="text-sm text-red-300">{actionError}</p>}
+      {actionError && <p className="text-sm text-red-700">{actionError}</p>}
 
       {entries.length === 0 ? (
         <div className="flex flex-col items-center justify-center min-h-[30vh] text-center">
@@ -185,7 +185,7 @@ export function PersonalLibrary() {
                   <button
                     onClick={() => setDeleteTarget(entry)}
                     aria-label={t('library.deleteEntry')}
-                    className="w-8 h-8 rounded-full bg-emerald-900/60 flex items-center justify-center text-midnight-300 hover:text-red-300 transition-colors border border-emerald-800/40"
+                    className="w-8 h-8 rounded-full bg-emerald-900/60 flex items-center justify-center text-midnight-300 hover:text-red-700 transition-colors border border-emerald-800/40"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

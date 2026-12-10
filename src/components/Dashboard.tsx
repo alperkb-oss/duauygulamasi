@@ -281,8 +281,8 @@ export function Dashboard({ onNavigate }: DashboardProps) {
         </div>
       ) : loadError ? (
         <div className="flex flex-col items-center justify-center min-h-[40vh] px-6 text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-red-900/20 flex items-center justify-center border border-red-800/30">
-            <AlertCircle className="w-8 h-8 text-red-400" />
+          <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center border border-red-200">
+            <AlertCircle className="w-8 h-8 text-red-700" />
           </div>
           <p className="text-sm text-midnight-400">{t('home.errorLoadPlans')}</p>
           <button onClick={() => loadData()} className="btn-primary flex items-center gap-2">

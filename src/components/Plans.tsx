@@ -193,9 +193,9 @@ export function Plans() {
       </div>
 
       {errorMsg && (
-        <div className="glass-card p-4 flex items-start gap-3 border-red-800/30">
-          <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-          <p className="text-xs text-red-300 leading-relaxed">{t(errorMsg)}</p>
+        <div className="glass-card p-4 flex items-start gap-3 border-red-200">
+          <AlertCircle className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
+          <p className="text-xs text-red-700 leading-relaxed">{t(errorMsg)}</p>
         </div>
       )}
 
@@ -221,8 +221,8 @@ export function Plans() {
         </div>
       ) : loadError ? (
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center space-y-4">
-          <div className="w-14 h-14 rounded-full bg-red-900/20 flex items-center justify-center border border-red-800/30">
-            <AlertCircle className="w-7 h-7 text-red-400" />
+          <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center border border-red-200">
+            <AlertCircle className="w-7 h-7 text-red-700" />
           </div>
           <p className="text-sm text-midnight-400">{t('plans.errorLoadPlans')}</p>
           <button onClick={() => loadPlans()} className="btn-primary flex items-center gap-2">
@@ -293,7 +293,7 @@ export function Plans() {
                       </div>
                       <button
                         onClick={() => setDeleteTarget({ type: 'prayer', id: detail.id, planId: plan.id })}
-                        className="w-8 h-8 rounded-lg bg-red-900/20 flex items-center justify-center text-red-400 hover:bg-red-900/40 transition-colors shrink-0"
+                        className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center text-red-700 hover:bg-red-100 transition-colors shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -310,7 +310,7 @@ export function Plans() {
 
                   <button
                     onClick={() => setDeleteTarget({ type: 'plan', id: plan.id })}
-                    className="w-full flex items-center justify-center gap-2 py-2 text-red-400/70 hover:text-red-400 text-xs transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-2 text-red-700/80 hover:text-red-800 text-xs transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     {t('plans.deletePlan')}
@@ -324,7 +324,7 @@ export function Plans() {
 
       {showCreate && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/70 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-natural-ink/20 backdrop-blur-sm animate-fade-in"
           onClick={() => setShowCreate(false)}
         >
           <div
@@ -413,7 +413,7 @@ function AddPrayerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/70 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-natural-ink/20 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div
