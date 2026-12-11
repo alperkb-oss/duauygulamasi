@@ -21,6 +21,10 @@ import { GuideSection } from '@/components/system-library/GuideSection';
 
 type SectionKey = 'quran' | 'dua' | 'zikir' | 'esma' | 'namaz' | 'abdest';
 
+type SystemLibraryProps = {
+  onOpenQuran: () => void;
+};
+
 const SECTIONS: { key: SectionKey; labelKey: TranslationKey }[] = [
   { key: 'quran', labelKey: 'library.sectionQuran' },
   { key: 'dua', labelKey: 'library.sectionDua' },
@@ -30,7 +34,7 @@ const SECTIONS: { key: SectionKey; labelKey: TranslationKey }[] = [
   { key: 'abdest', labelKey: 'library.sectionAbdest' },
 ];
 
-export function SystemLibrary() {
+export function SystemLibrary({ onOpenQuran }: SystemLibraryProps) {
   const { t } = useI18n();
   const state = useSystemLibraryData();
 
@@ -50,10 +54,10 @@ export function SystemLibrary() {
     );
   }
 
-  return <SystemLibraryContent data={state.data} />;
+  return <SystemLibraryContent data={state.data} onOpenQuran={onOpenQuran} />;
 }
 
-function SystemLibraryContent({ data }: { data: SystemLibraryData }) {
+function SystemLibraryContent({ data, onOpenQuran }: { data: SystemLibraryData; onOpenQuran: () => void }) {
   const [section, setSection] = useState<SectionKey>('dua');
   const [zikirFilters, setZikirFilters] = useState<ZikirFilters>({ query: '', purposeId: null, grouped: false });
   const [esmaQuery, setEsmaQuery] = useState('');
@@ -78,7 +82,7 @@ function SystemLibraryContent({ data }: { data: SystemLibraryData }) {
         ))}
       </FilterRow>
 
-      {section === 'quran' && <QuranPlaceholder />}
+      {section === 'quran' && <QuranSection onOpen={onOpenQuran} />}
       {section === 'dua' && <DuaSection prayers={duaPrayers} getPurposes={getPurposes} getUsages={getUsages} />}
       {section === 'zikir' && (
         <ZikirSection
@@ -104,13 +108,19 @@ function SystemLibraryContent({ data }: { data: SystemLibraryData }) {
   );
 }
 
-function QuranPlaceholder() {
+function QuranSection({ onOpen }: { onOpen: () => void }) {
   const { t } = useI18n();
   return (
-    <section className="glass-card flex flex-col items-center justify-center gap-3 p-10 text-center">
+    <section className="glass-card flex flex-col items-center gap-3 p-10 text-center">
       <BookOpen className="h-10 w-10 text-midnight-600" />
       <h2 className="font-display text-xl font-bold text-gold-100">{t('library.sectionQuran')}</h2>
-      <p className="text-sm text-midnight-400">{t('library.quranComingSoon')}</p>
+      <button
+        onClick={onOpen}
+        className="btn-primary flex items-center gap-2"
+      >
+        <BookOpen className="h-4 w-4" />
+        {t('quran.title')}
+      </button>
     </section>
   );
 }

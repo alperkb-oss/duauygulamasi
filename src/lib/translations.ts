@@ -44,6 +44,7 @@ export type TranslationKey =
   | 'nav.prayerTimes'
   | 'nav.tasbihCounter'
   | 'nav.qibla'
+  | 'nav.quran'
   | 'home.todayDate'
   | 'home.overallProgress'
   | 'home.currentPriority'
@@ -157,6 +158,24 @@ export type TranslationKey =
   | 'counter.reset'
   | 'counter.showReading'
   | 'counter.hideReading'
+  | 'quran.title'
+  | 'quran.surah'
+  | 'quran.ayah'
+  | 'quran.sectionArabic'
+  | 'quran.sectionPronunciation'
+  | 'quran.sectionTranslation'
+  | 'quran.openingBasmala'
+  | 'quran.translationUnavailable'
+  | 'quran.allSectionsHidden'
+  | 'quran.previous'
+  | 'quran.next'
+  | 'quran.copy'
+  | 'quran.share'
+  | 'quran.copyRefersTo'
+  | 'quran.copySuccess'
+  | 'quran.copyError'
+  | 'quran.shareError'
+  | 'quran.loadError'
   | 'counter.confirmTitle'
   | 'counter.confirmMessage'
   | 'counter.confirmYes'
@@ -323,6 +342,7 @@ const tr: TranslationDict = {
   'nav.prayerTimes': 'Namaz Vakitleri',
   'nav.tasbihCounter': 'Tesbihat',
   'nav.qibla': 'Kıble Pusulası',
+  'nav.quran': 'Kur-an-ı Kerim',
   'home.todayDate': 'Bugün',
   'home.overallProgress': 'Genel İlerleme',
   'home.currentPriority': 'Şu Anki Önceliğiniz',
@@ -434,6 +454,24 @@ const tr: TranslationDict = {
   'counter.reset': 'Sıfırla',
   'counter.showReading': 'Okuma Metni',
   'counter.hideReading': 'Metni Gizle',
+  'quran.title': 'Kur-an-ı Kerim',
+  'quran.surah': 'Sure',
+  'quran.ayah': 'Ayet',
+  'quran.sectionArabic': 'Arapça Orijinal',
+  'quran.sectionPronunciation': 'Okunuş',
+  'quran.sectionTranslation': 'Anlam',
+  'quran.openingBasmala': 'Açılış Besmelesi',
+  'quran.translationUnavailable': 'Seçili dil için çeviri henüz mevcut değil.',
+  'quran.allSectionsHidden': 'Tüm bölümler gizlendi. Görüntülemek için bir bölüm seçin.',
+  'quran.previous': 'Önceki',
+  'quran.next': 'Sonraki',
+  'quran.copy': 'Kopyala',
+  'quran.share': 'Paylaş',
+  'quran.copyRefersTo': 'Kopyalanan içerik başlangıç ayetine aittir: Ayet',
+  'quran.copySuccess': 'Kopyalandı.',
+  'quran.copyError': 'Kopyalanamadı. Lütfen tekrar deneyin.',
+  'quran.shareError': 'Paylaşılamadı. Lütfen tekrar deneyin.',
+  'quran.loadError': 'İçerik yüklenemedi. Lütfen tekrar deneyin.',
   'counter.confirmTitle': 'Emin misiniz?',
   'counter.confirmMessage': 'Kalan sayılar tamamlanmış sayılacak.',
   'counter.confirmYes': 'Evet, Tamamla',
@@ -599,6 +637,7 @@ const en: TranslationDict = {
   'nav.prayerTimes': 'Prayer Times',
   'nav.tasbihCounter': 'Tasbih Counter',
   'nav.qibla': 'Qibla Compass',
+  'nav.quran': 'Holy Quran',
   'home.todayDate': 'Today',
   'home.overallProgress': 'Overall Progress',
   'home.currentPriority': 'Your Current Priority',
@@ -710,6 +749,24 @@ const en: TranslationDict = {
   'counter.reset': 'Reset',
   'counter.showReading': 'Reading Text',
   'counter.hideReading': 'Hide Text',
+  'quran.title': 'Holy Quran',
+  'quran.surah': 'Surah',
+  'quran.ayah': 'Ayah',
+  'quran.sectionArabic': 'Original Arabic',
+  'quran.sectionPronunciation': 'Pronunciation',
+  'quran.sectionTranslation': 'Translation',
+  'quran.openingBasmala': 'Opening Basmala',
+  'quran.translationUnavailable': 'Translation in the selected language is not yet available.',
+  'quran.allSectionsHidden': 'All sections are hidden. Choose a section to view content.',
+  'quran.previous': 'Previous',
+  'quran.next': 'Next',
+  'quran.copy': 'Copy',
+  'quran.share': 'Share',
+  'quran.copyRefersTo': 'Copied content refers to the starting ayah: Ayah',
+  'quran.copySuccess': 'Copied.',
+  'quran.copyError': 'Could not copy. Please try again.',
+  'quran.shareError': 'Could not share. Please try again.',
+  'quran.loadError': 'Content could not be loaded. Please try again.',
   'counter.confirmTitle': 'Are you sure?',
   'counter.confirmMessage': 'Remaining counts will be marked as completed.',
   'counter.confirmYes': 'Yes, Complete',
@@ -875,6 +932,7 @@ const ar: TranslationDict = {
   'nav.prayerTimes': 'مواقيت الصلاة',
   'nav.tasbihCounter': 'عداد التسبيح',
   'nav.qibla': 'بوصلة القبلة',
+  'nav.quran': 'القرآن الكريم',
   'home.todayDate': 'اليوم',
   'home.overallProgress': 'التقدم العام',
   'home.currentPriority': 'أولويتك الحالية',
@@ -986,6 +1044,24 @@ const ar: TranslationDict = {
   'counter.reset': 'إعادة تعيين',
   'counter.showReading': 'نص القراءة',
   'counter.hideReading': 'إخفاء النص',
+  'quran.title': 'القرآن الكريم',
+  'quran.surah': 'سورة',
+  'quran.ayah': 'آية',
+  'quran.sectionArabic': 'الأصل العربي',
+  'quran.sectionPronunciation': 'النطق',
+  'quran.sectionTranslation': 'الترجمة',
+  'quran.openingBasmala': 'البسملة الافتتاحية',
+  'quran.translationUnavailable': 'الترجمة باللغة المحددة غير متوفرة بعد.',
+  'quran.allSectionsHidden': 'جميع الأقسام مخفية. اختر قسمًا لعرض المحتوى.',
+  'quran.previous': 'السابق',
+  'quran.next': 'التالي',
+  'quran.copy': 'نسخ',
+  'quran.share': 'مشاركة',
+  'quran.copyRefersTo': 'المحتوى المنسوخ يشير إلى آية البداية: الآية',
+  'quran.copySuccess': 'تم النسخ.',
+  'quran.copyError': 'تعذّر النسخ. حاول مرة أخرى.',
+  'quran.shareError': 'تعذّرت المشاركة. حاول مرة أخرى.',
+  'quran.loadError': 'تعذّر تحميل المحتوى. حاول مرة أخرى.',
   'counter.confirmTitle': 'هل أنت متأكد؟',
   'counter.confirmMessage': 'سيتم تعليم الأعداد المتبقية كمكتملة.',
   'counter.confirmYes': 'نعم، أكمل',
@@ -1151,6 +1227,7 @@ const de: TranslationDict = {
   'nav.prayerTimes': 'Gebetszeiten',
   'nav.tasbihCounter': 'Tasbih Zähler',
   'nav.qibla': 'Qibla-Kompass',
+  'nav.quran': 'Heiliger Quran',
   'home.todayDate': 'Heute',
   'home.overallProgress': 'Gesamtfortschritt',
   'home.currentPriority': 'Ihre aktuelle Priorität',
@@ -1262,6 +1339,24 @@ const de: TranslationDict = {
   'counter.reset': 'Zurücksetzen',
   'counter.showReading': 'Lesetext',
   'counter.hideReading': 'Text ausblenden',
+  'quran.title': 'Heiliger Quran',
+  'quran.surah': 'Sure',
+  'quran.ayah': 'Vers',
+  'quran.sectionArabic': 'Original-Arabisch',
+  'quran.sectionPronunciation': 'Aussprache',
+  'quran.sectionTranslation': 'Übersetzung',
+  'quran.openingBasmala': 'Eröffnungs-Basmala',
+  'quran.translationUnavailable': 'Übersetzung in der gewählten Sprache ist noch nicht verfügbar.',
+  'quran.allSectionsHidden': 'Alle Abschnitte sind ausgeblendet. Wählen Sie einen Abschnitt aus.',
+  'quran.previous': 'Zurück',
+  'quran.next': 'Weiter',
+  'quran.copy': 'Kopieren',
+  'quran.share': 'Teilen',
+  'quran.copyRefersTo': 'Der kopierte Inhalt bezieht sich auf den Anfangsvers: Vers',
+  'quran.copySuccess': 'Kopiert.',
+  'quran.copyError': 'Kopieren fehlgeschlagen. Bitte erneut versuchen.',
+  'quran.shareError': 'Teilen fehlgeschlagen. Bitte erneut versuchen.',
+  'quran.loadError': 'Inhalte konnten nicht geladen werden. Bitte erneut versuchen.',
   'counter.confirmTitle': 'Sind Sie sicher?',
   'counter.confirmMessage': 'Verbleibende Zählungen werden als abgeschlossen markiert.',
   'counter.confirmYes': 'Ja, Abschließen',
@@ -1427,6 +1522,7 @@ const fr: TranslationDict = {
   'nav.prayerTimes': 'Heures de Prière',
   'nav.tasbihCounter': 'Compteur Tasbih',
   'nav.qibla': 'Boussole de Qibla',
+  'nav.quran': 'Saint Coran',
   'home.todayDate': 'Aujourd\'hui',
   'home.overallProgress': 'Progrès Général',
   'home.currentPriority': 'Votre Priorité Actuelle',
@@ -1538,6 +1634,24 @@ const fr: TranslationDict = {
   'counter.reset': 'Réinitialiser',
   'counter.showReading': 'Texte de lecture',
   'counter.hideReading': 'Masquer le texte',
+  'quran.title': 'Saint Coran',
+  'quran.surah': 'Sourate',
+  'quran.ayah': 'Verset',
+  'quran.sectionArabic': 'Arabe original',
+  'quran.sectionPronunciation': 'Prononciation',
+  'quran.sectionTranslation': 'Traduction',
+  'quran.openingBasmala': 'Basmala d’ouverture',
+  'quran.translationUnavailable': 'La traduction dans la langue sélectionnée n’est pas encore disponible.',
+  'quran.allSectionsHidden': 'Toutes les sections sont masquées. Choisissez une section.',
+  'quran.previous': 'Précédent',
+  'quran.next': 'Suivant',
+  'quran.copy': 'Copier',
+  'quran.share': 'Partager',
+  'quran.copyRefersTo': 'Le contenu copié concerne le verset de début : verset',
+  'quran.copySuccess': 'Copié.',
+  'quran.copyError': 'Impossible de copier. Veuillez réessayer.',
+  'quran.shareError': 'Impossible de partager. Veuillez réessayer.',
+  'quran.loadError': 'Impossible de charger le contenu. Veuillez réessayer.',
   'counter.confirmTitle': 'Êtes-vous sûr?',
   'counter.confirmMessage': 'Les comptes restants seront marqués comme terminés.',
   'counter.confirmYes': 'Oui, Terminer',

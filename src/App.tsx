@@ -7,10 +7,11 @@ import { Settings } from '@/components/Settings';
 import { PrayerTimes } from '@/components/PrayerTimes';
 import { Tasbih } from '@/components/Tasbih';
 import { QiblaFinder } from '@/components/QiblaFinder';
+import { QuranReader } from '@/components/QuranReader';
 import { I18nProvider } from '@/lib/i18n';
 import { AuthProvider } from '@/lib/auth';
 
-type Page = 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih' | 'qibla';
+type Page = 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih' | 'qibla' | 'quran';
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
@@ -45,11 +46,12 @@ function AppContent() {
           <Dashboard onNavigate={navigateTo} />
         )}
         {page === 'plans' && <Plans />}
-        {page === 'library' && <Library />}
+        {page === 'library' && <Library onOpenQuran={() => navigateTo('quran')} />}
         {page === 'settings' && <Settings onBack={goBack} />}
         {page === 'prayer-times' && <PrayerTimes onBack={goBack} />}
         {page === 'tasbih' && <Tasbih onBack={goBack} />}
         {page === 'qibla' && <QiblaFinder onBack={goBack} />}
+        {page === 'quran' && <QuranReader onBack={goBack} />}
       </div>
 
       {showBottomNav && <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />}

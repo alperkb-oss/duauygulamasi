@@ -16,7 +16,7 @@ import {
 } from '@/lib/planProgress';
 
 type DashboardProps = {
-  onNavigate: (page: 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih' | 'qibla') => void;
+  onNavigate: (page: 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih' | 'qibla' | 'quran') => void;
 };
 
 export function Dashboard({ onNavigate }: DashboardProps) {
@@ -203,12 +203,13 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
   const locale = localeTag(lang);
 
-  const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih' | 'qibla'; bg: string; iconColor: string }[] = [
+  const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih' | 'qibla' | 'quran'; bg: string; iconColor: string }[] = [
     { key: 'nav.myPlans', icon: BookOpen, page: 'plans', bg: 'bg-natural-surface-plans', iconColor: 'text-natural-teal' },
     { key: 'nav.prayerLibrary', icon: LibraryIcon, page: 'library', bg: 'bg-natural-surface-library', iconColor: 'text-natural-teal' },
     { key: 'nav.prayerTimes', icon: Clock, page: 'prayer-times', bg: 'bg-natural-surface-qibla', iconColor: 'text-natural-teal' },
     { key: 'nav.tasbihCounter', icon: CircleDot, page: 'tasbih', bg: 'bg-natural-surface-tasbih', iconColor: 'text-natural-teal' },
     { key: 'nav.qibla', icon: Compass, page: 'qibla', bg: 'bg-natural-surface-quran', iconColor: 'text-natural-teal' },
+    { key: 'nav.quran', icon: BookOpen, page: 'quran', bg: 'bg-natural-surface-quran', iconColor: 'text-natural-teal' },
   ];
 
   if (loading || authState.status === 'loading') {

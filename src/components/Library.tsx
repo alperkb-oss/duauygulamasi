@@ -6,7 +6,7 @@ import { PersonalLibrary } from '@/components/PersonalLibrary';
 
 type LibraryTab = 'system' | 'personal';
 
-export function Library() {
+export function Library({ onOpenQuran }: { onOpenQuran: () => void }) {
   const { t } = useI18n();
   const [tab, setTab] = useState<LibraryTab>('system');
 
@@ -35,7 +35,7 @@ export function Library() {
       </div>
 
       <div className={tab === 'system' ? undefined : 'hidden'}>
-        <SystemLibrary />
+        <SystemLibrary onOpenQuran={() => onOpenQuran()} />
       </div>
       {tab === 'personal' && <PersonalLibrary />}
     </div>
