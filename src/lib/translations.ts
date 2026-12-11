@@ -43,6 +43,7 @@ export type TranslationKey =
   | 'nav.prayerLibrary'
   | 'nav.prayerTimes'
   | 'nav.tasbihCounter'
+  | 'nav.qibla'
   | 'home.todayDate'
   | 'home.overallProgress'
   | 'home.currentPriority'
@@ -291,7 +292,22 @@ export type TranslationKey =
   | 'theme.sky'
   | 'theme.sage'
   | 'theme.lavender'
-  | 'theme.sunlight';
+  | 'theme.sunlight'
+  | 'qibla.title'
+  | 'qibla.locationNeeded'
+  | 'qibla.bearing'
+  | 'qibla.north'
+  | 'qibla.northEast'
+  | 'qibla.east'
+  | 'qibla.southEast'
+  | 'qibla.south'
+  | 'qibla.southWest'
+  | 'qibla.west'
+  | 'qibla.northWest'
+  | 'qibla.holdFlat'
+  | 'qibla.enableCompass'
+  | 'qibla.compassUnavailable'
+  | 'qibla.compassDenied';
 
 export type TranslationDict = Record<TranslationKey, string>;
 
@@ -304,6 +320,7 @@ const tr: TranslationDict = {
   'nav.prayerLibrary': 'Dua Kütüphanesi',
   'nav.prayerTimes': 'Namaz Vakitleri',
   'nav.tasbihCounter': 'Tesbihat',
+  'nav.qibla': 'Kıble Pusulası',
   'home.todayDate': 'Bugün',
   'home.overallProgress': 'Genel İlerleme',
   'home.currentPriority': 'Şu Anki Önceliğiniz',
@@ -474,6 +491,21 @@ const tr: TranslationDict = {
   'prayerTimes.currently': 'Şu an',
   'prayerTimes.selectCurrentLocationDesc': 'Bulunduğunuz ülke ve şehri seçin',
   'prayerTimes.timeUnavailable': 'Vakit bilgisi yok',
+  'qibla.title': 'Kıble Pusulası',
+  'qibla.locationNeeded': 'Kıble yönünüzü hesaplamak için konumunuza ihtiyacımız var.',
+  'qibla.bearing': 'Kıble yönü',
+  'qibla.north': 'K',
+  'qibla.northEast': 'KD',
+  'qibla.east': 'D',
+  'qibla.southEast': 'GD',
+  'qibla.south': 'G',
+  'qibla.southWest': 'GB',
+  'qibla.west': 'B',
+  'qibla.northWest': 'KB',
+  'qibla.holdFlat': 'Telefonunuzu düz tutun ve okun gösterdiği yöne dönün.',
+  'qibla.enableCompass': 'Pusulayı Etkinleştir',
+  'qibla.compassUnavailable': 'Cihazda pusula yok. Yukarıdaki değer gerçek kuzeye göre sabit Kıble açısından gösterir.',
+  'qibla.compassDenied': 'Pusula izni verilmedi. Yukarıdaki değer gerçek kuzeye göre sabit Kıble açısını gösterir.',
   'prayerTimes.locationManage': 'Konum Yönetimi',
   'prayerTimes.locationManageDesc': 'Namaz vakitleri konumunuza göre gösterilir',
   'prayerTimes.modeAuto': 'Otomatik Konum',
@@ -562,6 +594,7 @@ const en: TranslationDict = {
   'nav.prayerLibrary': 'Prayer Library',
   'nav.prayerTimes': 'Prayer Times',
   'nav.tasbihCounter': 'Tasbih Counter',
+  'nav.qibla': 'Qibla Compass',
   'home.todayDate': 'Today',
   'home.overallProgress': 'Overall Progress',
   'home.currentPriority': 'Your Current Priority',
@@ -732,6 +765,21 @@ const en: TranslationDict = {
   'prayerTimes.currently': 'Currently',
   'prayerTimes.selectCurrentLocationDesc': 'Select the country and city where you are currently located',
   'prayerTimes.timeUnavailable': 'Time unavailable',
+  'qibla.title': 'Qibla Compass',
+  'qibla.locationNeeded': 'We need your location to calculate your Qibla direction.',
+  'qibla.bearing': 'Qibla bearing',
+  'qibla.north': 'N',
+  'qibla.northEast': 'NE',
+  'qibla.east': 'E',
+  'qibla.southEast': 'SE',
+  'qibla.south': 'S',
+  'qibla.southWest': 'SW',
+  'qibla.west': 'W',
+  'qibla.northWest': 'NW',
+  'qibla.holdFlat': 'Hold your phone flat and turn until the arrow points ahead of you.',
+  'qibla.enableCompass': 'Enable Compass',
+  'qibla.compassUnavailable': 'No compass on this device. The value above is the fixed Qibla angle relative to true north.',
+  'qibla.compassDenied': 'Compass permission was not granted. The value above is the fixed Qibla angle relative to true north.',
   'prayerTimes.locationManage': 'Location Management',
   'prayerTimes.locationManageDesc': 'Prayer times are shown for your location',
   'prayerTimes.modeAuto': 'Automatic Location',
@@ -820,6 +868,7 @@ const ar: TranslationDict = {
   'nav.prayerLibrary': 'مكتبة الأدعية',
   'nav.prayerTimes': 'مواقيت الصلاة',
   'nav.tasbihCounter': 'عداد التسبيح',
+  'nav.qibla': 'بوصلة القبلة',
   'home.todayDate': 'اليوم',
   'home.overallProgress': 'التقدم العام',
   'home.currentPriority': 'أولويتك الحالية',
@@ -990,6 +1039,21 @@ const ar: TranslationDict = {
   'prayerTimes.currently': 'حالياً',
   'prayerTimes.selectCurrentLocationDesc': 'اختر الدولة والمدينة التي تتواجد فيها حالياً',
   'prayerTimes.timeUnavailable': 'الوقت غير متاح',
+  'qibla.title': 'بوصلة القبلة',
+  'qibla.locationNeeded': 'نحتاج إلى موقعك لحساب اتجاه القبلة.',
+  'qibla.bearing': 'اتجاه القبلة',
+  'qibla.north': 'ش',
+  'qibla.northEast': 'ش‌ق',
+  'qibla.east': 'ق',
+  'qibla.southEast': 'ج‌ق',
+  'qibla.south': 'ج',
+  'qibla.southWest': 'ج‌غ',
+  'qibla.west': 'غ',
+  'qibla.northWest': 'ش‌غ',
+  'qibla.holdFlat': 'امسك هاتفك بشكل مسطح واستدر حتى يشير السهم إلى الأمام.',
+  'qibla.enableCompass': 'تشغيل البوصلة',
+  'qibla.compassUnavailable': 'لا توجد بوصلة في هذا الجهاز. القيمة أعلاه هي زاوية القبلة الثابتة نسبةً إلى الشمال الحقيقي.',
+  'qibla.compassDenied': 'لم يُمنح إذن البوصلة. القيمة أعلاه هي زاوية القبلة الثابتة نسبةً إلى الشمال الحقيقي.',
   'prayerTimes.locationManage': 'إدارة الموقع',
   'prayerTimes.locationManageDesc': 'تُعرض مواقيت الصلاة حسب موقعك',
   'prayerTimes.modeAuto': 'الموقع التلقائي',
@@ -1078,6 +1142,7 @@ const de: TranslationDict = {
   'nav.prayerLibrary': 'Gebetbibliothek',
   'nav.prayerTimes': 'Gebetszeiten',
   'nav.tasbihCounter': 'Tasbih Zähler',
+  'nav.qibla': 'Qibla-Kompass',
   'home.todayDate': 'Heute',
   'home.overallProgress': 'Gesamtfortschritt',
   'home.currentPriority': 'Ihre aktuelle Priorität',
@@ -1248,6 +1313,21 @@ const de: TranslationDict = {
   'prayerTimes.currently': 'Aktuell',
   'prayerTimes.selectCurrentLocationDesc': 'Wählen Sie das Land und die Stadt, in der Sie sich aktuell befinden',
   'prayerTimes.timeUnavailable': 'Zeit nicht verfügbar',
+  'qibla.title': 'Qibla-Kompass',
+  'qibla.locationNeeded': 'Wir benötigen Ihren Standort, um die Qibla-Richtung zu berechnen.',
+  'qibla.bearing': 'Qibla-Richtung',
+  'qibla.north': 'N',
+  'qibla.northEast': 'NO',
+  'qibla.east': 'O',
+  'qibla.southEast': 'SO',
+  'qibla.south': 'S',
+  'qibla.southWest': 'SW',
+  'qibla.west': 'W',
+  'qibla.northWest': 'NW',
+  'qibla.holdFlat': 'Halten Sie das Telefon flach und drehen Sie sich, bis der Pfeil nach vorn zeigt.',
+  'qibla.enableCompass': 'Kompass aktivieren',
+  'qibla.compassUnavailable': 'Kein Kompass auf diesem Gerät. Der Wert oben ist der feste Qibla-Winkel gegenüber geografisch Nord.',
+  'qibla.compassDenied': 'Kompass-Berechtigung wurde nicht erteilt. Der Wert oben ist der feste Qibla-Winkel gegenüber geografisch Nord.',
   'prayerTimes.locationManage': 'Standortverwaltung',
   'prayerTimes.locationManageDesc': 'Gebetszeiten werden für Ihren Standort angezeigt',
   'prayerTimes.modeAuto': 'Automatischer Standort',
@@ -1336,6 +1416,7 @@ const fr: TranslationDict = {
   'nav.prayerLibrary': 'Bibliothèque de Prières',
   'nav.prayerTimes': 'Heures de Prière',
   'nav.tasbihCounter': 'Compteur Tasbih',
+  'nav.qibla': 'Boussole de Qibla',
   'home.todayDate': 'Aujourd\'hui',
   'home.overallProgress': 'Progrès Général',
   'home.currentPriority': 'Votre Priorité Actuelle',
@@ -1506,6 +1587,21 @@ const fr: TranslationDict = {
   'prayerTimes.currently': 'Actuellement',
   'prayerTimes.selectCurrentLocationDesc': 'Sélectionnez le pays et la ville où vous vous trouvez actuellement',
   'prayerTimes.timeUnavailable': 'Heure non disponible',
+  'qibla.title': 'Boussole de Qibla',
+  'qibla.locationNeeded': "Nous avons besoin de votre position pour calculer la direction de la Qibla.",
+  'qibla.bearing': 'Direction de la Qibla',
+  'qibla.north': 'N',
+  'qibla.northEast': 'NE',
+  'qibla.east': 'E',
+  'qibla.southEast': 'SE',
+  'qibla.south': 'S',
+  'qibla.southWest': 'SO',
+  'qibla.west': 'O',
+  'qibla.northWest': 'NO',
+  'qibla.holdFlat': 'Tenez le téléphone à plat et tournez jusqu’à ce que la flèche pointe devant vous.',
+  'qibla.enableCompass': 'Activer la boussole',
+  'qibla.compassUnavailable': 'Pas de boussole sur cet appareil. La valeur ci-dessus est l’angle fixe de la Qibla par rapport au nord géographique.',
+  'qibla.compassDenied': "L’autorisation de la boussole n’a pas été accordée. La valeur ci-dessus est l’angle fixe de la Qibla par rapport au nord géographique.",
   'prayerTimes.locationManage': 'Gestion de la localisation',
   'prayerTimes.locationManageDesc': 'Les horaires de prière sont affichés selon votre position',
   'prayerTimes.modeAuto': 'Position automatique',

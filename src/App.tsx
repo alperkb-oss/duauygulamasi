@@ -6,10 +6,11 @@ import { Library } from '@/components/Library';
 import { Settings } from '@/components/Settings';
 import { PrayerTimes } from '@/components/PrayerTimes';
 import { Tasbih } from '@/components/Tasbih';
+import { QiblaFinder } from '@/components/QiblaFinder';
 import { I18nProvider } from '@/lib/i18n';
 import { AuthProvider } from '@/lib/auth';
 
-type Page = 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih';
+type Page = 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih' | 'qibla';
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
@@ -48,6 +49,7 @@ function AppContent() {
         {page === 'settings' && <Settings onBack={goBack} />}
         {page === 'prayer-times' && <PrayerTimes onBack={goBack} />}
         {page === 'tasbih' && <Tasbih onBack={goBack} />}
+        {page === 'qibla' && <QiblaFinder onBack={goBack} />}
       </div>
 
       {showBottomNav && <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />}

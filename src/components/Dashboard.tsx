@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Sun, Moon, ChevronRight, Calendar, Sparkles, TrendingUp, Settings as SettingsIcon, BookOpen, Library as LibraryIcon, Clock, CircleDot, AlertCircle, RefreshCw, ChevronDown } from 'lucide-react';
+import { Sun, Moon, ChevronRight, Calendar, Sparkles, TrendingUp, Settings as SettingsIcon, BookOpen, Library as LibraryIcon, Clock, CircleDot, Compass, AlertCircle, RefreshCw, ChevronDown } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { ReadingPlan, PlanDetailWithProgress, UserDailyProgress } from '@/lib/supabase';
 import { DhikrCounter } from './DhikrCounter';
@@ -16,7 +16,7 @@ import {
 } from '@/lib/planProgress';
 
 type DashboardProps = {
-  onNavigate: (page: 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih') => void;
+  onNavigate: (page: 'dashboard' | 'plans' | 'library' | 'settings' | 'prayer-times' | 'tasbih' | 'qibla') => void;
 };
 
 export function Dashboard({ onNavigate }: DashboardProps) {
@@ -201,11 +201,12 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
   const locale = localeTag(lang);
 
-  const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih'; bg: string; iconColor: string }[] = [
+  const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih' | 'qibla'; bg: string; iconColor: string }[] = [
     { key: 'nav.myPlans', icon: BookOpen, page: 'plans', bg: 'bg-natural-surface-plans', iconColor: 'text-natural-teal' },
     { key: 'nav.prayerLibrary', icon: LibraryIcon, page: 'library', bg: 'bg-natural-surface-library', iconColor: 'text-natural-teal' },
     { key: 'nav.prayerTimes', icon: Clock, page: 'prayer-times', bg: 'bg-natural-surface-qibla', iconColor: 'text-natural-teal' },
     { key: 'nav.tasbihCounter', icon: CircleDot, page: 'tasbih', bg: 'bg-natural-surface-tasbih', iconColor: 'text-natural-teal' },
+    { key: 'nav.qibla', icon: Compass, page: 'qibla', bg: 'bg-natural-surface-quran', iconColor: 'text-natural-teal' },
   ];
 
   if (loading || authState.status === 'loading') {
