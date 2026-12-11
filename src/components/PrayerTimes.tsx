@@ -4,7 +4,6 @@ import {
   Sunrise, Sun, Sunset, Moon, CloudSun, RefreshCw, AlertCircle,
 } from 'lucide-react';
 import { localeTag, useI18n } from '@/lib/i18n';
-import { usePlaceLabel } from '@/lib/usePlaceLabel';
 import { usePrayerTimes, AutoEnableError, GeoPermissionError } from '@/lib/usePrayerTimes';
 import { LocationPicker } from './LocationPicker';
 import { LocationManagementView } from './LocationManagementView';
@@ -35,16 +34,15 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
   const [showManager, setShowManager] = useState(false);
 
   const locale = localeTag(lang);
-  const { label: autoPlaceLabel } = usePlaceLabel(location);
 
   const locationLabel = useMemo(() => {
     if (!location) return '';
     if (location.city && location.country) return `${location.city}, ${location.country}`;
     if (location.locationMode === 'auto') {
-      return autoPlaceLabel ?? t('prayerTimes.autoLocationLabel');
+      return t('prayerTimes.autoLocationLabel');
     }
     return location.country || '';
-  }, [location, autoPlaceLabel, t]);
+  }, [location, t]);
 
   const todayLabel = useMemo(() => {
     if (!data) {
@@ -85,6 +83,7 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
     : null;
 
   const isAutoMode = location?.locationMode === 'auto';
+  const locationCardVisible = !!location;
 
   if (showManager) {
     return (
@@ -147,8 +146,29 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
         </div>
       )}
 
+      {/* Location card — always visible so Change Location is always reachable */}
+      <div className="glass-card p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center shrink-0 border border-gold-400/20">
+              <MapPin className="w-5 h-5 text-gold-400" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs text-midnight-400 uppercase tracking-wider">{t('prayerTimes.currentLocation')}</p>
+              <p className="text-sm font-medium text-gold-100 truncate">{locationLabel || t('prayerTimes.noLocation')}</p>
+            </div>
+          </div>
+          <button
+            onClick={() => setShowManager(true)}
+            className="text-xs text-gold-400 hover:text-gold-300 transition-colors shrink-0 px-3 py-1.5 rounded-lg bg-gold-400/10 border border-gold-400/20"
+          >
+            {t('prayerTimes.changeLocation')}
+          </button>
+        </div>
+      </div>
+
       {/* Loading state */}
-      {loading && (
+      {!locationCardVisible && loading && (
         <div className="flex flex-col items-center justify-center min-h-[50vh]">
           <div className="w-8 h-8 border-2 border-gold-400/30 border-t-gold-400 rounded-full animate-spin mb-4" />
           <p className="text-sm text-midnight-400">{t('prayerTimes.loading')}</p>
@@ -157,11 +177,11 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
 
       {/* Error with no cached data */}
       {error && !loading && !data && (
-        <div className="flex flex-col items-center justify-center min-h-[50vh] text-center space-y-4">
-          <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center border border-red-200">
+        <div className="text-center space-y-4 py-6">
+          <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center border border-red-200 mx-auto">
             <AlertCircle className="w-7 h-7 text-red-700" />
           </div>
-          <p className="text-sm text-midnight-400 max-w-xs">{t('prayerTimes.error')}</p>
+          <p className="text-sm text-midnight-400 max-w-xs mx-auto">{t('prayerTimes.error')}</p>
           <button onClick={retry} className="btn-primary flex items-center gap-2">
             <RefreshCw className="w-4 h-4" />
             {t('prayerTimes.retry')}
@@ -172,27 +192,6 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
       {/* Prayer times display */}
       {data && !loading && (
         <>
-          {/* Location card */}
-          <div className="glass-card p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center shrink-0 border border-gold-400/20">
-                  <MapPin className="w-5 h-5 text-gold-400" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-midnight-400 uppercase tracking-wider">{t('prayerTimes.currentLocation')}</p>
-                  <p className="text-sm font-medium text-gold-100 truncate">{locationLabel || t('prayerTimes.noLocation')}</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowManager(true)}
-                className="text-xs text-gold-400 hover:text-gold-300 transition-colors shrink-0 px-3 py-1.5 rounded-lg bg-gold-400/10 border border-gold-400/20"
-              >
-                {t('prayerTimes.changeLocation')}
-              </button>
-            </div>
-          </div>
-
           {/* Date + cached indicator */}
           <div className="flex items-center justify-between px-1">
             <p className="text-xs text-midnight-400">{todayLabel}</p>

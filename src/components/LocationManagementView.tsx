@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { AlertCircle, Check, ChevronLeft, Loader2, MapPin, Navigation } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import type { SavedLocation, LocationMode } from '@/lib/prayerTimesTypes';
-import { getDisplayCountryName } from '@/lib/reverseGeocode';
-import { usePlaceLabel } from '@/lib/usePlaceLabel';
 import type { AutoEnableFailure } from '@/lib/usePrayerTimes';
 import type { TranslationKey } from '@/lib/translations';
 
@@ -26,18 +24,13 @@ export function LocationManagementView({
   const [autoFailure, setAutoFailure] = useState<AutoEnableFailure | null>(null);
 
   const activeMode = location?.locationMode ?? null;
-  const { label: autoPlaceLabel, resolving: nameResolving } = usePlaceLabel(
-    location?.locationMode === 'auto' ? location : null,
-  );
 
   const currentLabel = (() => {
     if (!location) return t('prayerTimes.noLocation');
     if (location.locationMode === 'auto') {
-      if (nameResolving) return t('prayerTimes.autoResolvingName');
-      return autoPlaceLabel ?? t('prayerTimes.autoLocationLabel');
+      return t('prayerTimes.autoLocationLabel');
     }
-    const country = location.country ? getDisplayCountryName(location.country) : null;
-    return [location.city, country].filter(Boolean).join(', ') || t('prayerTimes.noLocation');
+    return [location.city, location.country].filter(Boolean).join(', ') || t('prayerTimes.noLocation');
   })();
 
   const handleAuto = async () => {

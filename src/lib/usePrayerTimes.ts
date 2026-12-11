@@ -12,7 +12,6 @@ import {
   getLocationDateInTimezone,
   getCurrentTimeInTimezone,
   OBLIGATORY_PRAYERS,
-  getCountryCodeForApi,
 } from './prayerTimesTypes';
 
 const LOCATION_KEY = 'prayer-times-location';
@@ -132,7 +131,7 @@ export function usePrayerTimes() {
       if (loc.latitude != null && loc.longitude != null) {
         result = await fetchPrayerTimesByCoords(loc.latitude, loc.longitude, mId);
       } else {
-        result = await fetchPrayerTimesByCity(loc.city, getCountryCodeForApi(loc.country), mId);
+        result = await fetchPrayerTimesByCity(loc.city, loc.country, mId);
       }
       if (isStale()) return;
 
@@ -153,7 +152,7 @@ export function usePrayerTimes() {
       if (loc.latitude != null && loc.longitude != null) {
         tomorrowResult = await fetchPrayerTimesByCoords(loc.latitude, loc.longitude, mId, tomorrow);
       } else {
-        tomorrowResult = await fetchPrayerTimesByCity(loc.city, getCountryCodeForApi(loc.country), mId, tomorrow);
+        tomorrowResult = await fetchPrayerTimesByCity(loc.city, loc.country, mId, tomorrow);
       }
       if (isStale()) return;
       tomorrowResult.city = loc.city;
@@ -219,7 +218,7 @@ export function usePrayerTimes() {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location?.resolvedAt, resolvedMethodId]);
+  }, [location, resolvedMethodId]);
 
   // Cache cleanup on mount
   useEffect(() => {
