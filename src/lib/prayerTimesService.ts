@@ -1,6 +1,7 @@
 import type { PrayerTimesData, PrayerId } from './prayerTimesTypes';
 
 const BASE_URL = 'https://api.aladhan.com/v1/timings';
+const CITY_URL = 'https://api.aladhan.com/v1/timingsByCity';
 
 type AlAdhanTimings = {
   Fajr: string;
@@ -39,6 +40,17 @@ function dateToDDMMYYYY(d: Date): string {
   return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
 }
 
+// Deduplicate identical in-flight requests (e.g. dashboard summary + detail screen)
+const inFlight = new Map<string, Promise<PrayerTimesData>>();
+
+function dedupe(url: string, run: () => Promise<PrayerTimesData>): Promise<PrayerTimesData> {
+  const existing = inFlight.get(url);
+  if (existing) return existing;
+  const p = run().finally(() => inFlight.delete(url));
+  inFlight.set(url, p);
+  return p;
+}
+
 export async function fetchPrayerTimesByCoords(
   lat: number,
   lng: number,
@@ -48,11 +60,13 @@ export async function fetchPrayerTimesByCoords(
   const d = date || new Date();
   const dateStr = dateToDDMMYYYY(d);
   const url = `${BASE_URL}/${dateStr}?latitude=${lat}&longitude=${lng}&method=${methodId}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`AlAdhan API error: ${res.status}`);
-  const json: AlAdhanResponse = await res.json();
-  if (json.code !== 200) throw new Error(`AlAdhan API error: ${json.status}`);
-  return normalizeResponse(json);
+  return dedupe(url, async () => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`AlAdhan API error: ${res.status}`);
+    const json: AlAdhanResponse = await res.json();
+    if (json.code !== 200) throw new Error(`AlAdhan API error: ${json.status}`);
+    return normalizeResponse(json);
+  });
 }
 
 export async function fetchPrayerTimesByCity(
@@ -63,12 +77,15 @@ export async function fetchPrayerTimesByCity(
 ): Promise<PrayerTimesData> {
   const d = date || new Date();
   const dateStr = dateToDDMMYYYY(d);
-  const url = `${BASE_URL}/${dateStr}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${methodId}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`AlAdhan API error: ${res.status}`);
-  const json: AlAdhanResponse = await res.json();
-  if (json.code !== 200) throw new Error(`AlAdhan API error: ${json.status}`);
-  return normalizeResponse(json);
+  // v1 /timings rejects city+country (HTTP 400); city lookup requires /timingsByCity
+  const url = `${CITY_URL}/${dateStr}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${methodId}`;
+  return dedupe(url, async () => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`AlAdhan API error: ${res.status}`);
+    const json: AlAdhanResponse = await res.json();
+    if (json.code !== 200) throw new Error(`AlAdhan API error: ${json.status}`);
+    return normalizeResponse(json);
+  });
 }
 
 function normalizeResponse(json: AlAdhanResponse): PrayerTimesData {
@@ -81,6 +98,11 @@ function normalizeResponse(json: AlAdhanResponse): PrayerTimesData {
     maghrib: parseTimeString(t.Maghrib),
     isha: parseTimeString(t.Isha),
   };
+  // Reject malformed payloads so nothing invalid is surfaced or cached
+  for (const time of Object.values(timings)) {
+    if (!/^\d{1,2}:\d{2}$/.test(time)) throw new Error('Malformed prayer timings in API response');
+  }
+  if (!json.data.meta.timezone) throw new Error('Missing timezone in API response');
   return {
     date: json.data.date.gregorian.date,
     timezone: json.data.meta.timezone,

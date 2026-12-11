@@ -70,10 +70,14 @@ export function usePrayerTimes() {
   locationRef.current = location;
   const storedMethodRef = useRef(storedMethod);
   storedMethodRef.current = storedMethod;
+  // Monotonic token: responses from superseded loads are discarded
+  const loadSeqRef = useRef(0);
 
   const resolvedMethodId = resolveMethodId(storedMethod, location);
 
   const loadTimes = useCallback(async (loc: SavedLocation, mId: number): Promise<void> => {
+    const token = ++loadSeqRef.current;
+    const isStale = () => token !== loadSeqRef.current;
     setLoading(true);
     setError(null);
     setIsCached(false);
@@ -85,6 +89,7 @@ export function usePrayerTimes() {
       } else {
         result = await fetchPrayerTimesByCity(loc.city, loc.country, mId);
       }
+      if (isStale()) return;
 
       result.city = loc.city;
       result.country = loc.country;
@@ -105,6 +110,7 @@ export function usePrayerTimes() {
       } else {
         tomorrowResult = await fetchPrayerTimesByCity(loc.city, loc.country, mId, tomorrow);
       }
+      if (isStale()) return;
       tomorrowResult.city = loc.city;
       tomorrowResult.country = loc.country;
       tomorrowResult.locationMode = loc.locationMode;
@@ -113,6 +119,7 @@ export function usePrayerTimes() {
       saveCache(tomorrowCacheKey, tomorrowResult);
       setTomorrowData(tomorrowResult);
     } catch (e) {
+      if (isStale()) return;
       const cached = loadCacheForLocation(loc, mId);
       if (cached) {
         setData(cached);
@@ -122,7 +129,7 @@ export function usePrayerTimes() {
         setError('fetch_error');
       }
     } finally {
-      setLoading(false);
+      if (!isStale()) setLoading(false);
     }
   }, []);
 
@@ -144,10 +151,10 @@ export function usePrayerTimes() {
             saveLocation(freshLoc);
             localStorage.setItem(LAST_REFRESH_KEY, String(Date.now()));
             loadTimes(freshLoc, resolveMethodId(storedMethodRef.current, freshLoc));
-          } else {
+          } else if (locationRef.current) {
             // Geolocation failed — use last known location
             localStorage.setItem(LAST_REFRESH_KEY, String(now));
-            loadTimes(location, resolvedMethodId);
+            loadTimes(locationRef.current, resolveMethodId(storedMethodRef.current, locationRef.current));
           }
         });
       } else {
