@@ -94,6 +94,12 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
           onSelectAuto={handleSelectAuto}
           onSelectManual={() => setShowPicker(true)}
         />
+        {showPicker && (
+          <LocationPicker
+            onSelect={handlePickerSelect}
+            onCancel={() => setShowPicker(false)}
+          />
+        )}
       </div>
     );
   }
