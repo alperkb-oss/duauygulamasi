@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { MapPin, Sunrise, Sun, CloudSun, Sunset, Moon, ChevronRight, Loader2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { usePrayerTimes } from '@/lib/usePrayerTimes';
+import { usePlaceLabel } from '@/lib/usePlaceLabel';
 import type { PrayerId } from '@/lib/prayerTimesTypes';
 import type { TranslationKey } from '@/lib/translations';
 
@@ -21,13 +22,16 @@ const PRAYER_META: { id: PrayerId; labelKey: TranslationKey; icon: typeof Sunris
 export function PrayerTimesSummary({ onOpen }: PrayerTimesSummaryProps) {
   const { t } = useI18n();
   const { location, data, loading, error, nextPrayer } = usePrayerTimes();
+  const { label: autoPlaceLabel } = usePlaceLabel(location);
 
   const locationLabel = useMemo(() => {
     if (!location) return t('prayerTimes.noLocation');
     if (location.city && location.country) return `${location.city}, ${location.country}`;
-    if (location.locationMode === 'auto') return t('prayerTimes.currentLocation');
+    if (location.locationMode === 'auto') {
+      return autoPlaceLabel ?? t('prayerTimes.autoLocationLabel');
+    }
     return location.country || t('prayerTimes.noLocation');
-  }, [location, t]);
+  }, [location, autoPlaceLabel, t]);
 
   const isNextToday = (id: PrayerId) => nextPrayer?.id === id && !nextPrayer.isTomorrow;
 

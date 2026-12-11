@@ -225,6 +225,23 @@ export type TranslationKey =
   | 'prayerTimes.currently'
   | 'prayerTimes.selectCurrentLocationDesc'
   | 'prayerTimes.timeUnavailable'
+  | 'prayerTimes.locationManage'
+  | 'prayerTimes.locationManageDesc'
+  | 'prayerTimes.modeAuto'
+  | 'prayerTimes.modeAutoDesc'
+  | 'prayerTimes.modeManual'
+  | 'prayerTimes.modeManualDesc'
+  | 'prayerTimes.selectMode'
+  | 'prayerTimes.continue'
+  | 'prayerTimes.save'
+  | 'prayerTimes.autoEnableFailed'
+  | 'prayerTimes.autoEnableDenied'
+  | 'prayerTimes.autoEnableTimeout'
+  | 'prayerTimes.autoEnableUnavailable'
+  | 'prayerTimes.autoEnableUnknown'
+  | 'prayerTimes.autoLocating'
+  | 'prayerTimes.autoResolvingName'
+  | 'prayerTimes.autoLocationLabel'
   | 'auth.signInTitle'
   | 'auth.signUpTitle'
   | 'auth.signIn'
@@ -457,6 +474,23 @@ const tr: TranslationDict = {
   'prayerTimes.currently': 'Şu an',
   'prayerTimes.selectCurrentLocationDesc': 'Bulunduğunuz ülke ve şehri seçin',
   'prayerTimes.timeUnavailable': 'Vakit bilgisi yok',
+  'prayerTimes.locationManage': 'Konum Yönetimi',
+  'prayerTimes.locationManageDesc': 'Namaz vakitleri konumunuza göre gösterilir',
+  'prayerTimes.modeAuto': 'Otomatik Konum',
+  'prayerTimes.modeAutoDesc': 'Cihazınızın konumuna göre namaz vakitleri',
+  'prayerTimes.modeManual': 'Manuel Konum',
+  'prayerTimes.modeManualDesc': 'Ülke ve şehri kendiniz seçin',
+  'prayerTimes.selectMode': 'Konum modu seçin',
+  'prayerTimes.continue': 'Devam',
+  'prayerTimes.save': 'Kaydet',
+  'prayerTimes.autoEnableFailed': 'Otomatik konum alınamadı.',
+  'prayerTimes.autoEnableDenied': 'Konum izni reddedildi. Tarayıcı ayarlarınızdan konum iznini açabilirsiniz.',
+  'prayerTimes.autoEnableTimeout': 'Konum alımı zaman aşımına uğradı.',
+  'prayerTimes.autoEnableUnavailable': 'Konum mevcut değil.',
+  'prayerTimes.autoEnableUnknown': 'Konum alınamadı.',
+  'prayerTimes.autoLocating': 'Konum alınıyor…',
+  'prayerTimes.autoResolvingName': 'Konum adı çözülüyor…',
+  'prayerTimes.autoLocationLabel': 'Otomatik konum',
   'auth.signInTitle': 'Giriş Yap',
   'auth.signUpTitle': 'Hesap Oluştur',
   'auth.signIn': 'Giriş Yap',
@@ -698,6 +732,23 @@ const en: TranslationDict = {
   'prayerTimes.currently': 'Currently',
   'prayerTimes.selectCurrentLocationDesc': 'Select the country and city where you are currently located',
   'prayerTimes.timeUnavailable': 'Time unavailable',
+  'prayerTimes.locationManage': 'Location Management',
+  'prayerTimes.locationManageDesc': 'Prayer times are shown for your location',
+  'prayerTimes.modeAuto': 'Automatic Location',
+  'prayerTimes.modeAutoDesc': 'Prayer times based on your device location',
+  'prayerTimes.modeManual': 'Manual Location',
+  'prayerTimes.modeManualDesc': 'Choose your country and city yourself',
+  'prayerTimes.selectMode': 'Select location mode',
+  'prayerTimes.continue': 'Continue',
+  'prayerTimes.save': 'Save',
+  'prayerTimes.autoEnableFailed': 'Could not get automatic location.',
+  'prayerTimes.autoEnableDenied': 'Location permission was denied. You can enable it in your browser settings.',
+  'prayerTimes.autoEnableTimeout': 'Getting your location timed out.',
+  'prayerTimes.autoEnableUnavailable': 'Location is not available.',
+  'prayerTimes.autoEnableUnknown': 'Could not get your location.',
+  'prayerTimes.autoLocating': 'Getting location…',
+  'prayerTimes.autoResolvingName': 'Resolving location name…',
+  'prayerTimes.autoLocationLabel': 'Automatic location',
   'auth.signInTitle': 'Sign In',
   'auth.signUpTitle': 'Create Account',
   'auth.signIn': 'Sign In',
@@ -939,6 +990,23 @@ const ar: TranslationDict = {
   'prayerTimes.currently': 'حالياً',
   'prayerTimes.selectCurrentLocationDesc': 'اختر الدولة والمدينة التي تتواجد فيها حالياً',
   'prayerTimes.timeUnavailable': 'الوقت غير متاح',
+  'prayerTimes.locationManage': 'إدارة الموقع',
+  'prayerTimes.locationManageDesc': 'تُعرض مواقيت الصلاة حسب موقعك',
+  'prayerTimes.modeAuto': 'الموقع التلقائي',
+  'prayerTimes.modeAutoDesc': 'مواقيت الصلاة حسب موقع جهازك',
+  'prayerTimes.modeManual': 'الموقع اليدوي',
+  'prayerTimes.modeManualDesc': 'اختر البلد والمدينة بنفسك',
+  'prayerTimes.selectMode': 'اختر وضع الموقع',
+  'prayerTimes.continue': 'متابعة',
+  'prayerTimes.save': 'حفظ',
+  'prayerTimes.autoEnableFailed': 'تعذر الحصول على الموقع التلقائي.',
+  'prayerTimes.autoEnableDenied': 'تم رفض إذن الموقع. يمكنك تفعيله من إعدادات المتصفح.',
+  'prayerTimes.autoEnableTimeout': 'انتهت المهلة أثناء الحصول على موقعك.',
+  'prayerTimes.autoEnableUnavailable': 'الموقع غير متاح.',
+  'prayerTimes.autoEnableUnknown': 'تعذر الحصول على موقعك.',
+  'prayerTimes.autoLocating': 'جارٍ تحديد الموقع…',
+  'prayerTimes.autoResolvingName': 'جارٍ تحديد اسم الموقع…',
+  'prayerTimes.autoLocationLabel': 'موقع تلقائي',
   'auth.signInTitle': 'تسجيل الدخول',
   'auth.signUpTitle': 'إنشاء حساب',
   'auth.signIn': 'دخول',
@@ -1180,6 +1248,23 @@ const de: TranslationDict = {
   'prayerTimes.currently': 'Aktuell',
   'prayerTimes.selectCurrentLocationDesc': 'Wählen Sie das Land und die Stadt, in der Sie sich aktuell befinden',
   'prayerTimes.timeUnavailable': 'Zeit nicht verfügbar',
+  'prayerTimes.locationManage': 'Standortverwaltung',
+  'prayerTimes.locationManageDesc': 'Gebetszeiten werden für Ihren Standort angezeigt',
+  'prayerTimes.modeAuto': 'Automatischer Standort',
+  'prayerTimes.modeAutoDesc': 'Gebetszeiten nach dem Standort Ihres Geräts',
+  'prayerTimes.modeManual': 'Manueller Standort',
+  'prayerTimes.modeManualDesc': 'Land und Stadt selbst wählen',
+  'prayerTimes.selectMode': 'Standortmodus wählen',
+  'prayerTimes.continue': 'Weiter',
+  'prayerTimes.save': 'Speichern',
+  'prayerTimes.autoEnableFailed': 'Automatischer Standort konnte nicht ermittelt werden.',
+  'prayerTimes.autoEnableDenied': 'Standortberechtigung wurde abgelehnt. Sie können sie in den Browser-Einstellungen aktivieren.',
+  'prayerTimes.autoEnableTimeout': 'Zeitüberschreitung beim Ermitteln Ihres Standorts.',
+  'prayerTimes.autoEnableUnavailable': 'Standort ist nicht verfügbar.',
+  'prayerTimes.autoEnableUnknown': 'Ihr Standort konnte nicht ermittelt werden.',
+  'prayerTimes.autoLocating': 'Standort wird ermittelt…',
+  'prayerTimes.autoResolvingName': 'Standortname wird ermittelt…',
+  'prayerTimes.autoLocationLabel': 'Automatischer Standort',
   'auth.signInTitle': 'Anmelden',
   'auth.signUpTitle': 'Konto erstellen',
   'auth.signIn': 'Anmelden',
@@ -1421,6 +1506,23 @@ const fr: TranslationDict = {
   'prayerTimes.currently': 'Actuellement',
   'prayerTimes.selectCurrentLocationDesc': 'Sélectionnez le pays et la ville où vous vous trouvez actuellement',
   'prayerTimes.timeUnavailable': 'Heure non disponible',
+  'prayerTimes.locationManage': 'Gestion de la localisation',
+  'prayerTimes.locationManageDesc': 'Les horaires de prière sont affichés selon votre position',
+  'prayerTimes.modeAuto': 'Position automatique',
+  'prayerTimes.modeAutoDesc': 'Horaires de prière selon la position de votre appareil',
+  'prayerTimes.modeManual': 'Position manuelle',
+  'prayerTimes.modeManualDesc': 'Choisissez vous-même votre pays et votre ville',
+  'prayerTimes.selectMode': 'Choisir le mode de localisation',
+  'prayerTimes.continue': 'Continuer',
+  'prayerTimes.save': 'Enregistrer',
+  'prayerTimes.autoEnableFailed': 'Impossible d\'obtenir la position automatique.',
+  'prayerTimes.autoEnableDenied': 'Autorisation de localisation refusée. Vous pouvez l\'activer dans les paramètres du navigateur.',
+  'prayerTimes.autoEnableTimeout': 'Délai dépassé lors de l\'obtention de votre position.',
+  'prayerTimes.autoEnableUnavailable': 'Position non disponible.',
+  'prayerTimes.autoEnableUnknown': 'Impossible d\'obtenir votre position.',
+  'prayerTimes.autoLocating': 'Obtention de la position…',
+  'prayerTimes.autoResolvingName': 'Résolution du nom du lieu…',
+  'prayerTimes.autoLocationLabel': 'Position automatique',
   'auth.signInTitle': 'Connexion',
   'auth.signUpTitle': 'Créer un compte',
   'auth.signIn': 'Se connecter',

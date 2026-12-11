@@ -4,8 +4,10 @@ import {
   Sunrise, Sun, Sunset, Moon, CloudSun, RefreshCw, AlertCircle,
 } from 'lucide-react';
 import { localeTag, useI18n } from '@/lib/i18n';
-import { usePrayerTimes } from '@/lib/usePrayerTimes';
+import { usePlaceLabel } from '@/lib/usePlaceLabel';
+import { usePrayerTimes, AutoEnableError, GeoPermissionError } from '@/lib/usePrayerTimes';
 import { LocationPicker } from './LocationPicker';
+import { LocationManagementView } from './LocationManagementView';
 import type { PrayerId, NextPrayerInfo } from '@/lib/prayerTimesTypes';
 import type { TranslationKey } from '@/lib/translations';
 
@@ -26,21 +28,23 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
   const { t, lang } = useI18n();
   const {
     location, data, loading, error, isCached, geoError,
-    requestGeolocation, setManualLocation, retry, nextPrayer,
+    requestGeolocation, enableAutoLocation, setManualLocation, retry, nextPrayer,
   methodMode, currentMethod,
   } = usePrayerTimes();
   const [showPicker, setShowPicker] = useState(false);
+  const [showManager, setShowManager] = useState(false);
 
   const locale = localeTag(lang);
+  const { label: autoPlaceLabel } = usePlaceLabel(location);
 
   const locationLabel = useMemo(() => {
     if (!location) return '';
     if (location.city && location.country) return `${location.city}, ${location.country}`;
     if (location.locationMode === 'auto') {
-      return t('prayerTimes.currentLocation');
+      return autoPlaceLabel ?? t('prayerTimes.autoLocationLabel');
     }
     return location.country || '';
-  }, [location, t]);
+  }, [location, autoPlaceLabel, t]);
 
   const todayLabel = useMemo(() => {
     if (!data) {
@@ -59,6 +63,19 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
   const handlePickerSelect = (country: string, city: string) => {
     setManualLocation(country, city);
     setShowPicker(false);
+    setShowManager(false);
+  };
+
+  const handleSelectAuto = async () => {
+    try {
+      await enableAutoLocation();
+      setShowManager(false);
+    } catch (err: unknown) {
+      if (!(err instanceof AutoEnableError) && !(err instanceof GeoPermissionError)) {
+        throw err;
+      }
+      // Failure stays on the manager screen with a localized error + retry
+    }
   };
 
   const geoErrorMessage: TranslationKey | null =
@@ -68,6 +85,19 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
     : null;
 
   const isAutoMode = location?.locationMode === 'auto';
+
+  if (showManager) {
+    return (
+      <div className="px-4 pt-6 pb-24 animate-fade-in">
+        <LocationManagementView
+          location={location}
+          onBack={() => setShowManager(false)}
+          onSelectAuto={handleSelectAuto}
+          onSelectManual={() => setShowPicker(true)}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="px-4 pt-6 pb-24 space-y-5 animate-fade-in">
@@ -107,7 +137,7 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
               {t('prayerTimes.useMyLocation')}
             </button>
             <button
-              onClick={() => setShowPicker(true)}
+              onClick={() => setShowManager(true)}
               className="w-full flex items-center justify-center gap-2 btn-ghost"
             >
               <Map className="w-4 h-4" />
@@ -155,7 +185,7 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
                 </div>
               </div>
               <button
-                onClick={() => setShowPicker(true)}
+                onClick={() => setShowManager(true)}
                 className="text-xs text-gold-400 hover:text-gold-300 transition-colors shrink-0 px-3 py-1.5 rounded-lg bg-gold-400/10 border border-gold-400/20"
               >
                 {t('prayerTimes.changeLocation')}
@@ -257,7 +287,7 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
 
           {/* Change current location button — always available */}
           <button
-            onClick={() => setShowPicker(true)}
+            onClick={() => setShowManager(true)}
             className="w-full flex items-center justify-center gap-2 text-sm text-midnight-400 hover:text-gold-400 transition-colors py-2.5 border border-emerald-800/30 rounded-xl"
           >
             <Map className="w-4 h-4" />

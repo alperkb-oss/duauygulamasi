@@ -78,6 +78,40 @@ export function getMethodById(id: number): CalculationMethod | undefined {
   return CALCULATION_METHODS.find((m) => m.id === id);
 }
 
+let countryNameIndex: Map<string, string[]> | null = null;
+
+function getCountryNameIndex(): Map<string, string[]> {
+  if (!countryNameIndex) {
+    countryNameIndex = new Map();
+    try {
+      const displayNames = new Intl.DisplayNames(['en'], { type: 'region' });
+      for (let i = 65; i <= 90; i++) {
+        for (let j = 65; j <= 90; j++) {
+          const code = String.fromCharCode(i) + String.fromCharCode(j);
+          try {
+            const name = displayNames.of(code);
+            if (name && name !== code) {
+              const existing = countryNameIndex.get(name) ?? [];
+              countryNameIndex.set(name, [...existing, code]);
+            }
+          } catch {
+            // Skip non-region codes
+          }
+        }
+      }
+    } catch {
+      // Intl.DisplayNames unavailable — fall back to raw names
+    }
+  }
+  return countryNameIndex;
+}
+
+export function getCountryCodeForApi(country: string): string {
+  const index = getCountryNameIndex();
+  const code = index.get(country.trim());
+  return code ? code[0] : country;
+}
+
 export function normalizeCoords(lat: number, lng: number, precision = 2): string {
   return `${lat.toFixed(precision)},${lng.toFixed(precision)}`;
 }
