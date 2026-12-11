@@ -309,6 +309,7 @@ export function usePrayerTimes() {
   return {
     location,
     data,
+    tomorrowData,
     loading,
     error,
     isCached,

@@ -4,6 +4,7 @@ import {
   Sunrise, Sun, Sunset, Moon, CloudSun, RefreshCw, AlertCircle,
 } from 'lucide-react';
 import { localeTag, useI18n } from '@/lib/i18n';
+import { useCountdown, getNextPrayerTarget, formatCountdown } from '@/lib/useCountdown';
 import { usePrayerTimes, AutoEnableError, GeoPermissionError } from '@/lib/usePrayerTimes';
 import { LocationPicker } from './LocationPicker';
 import { LocationManagementView } from './LocationManagementView';
@@ -26,7 +27,7 @@ const PRAYER_META: { id: PrayerId; labelKey: TranslationKey; icon: typeof Sunris
 export function PrayerTimes({ onBack }: PrayerTimesProps) {
   const { t, lang } = useI18n();
   const {
-    location, data, loading, error, isCached, geoError,
+    location, data, tomorrowData, loading, error, isCached, geoError,
     requestGeolocation, enableAutoLocation, setManualLocation, retry, nextPrayer,
   methodMode, currentMethod,
   } = usePrayerTimes();
@@ -84,6 +85,8 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
 
   const isAutoMode = location?.locationMode === 'auto';
   const locationCardVisible = !!location;
+  const targetTs = getNextPrayerTarget(data, tomorrowData, nextPrayer);
+  const remaining = useCountdown(targetTs);
 
   if (showManager) {
     return (
@@ -212,7 +215,7 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
           {/* Next prayer banner */}
           {nextPrayer && (
             <div className="glass-card p-4 border-gold-400/20">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs text-gold-400 uppercase tracking-wider mb-1">{t('prayerTimes.nextPrayer')}</p>
                   <div className="flex items-baseline gap-2">
@@ -230,6 +233,11 @@ export function PrayerTimes({ onBack }: PrayerTimesProps) {
                 {nextPrayer.isTomorrow && (
                   <span className="text-[10px] uppercase tracking-wider text-midnight-500 px-2 py-1 rounded bg-midnight-800/50">
                     {t('prayerTimes.tomorrow')}
+                  </span>
+                )}
+                {remaining != null && (
+                  <span className="text-lg font-mono font-bold tabular-nums text-gold-100 shrink-0">
+                    {formatCountdown(remaining)}
                   </span>
                 )}
               </div>

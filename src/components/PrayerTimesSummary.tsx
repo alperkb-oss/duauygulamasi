@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { MapPin, Sunrise, Sun, CloudSun, Sunset, Moon, ChevronRight, Loader2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { usePrayerTimes } from '@/lib/usePrayerTimes';
+import { useCountdown, getNextPrayerTarget, formatCountdown } from '@/lib/useCountdown';
 import type { PrayerId } from '@/lib/prayerTimesTypes';
 import type { TranslationKey } from '@/lib/translations';
 
@@ -20,7 +21,9 @@ const PRAYER_META: { id: PrayerId; labelKey: TranslationKey; icon: typeof Sunris
 
 export function PrayerTimesSummary({ onOpen }: PrayerTimesSummaryProps) {
   const { t } = useI18n();
-  const { location, data, loading, error, nextPrayer } = usePrayerTimes();
+  const { location, data, tomorrowData, loading, error, nextPrayer } = usePrayerTimes();
+  const targetTs = getNextPrayerTarget(data, tomorrowData, nextPrayer);
+  const remaining = useCountdown(targetTs);
 
   const locationLabel = useMemo(() => {
     if (!location) return t('prayerTimes.noLocation');
@@ -76,6 +79,11 @@ export function PrayerTimesSummary({ onOpen }: PrayerTimesSummaryProps) {
               ) : null}
             </div>
           </div>
+          {remaining != null && (
+            <p className="text-xs font-mono font-semibold tabular-nums text-natural-teal text-end mt-0.5">
+              {formatCountdown(remaining)}
+            </p>
+          )}
 
           <div className="grid grid-cols-3 gap-1.5 mt-3">
             {PRAYER_META.map(({ id, labelKey, icon: Icon }) => {
