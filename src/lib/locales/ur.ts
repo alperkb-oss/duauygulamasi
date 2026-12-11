@@ -119,6 +119,8 @@ const ur: TranslationDict = {
   'counter.times': 'بار',
   'counter.markAllRead': 'سب کو پڑھا ہوا نشان لگائیں',
   'counter.reset': 'ری سیٹ',
+  'counter.showReading': 'پڑھنے کا متن',
+  'counter.hideReading': 'متن چھپائیں',
   'counter.confirmTitle': 'کیا آپ یقین رکھتے ہیں؟',
   'counter.confirmMessage': 'باقی تعداد مکمل سمجھی جائے گی۔',
   'counter.confirmYes': 'ہاں، مکمل کریں',

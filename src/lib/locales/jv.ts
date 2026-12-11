@@ -119,6 +119,8 @@ const jv: TranslationDict = {
   'counter.times': 'ping',
   'counter.markAllRead': 'Tandhani Kabeh Wis Wacan',
   'counter.reset': 'Setel ulang',
+  'counter.showReading': 'Teks Wacan',
+  'counter.hideReading': 'Dhelikake Teks',
   'counter.confirmTitle': 'Yakin?',
   'counter.confirmMessage': 'Cacah sing isih ana bakal dianggep rampung.',
   'counter.confirmYes': 'Ya, Rampungna',

@@ -119,6 +119,8 @@ const ms: TranslationDict = {
   'counter.times': 'kali',
   'counter.markAllRead': 'Tanda Semua Sudah Dibaca',
   'counter.reset': 'Set semula',
+  'counter.showReading': 'Teks Bacaan',
+  'counter.hideReading': 'Sembunyikan Teks',
   'counter.confirmTitle': 'Anda pasti?',
   'counter.confirmMessage': 'Bilangan berbaki akan dikira sebagai selesai.',
   'counter.confirmYes': 'Ya, Selesaikan',

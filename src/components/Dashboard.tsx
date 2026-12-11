@@ -34,6 +34,8 @@ export function Dashboard({ onNavigate }: DashboardProps) {
     planDetailId: string;
     prayerName: string;
     prayerMeaning: string;
+    arabicText: string | null;
+    transliteration: string | null;
     targetCount: number;
     session: 'morning' | 'evening';
     progress: UserDailyProgress;
@@ -449,6 +451,8 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                                   planDetailId: pd.id,
                                   prayerName: pd.prayers.name,
                                   prayerMeaning: pd.prayers.meaning || '',
+                                  arabicText: pd.prayers.arabic_text,
+                                  transliteration: pd.prayers.turkish_transliteration,
                                   targetCount: pd.target_count_morning,
                                   session: 'morning',
                                   progress: p,
@@ -469,6 +473,8 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                                   planDetailId: pd.id,
                                   prayerName: pd.prayers.name,
                                   prayerMeaning: pd.prayers.meaning || '',
+                                  arabicText: pd.prayers.arabic_text,
+                                  transliteration: pd.prayers.turkish_transliteration,
                                   targetCount: pd.target_count_evening,
                                   session: 'evening',
                                   progress: p,
@@ -494,6 +500,8 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           planDetailId={counterState.planDetailId}
           prayerName={counterState.prayerName}
           prayerMeaning={counterState.prayerMeaning}
+          arabicText={counterState.arabicText}
+          transliteration={counterState.transliteration}
           targetCount={counterState.targetCount}
           session={counterState.session}
           progress={counterState.progress}

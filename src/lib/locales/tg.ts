@@ -119,6 +119,8 @@ const tg: TranslationDict = {
   'counter.times': 'бор',
   'counter.markAllRead': 'Ҳамаро хондашуда ҳисоб кардан',
   'counter.reset': 'Ба ҳолати аввул',
+  'counter.showReading': 'Матни хондан',
+  'counter.hideReading': 'Матнро пинҳон кунед',
   'counter.confirmTitle': 'Мутмаин ҳастед?',
   'counter.confirmMessage': 'Шумораи боқимонда хондашуда ҳисоб карда мешавад.',
   'counter.confirmYes': 'Ҳа, анҷом',

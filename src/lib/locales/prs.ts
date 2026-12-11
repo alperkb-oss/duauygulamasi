@@ -120,6 +120,8 @@ const prs: TranslationDict = {
   'counter.times': 'بار',
   'counter.markAllRead': 'علامت‌گذاری همه خوانده‌شده',
   'counter.reset': 'نُل کردن',
+  'counter.showReading': 'متن خواندن',
+  'counter.hideReading': 'پنهان کردن متن',
   'counter.confirmTitle': 'مطمئن هستید؟',
   'counter.confirmMessage': 'تعداد باقی‌مانده خوانده‌شده حساب می‌شود.',
   'counter.confirmYes': 'بلی، تکمیل',

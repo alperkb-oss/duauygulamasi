@@ -119,6 +119,8 @@ const bn: TranslationDict = {
   'counter.times': 'বার',
   'counter.markAllRead': 'সব পঠিত হিসেবে চিহ্নিত করুন',
   'counter.reset': 'রিসেট',
+  'counter.showReading': 'পাঠ্য',
+  'counter.hideReading': 'পাঠ্য লুকান',
   'counter.confirmTitle': 'আপনি নিশ্চিত?',
   'counter.confirmMessage': 'বাকি সংখ্যাগুলো সম্পন্ন হিসেবে গণ্য হবে।',
   'counter.confirmYes': 'হ্যাঁ, সম্পন্ন করুন',

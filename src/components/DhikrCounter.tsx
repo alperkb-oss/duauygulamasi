@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Check, RotateCcw, CheckCheck, Moon, Sun, ChevronLeft, AlertCircle } from 'lucide-react';
+import { Check, RotateCcw, CheckCheck, Moon, Sun, ChevronLeft, BookOpen, AlertCircle } from 'lucide-react';
 import { ConfirmDialog } from './ConfirmDialog';
 import { supabase } from '@/lib/supabase';
 import type { UserDailyProgress } from '@/lib/supabase';
@@ -9,6 +9,8 @@ type DhikrCounterProps = {
   planDetailId: string;
   prayerName: string;
   prayerMeaning: string;
+  arabicText?: string | null;
+  transliteration?: string | null;
   targetCount: number;
   session: 'morning' | 'evening';
   progress: UserDailyProgress;
@@ -20,6 +22,8 @@ export function DhikrCounter({
   planDetailId: _planDetailId,
   prayerName,
   prayerMeaning,
+  arabicText,
+  transliteration,
   targetCount,
   session,
   progress,
@@ -33,6 +37,7 @@ export function DhikrCounter({
 
   const [count, setCount] = useState(currentCount);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [showReading, setShowReading] = useState(true);
   const [isAnimating, setIsAnimating] = useState(false);
   const [dbError, setDbError] = useState(false);
   const ringRef = useRef<SVGCircleElement>(null);
@@ -141,7 +146,7 @@ export function DhikrCounter({
   const sessionLabel = isMorning ? t('counter.morningSession') : t('counter.eveningSession');
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-natural-background/95 backdrop-blur-xl animate-fade-in">
+    <div className="fixed inset-0 z-50 flex flex-col bg-natural-background/95 backdrop-blur-xl animate-fade-in overflow-y-auto">
       <div className="flex items-center justify-between px-5 pt-6 pb-2">
         <button
           onClick={onClose}
@@ -157,14 +162,67 @@ export function DhikrCounter({
 
       <div className="text-center px-6 pt-4 pb-2">
         <h2 className="text-2xl font-display font-bold text-gold-100">{prayerName}</h2>
-        {prayerMeaning && (
-          <p className="text-sm text-midnight-400 mt-1 max-w-xs mx-auto leading-relaxed">
-            {prayerMeaning}
-          </p>
-        )}
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6">
+      {(arabicText || transliteration || prayerMeaning) && (
+        <div className="px-5">
+          <button
+            onClick={() => setShowReading((v) => !v)}
+            aria-expanded={showReading}
+            className="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-emerald-900/60 border border-emerald-800/40 text-sm font-medium text-gold-200 hover:bg-emerald-800/60 transition-colors"
+          >
+            <BookOpen className="w-4 h-4" />
+            {showReading ? t('counter.hideReading') : t('counter.showReading')}
+          </button>
+        </div>
+      )}
+
+      {(arabicText || transliteration || prayerMeaning) && showReading && (
+        <div className="px-5 pt-3">
+          <div className="glass-card rounded-2xl border border-natural-border/60 p-4 space-y-4 max-h-[40vh] overflow-y-auto">
+            {arabicText && (
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-midnight-500 font-medium mb-1.5">
+                  {t('library.arabic')}
+                </p>
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="whitespace-pre-wrap text-right leading-loose text-lg text-natural-ink"
+                  style={{ fontFamily: 'Amiri, serif' }}
+                >
+                  {arabicText}
+                </p>
+              </div>
+            )}
+            {transliteration && (
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-midnight-500 font-medium mb-1.5">
+                  {t('library.transliteration')}
+                </p>
+                <p
+                  dir="ltr"
+                  className="whitespace-pre-wrap text-left leading-relaxed text-sm italic text-gold-100"
+                >
+                  {transliteration}
+                </p>
+              </div>
+            )}
+            {prayerMeaning && (
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-midnight-500 font-medium mb-1.5">
+                  {t('library.meaning')}
+                </p>
+                <p className="whitespace-pre-wrap leading-relaxed text-sm text-midnight-200">
+                  {prayerMeaning}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-6">
         <div className="relative">
           <svg
             width="280"

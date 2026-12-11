@@ -119,6 +119,8 @@ const ps: TranslationDict = {
   'counter.times': 'ځله',
   'counter.markAllRead': 'ټول لوستلي په نښه کړئ',
   'counter.reset': 'بیرته راګرځول',
+  'counter.showReading': 'د لوستلو متن',
+  'counter.hideReading': 'مټ پټول',
   'counter.confirmTitle': 'ډاډه یاست؟',
   'counter.confirmMessage': 'پاتې شمېرې بشپړې ګڼل کیږي.',
   'counter.confirmYes': 'هو، بشپړ یې کړئ',

@@ -119,6 +119,8 @@ const id: TranslationDict = {
   'counter.times': 'kali',
   'counter.markAllRead': 'Tandai Semua Sudah Dibaca',
   'counter.reset': 'Atur ulang',
+  'counter.showReading': 'Teks Bacaan',
+  'counter.hideReading': 'Sembunyikan Teks',
   'counter.confirmTitle': 'Anda yakin?',
   'counter.confirmMessage': 'Jumlah tersisa akan dianggap selesai.',
   'counter.confirmYes': 'Ya, Selesaikan',

@@ -155,6 +155,8 @@ export type TranslationKey =
   | 'counter.times'
   | 'counter.markAllRead'
   | 'counter.reset'
+  | 'counter.showReading'
+  | 'counter.hideReading'
   | 'counter.confirmTitle'
   | 'counter.confirmMessage'
   | 'counter.confirmYes'
@@ -430,6 +432,8 @@ const tr: TranslationDict = {
   'counter.times': 'kez',
   'counter.markAllRead': 'Tümünü Okundu Say',
   'counter.reset': 'Sıfırla',
+  'counter.showReading': 'Okuma Metni',
+  'counter.hideReading': 'Metni Gizle',
   'counter.confirmTitle': 'Emin misiniz?',
   'counter.confirmMessage': 'Kalan sayılar tamamlanmış sayılacak.',
   'counter.confirmYes': 'Evet, Tamamla',
@@ -704,6 +708,8 @@ const en: TranslationDict = {
   'counter.times': 'times',
   'counter.markAllRead': 'Mark All as Read',
   'counter.reset': 'Reset',
+  'counter.showReading': 'Reading Text',
+  'counter.hideReading': 'Hide Text',
   'counter.confirmTitle': 'Are you sure?',
   'counter.confirmMessage': 'Remaining counts will be marked as completed.',
   'counter.confirmYes': 'Yes, Complete',
@@ -978,6 +984,8 @@ const ar: TranslationDict = {
   'counter.times': 'مرة',
   'counter.markAllRead': 'تعليم الكل كمقروء',
   'counter.reset': 'إعادة تعيين',
+  'counter.showReading': 'نص القراءة',
+  'counter.hideReading': 'إخفاء النص',
   'counter.confirmTitle': 'هل أنت متأكد؟',
   'counter.confirmMessage': 'سيتم تعليم الأعداد المتبقية كمكتملة.',
   'counter.confirmYes': 'نعم، أكمل',
@@ -1252,6 +1260,8 @@ const de: TranslationDict = {
   'counter.times': 'mal',
   'counter.markAllRead': 'Alle als gelesen markieren',
   'counter.reset': 'Zurücksetzen',
+  'counter.showReading': 'Lesetext',
+  'counter.hideReading': 'Text ausblenden',
   'counter.confirmTitle': 'Sind Sie sicher?',
   'counter.confirmMessage': 'Verbleibende Zählungen werden als abgeschlossen markiert.',
   'counter.confirmYes': 'Ja, Abschließen',
@@ -1526,6 +1536,8 @@ const fr: TranslationDict = {
   'counter.times': 'fois',
   'counter.markAllRead': 'Tout Marquer comme Lu',
   'counter.reset': 'Réinitialiser',
+  'counter.showReading': 'Texte de lecture',
+  'counter.hideReading': 'Masquer le texte',
   'counter.confirmTitle': 'Êtes-vous sûr?',
   'counter.confirmMessage': 'Les comptes restants seront marqués comme terminés.',
   'counter.confirmYes': 'Oui, Terminer',

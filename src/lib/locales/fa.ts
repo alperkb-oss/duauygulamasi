@@ -119,6 +119,8 @@ const fa: TranslationDict = {
   'counter.times': 'بار',
   'counter.markAllRead': 'علامت‌گذاری همه به عنوان خوانده‌شده',
   'counter.reset': 'بازنشانی',
+  'counter.showReading': 'متن خواندن',
+  'counter.hideReading': 'پنهان کردن متن',
   'counter.confirmTitle': 'مطمئن هستید؟',
   'counter.confirmMessage': 'تعداد باقی‌مانده خوانده‌شده محسوب می‌شود.',
   'counter.confirmYes': 'بله، تکمیل کن',

@@ -119,6 +119,8 @@ const pa: TranslationDict = {
   'counter.times': 'ਵਾਰ',
   'counter.markAllRead': 'ਸਭ ਪੜ੍ਹਿਆ ਹੋਇਆ ਚਿੰਨ੍ਹਿਤ ਕਰੋ',
   'counter.reset': 'ਰੀਸੈਟ',
+  'counter.showReading': 'ਪੜ੍ਹਨ ਦੀ ਲਿਖਤ',
+  'counter.hideReading': 'ਲਿਖਤ ਲੁਕਾਓ',
   'counter.confirmTitle': 'ਪੱਕਾ?',
   'counter.confirmMessage': 'ਬਾਕੀ ਗਿਣਤੀਆਂ ਪੂਰੀਆਂ ਮੰਨੀਆਂ ਜਾਣਗੀਆਂ।',
   'counter.confirmYes': 'ਹਾਂ, ਪੂਰਾ ਕਰੋ',
