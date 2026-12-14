@@ -12,6 +12,7 @@ import {
   fetchVerses,
 } from '@/lib/quranService';
 import { quranDbLanguageCode } from '@/lib/quranLanguages';
+import { getQuranReaderSession, updateQuranReaderSession } from '@/lib/quranReaderSession';
 
 type QuranReaderProps = {
   onBack: () => void;
@@ -47,15 +48,16 @@ export function QuranReader({ onBack }: QuranReaderProps) {
   const [window_, setWindow_] = useState<WindowState | null>(null);
   const [load, setLoad] = useState<LoadState>({ status: 'loading' });
 
-  const [showArabic, setShowArabic] = useState(true);
-  const [showPronunciation, setShowPronunciation] = useState(true);
-  const [showTranslation, setShowTranslation] = useState(true);
+  const [showArabic, setShowArabic] = useState(() => getQuranReaderSession().showArabic);
+  const [showPronunciation, setShowPronunciation] = useState(() => getQuranReaderSession().showPronunciation);
+  const [showTranslation, setShowTranslation] = useState(() => getQuranReaderSession().showTranslation);
 
   const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; messageKey: TranslationKey } | null>(
     null
   );
 
   const requestSeq = useRef(0);
+  const initialSessionRef = useRef(getQuranReaderSession());
 
   const dbLang = quranDbLanguageCode(lang);
   const arabicSource = useMemo(
@@ -67,6 +69,10 @@ export function QuranReader({ onBack }: QuranReaderProps) {
     [sources, dbLang]
   );
   const translationDirection = translationSource?.direction === 'RTL' ? 'rtl' : 'ltr';
+  const translationAvailable =
+    dbLang !== 'ar' &&
+    (sources === null ||
+      (!!translationSource && (load.status !== 'ready' || load.content.translations.length > 0)));
 
   useEffect(() => {
     let cancelled = false;
@@ -76,9 +82,21 @@ export function QuranReader({ onBack }: QuranReaderProps) {
         if (cancelled) return;
         setSurahList(surahs);
         setSources(srcs);
-        const first = surahs[0];
-        if (first) setWindow_({ surah: first, startAyah: 1 });
-        else setListError(true);
+        const saved = initialSessionRef.current;
+        const restored =
+          saved.surahNumber != null && saved.startAyah != null
+            ? surahs.find((s) => s.surah_number === saved.surahNumber)
+            : undefined;
+        if (restored) {
+          setWindow_({
+            surah: restored,
+            startAyah: Math.min(Math.max(1, saved.startAyah!), restored.verse_count),
+          });
+        } else {
+          const first = surahs[0];
+          if (first) setWindow_({ surah: first, startAyah: 1 });
+          else setListError(true);
+        }
       } catch {
         if (!cancelled) setListError(true);
       }
@@ -155,7 +173,36 @@ export function QuranReader({ onBack }: QuranReaderProps) {
     setWindow_((w) => (w ? { ...w, startAyah: Math.min(Math.max(1, ayah), w.surah.verse_count) } : w));
   }, []);
 
-  const anySectionVisible = showArabic || showPronunciation || showTranslation;
+  useEffect(() => {
+    updateQuranReaderSession({ showArabic, showPronunciation, showTranslation });
+  }, [showArabic, showPronunciation, showTranslation]);
+
+  useEffect(() => {
+    if (surahNumber != null && startAyah != null) {
+      updateQuranReaderSession({ surahNumber, startAyah });
+    }
+  }, [surahNumber, startAyah]);
+
+  useEffect(() => {
+    if (!showArabic && !showPronunciation && !translationAvailable) {
+      setShowArabic(true);
+    }
+  }, [showArabic, showPronunciation, translationAvailable]);
+
+  const toggleArabic = () => {
+    if (showArabic && !showPronunciation && !(showTranslation && translationAvailable)) return;
+    setShowArabic((v) => !v);
+  };
+
+  const togglePronunciation = () => {
+    if (showPronunciation && !showArabic && !(showTranslation && translationAvailable)) return;
+    setShowPronunciation((v) => !v);
+  };
+
+  const toggleTranslation = () => {
+    if (showTranslation && !showArabic && !showPronunciation) return;
+    setShowTranslation((v) => !v);
+  };
 
   const buildCopyText = useCallback(() => {
     if (load.status !== 'ready' || !window_) return null;
@@ -306,22 +353,25 @@ export function QuranReader({ onBack }: QuranReaderProps) {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <SectionToggle active={showArabic} onClick={() => setShowArabic((v) => !v)} label={t('quran.sectionArabic')} />
+        <SectionToggle
+          active={showArabic}
+          onClick={toggleArabic}
+          disabled={showArabic && !showPronunciation && !(showTranslation && translationAvailable)}
+          label={t('quran.sectionArabic')}
+        />
         <SectionToggle
           active={showPronunciation}
-          onClick={() => setShowPronunciation((v) => !v)}
+          onClick={togglePronunciation}
+          disabled={showPronunciation && !showArabic && !(showTranslation && translationAvailable)}
           label={t('quran.sectionPronunciation')}
         />
         <SectionToggle
           active={showTranslation}
-          onClick={() => setShowTranslation((v) => !v)}
+          onClick={toggleTranslation}
+          disabled={showTranslation && !showArabic && !showPronunciation}
           label={t('quran.sectionTranslation')}
         />
       </div>
-
-      {!anySectionVisible && (
-        <p className="glass-card p-4 text-center text-sm text-midnight-400">{t('quran.allSectionsHidden')}</p>
-      )}
 
       {load.status === 'loading' && (
         <div className="flex items-center justify-center py-12">
@@ -517,12 +567,23 @@ function Header({ onBack, title }: { onBack: () => void; title: string }) {
   );
 }
 
-function SectionToggle({ active, onClick, label }: { active: boolean; onClick: () => void; label: string }) {
+function SectionToggle({
+  active,
+  onClick,
+  disabled,
+  label,
+}: {
+  active: boolean;
+  onClick: () => void;
+  disabled: boolean;
+  label: string;
+}) {
   return (
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors ${
+      disabled={disabled}
+      className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
         active
           ? 'bg-natural-teal text-natural-ivory border-natural-teal'
           : 'bg-emerald-900/60 text-midnight-300 border-natural-border/60'
