@@ -183,3 +183,36 @@ export type QuranTranslation = {
   source_id: string;
   translation_text: string;
 };
+
+export type QuranReadingPlanRow = {
+  id: string;
+  user_id: string | null;
+  plan_name: string;
+  plan_type: 'daily_ayah' | 'recurring_surah' | 'ayah_range' | 'khatm' | 'surah_repeat';
+  start_date: string;
+  end_date: string | null;
+  timezone: string | null;
+  surah_number: number | null;
+  start_ayah: number | null;
+  end_ayah: number | null;
+  target_count: number | null;
+  daily_ayah_target: number | null;
+  weekdays: number[] | null;
+  status: 'active' | 'paused' | 'completed';
+  revision: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type QuranProgressRow = {
+  id: string;
+  plan_id: string;
+  progress_date: string;
+  ayahs_read: number;
+  completed_repetitions: number;
+  manual_repetitions: number;
+  current_surah_number: number | null;
+  current_ayah_number: number | null;
+  current_round: number | null;
+  revision: number;
+};

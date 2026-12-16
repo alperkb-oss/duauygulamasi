@@ -8,6 +8,7 @@ import { AuthModal } from './AuthModal';
 import { useAuth, isAuthenticated } from '@/lib/auth';
 import { localeTag, useI18n } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/translations';
+import { buildPlanViews, fetchQuranPlans, type QuranPlanView } from '@/lib/quranPlanService';
 import {
   ensureDailyProgress,
   getDayStatus,
@@ -40,6 +41,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
     session: 'morning' | 'evening';
     progress: UserDailyProgress;
   } | null>(null);
+  const [quranViews, setQuranViews] = useState<QuranPlanView[]>([]);
 
   const isAuthed = isAuthenticated(authState);
   const loadedDateRef = useRef<string | null>(null);
@@ -101,14 +103,20 @@ export function Dashboard({ onNavigate }: DashboardProps) {
     if (!planData || planData.length === 0) {
       setPlans([]);
       setLoading(false);
+      await loadQuranPlanData();
       return;
     }
 
     setPlans(planData);
     const active = planData.find((p) => p.is_active) || planData[0];
     setActivePlan(active);
-    await loadPlanDetails(active);
+    await Promise.all([loadPlanDetails(active), loadQuranPlanData()]);
   }, [loadPlanDetails]);
+
+  const loadQuranPlanData = useCallback(async () => {
+    const result = await fetchQuranPlans();
+    if (result) setQuranViews(buildPlanViews(result.plans, result.progress));
+  }, []);
 
   useEffect(() => {
     if (authState.status === 'loading') return;
@@ -117,6 +125,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
       setPlans([]);
       setActivePlan(null);
       setPlanDetails([]);
+      setQuranViews([]);
       setLoading(false);
       setLoadError(false);
       return;
@@ -203,6 +212,13 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
   const locale = localeTag(lang);
 
+  const quranToday = quranViews.filter(
+    (v) =>
+      v.effectiveStatus === 'active' ||
+      v.effectiveStatus === 'dailyDone' ||
+      v.effectiveStatus === 'notScheduled'
+  );
+
   const navCards: { key: TranslationKey; icon: typeof BookOpen; page: 'plans' | 'library' | 'prayer-times' | 'tasbih' | 'qibla' | 'quran'; bg: string; iconColor: string }[] = [
     { key: 'nav.myPlans', icon: BookOpen, page: 'plans', bg: 'bg-natural-surface-plans', iconColor: 'text-natural-teal' },
     { key: 'nav.prayerLibrary', icon: LibraryIcon, page: 'library', bg: 'bg-natural-surface-library', iconColor: 'text-natural-teal' },
@@ -265,6 +281,41 @@ export function Dashboard({ onNavigate }: DashboardProps) {
       </div>
 
       {/* Daily quote placeholder hidden until real daily content is available */}
+
+      {/* Quran reading plans (today's targets) */}
+      {isAuthed && quranToday.length > 0 && (
+        <div className="space-y-2">
+          <h2 className="text-sm font-semibold text-midnight-200 mb-1 px-1">
+            {t('quranPlans.dashboardTitle')}
+          </h2>
+          {quranToday.map((v) => (
+            <div key={v.plan.id} className="glass-card p-4 flex items-center gap-3">
+              <BookOpen className="w-5 h-5 text-gold-400 shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-midnight-100 truncate">{v.plan.plan_name}</p>
+                <p className="text-xs text-midnight-400">
+                  {v.plan.plan_type === 'khatm'
+                    ? `${v.summary.totalAyahs.toLocaleString()} / 6,236`
+                    : v.plan.plan_type === 'surah_repeat'
+                      ? `${v.summary.totalRepetitions} / ${v.plan.target_count}`
+                      : v.plan.plan_type === 'daily_ayah'
+                        ? `${v.summary.todayAyahs} / ${v.plan.daily_ayah_target}`
+                        : `${v.summary.totalRepetitions} ×`}
+                </p>
+              </div>
+              {v.effectiveStatus !== 'dailyDone' && (
+                <button
+                  onClick={() => onNavigate('plans')}
+                  className="shrink-0 flex items-center gap-1 rounded-lg bg-gold-400/10 border border-gold-400/30 px-3 py-1.5 text-xs font-medium text-gold-200 active:scale-95 transition-transform"
+                >
+                  {t('quranPlans.continueReading')}
+                  <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Guest state: show sign-in prompt instead of personal plans/progress */}
       {!isAuthed ? (

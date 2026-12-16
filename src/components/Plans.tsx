@@ -1,17 +1,30 @@
 import { useEffect, useState } from 'react';
-import { Plus, Trash2, BookPlus, X, Check, ChevronDown, BookOpen, AlertCircle, RefreshCw } from 'lucide-react';
+import { Plus, Trash2, BookPlus, X, Check, ChevronDown, BookOpen, AlertCircle, RefreshCw, Pause, Play, Pencil } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { ReadingPlan, PlanDetailWithPrayer, Prayer } from '@/lib/supabase';
 import { ConfirmDialog } from './ConfirmDialog';
 import { AuthModal } from './AuthModal';
 import { useAuth, isAuthenticated } from '@/lib/auth';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, localeTag } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/translations';
 import { toLocalDateString } from '@/lib/planProgress';
+import { fetchSurahList } from '@/lib/quranService';
+import {
+  buildPlanViews,
+  deleteQuranPlan,
+  fetchQuranPlans,
+  recordQuranProgress,
+  refetchPlan,
+  updateQuranPlan,
+  type QuranPlanView,
+} from '@/lib/quranPlanService';
+import { QuranPlanCreateModal } from './QuranPlanCreateModal';
+import { QuranPlanReader } from './QuranPlanReader';
 
 export function Plans() {
   const { t } = useI18n();
   const { authState } = useAuth();
+  const [category, setCategory] = useState<'prayer' | 'quran'>('prayer');
   const [plans, setPlans] = useState<ReadingPlan[]>([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
@@ -24,6 +37,15 @@ export function Plans() {
   const [deleteTarget, setDeleteTarget] = useState<{ type: 'plan' | 'prayer'; id: string; planId?: string } | null>(null);
   const [errorMsg, setErrorMsg] = useState<TranslationKey | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [quranViews, setQuranViews] = useState<QuranPlanView[]>([]);
+  const [quranLoading, setQuranLoading] = useState(false);
+  const [quranLoadError, setQuranLoadError] = useState(false);
+  const [showQuranCreate, setShowQuranCreate] = useState(false);
+  const [readingPlan, setReadingPlan] = useState<import('@/lib/supabase').QuranReadingPlanRow | null>(null);
+  const [editingQuranPlan, setEditingQuranPlan] = useState<QuranPlanView | null>(null);
+  const [editName, setEditName] = useState('');
+  const [editEndDate, setEditEndDate] = useState('');
+  const [quranDeleteTarget, setQuranDeleteTarget] = useState<QuranPlanView | null>(null);
 
   const isAuthed = isAuthenticated(authState);
 
@@ -33,6 +55,7 @@ export function Plans() {
       setPlans([]);
       setPlanDetailsMap({});
       setAllPrayers([]);
+      setQuranViews([]);
       setLoading(false);
       setLoadError(false);
       return;
@@ -41,6 +64,29 @@ export function Plans() {
     loadPlans();
     loadPrayers();
   }, [authState.status, isAuthed]);
+
+  useEffect(() => {
+    if (isAuthed) loadSurahMeta().catch(() => undefined);
+  }, [isAuthed]);
+
+  const loadQuranPlans = async () => {
+    setQuranLoading(true);
+    setQuranLoadError(false);
+    const result = await fetchQuranPlans();
+    if (!result) {
+      setQuranLoadError(true);
+      setQuranLoading(false);
+      return;
+    }
+    setQuranViews(buildPlanViews(result.plans, result.progress));
+    setQuranLoading(false);
+  };
+
+  useEffect(() => {
+    if (isAuthed && category === 'quran' && quranViews.length === 0 && !quranLoading && !quranLoadError) {
+      loadQuranPlans();
+    }
+  }, [isAuthed, category, quranViews.length, quranLoading, quranLoadError]);
 
   const loadPlans = async () => {
     setLoading(true);
@@ -170,6 +216,43 @@ export function Plans() {
     await loadPlans();
   };
 
+  const refreshQuranPlan = async (planId: string) => {
+    const fresh = await refetchPlan(planId);
+    if (!fresh) return;
+    setQuranViews((prev) => {
+      const others = prev.filter((v) => v.plan.id !== planId);
+      const rebuilt = buildPlanViews([fresh.plan], fresh.progress);
+      return [rebuilt[0], ...others].sort((a, b) => (a.plan.created_at < b.plan.created_at ? 1 : -1));
+    });
+  };
+
+  const handleQuranPauseResume = async (view: QuranPlanView) => {
+    setQuranViews((prev) => prev.map((v) => (v.plan.id === view.plan.id ? { ...v, plan: { ...v.plan, status: v.plan.status === 'paused' ? 'active' : 'paused' } } : v)));
+    const outcome = await recordQuranProgress(view.plan.id, view.plan.revision, view.plan.status === 'paused' ? 'resume' : 'pause');
+    if (!outcome.ok) {
+      await refreshQuranPlan(view.plan.id);
+      return;
+    }
+    await refreshQuranPlan(view.plan.id);
+  };
+
+  const handleQuranDelete = async (view: QuranPlanView) => {
+    const ok = await deleteQuranPlan(view.plan.id);
+    if (!ok) return;
+    setQuranDeleteTarget(null);
+    setQuranViews((prev) => prev.filter((v) => v.plan.id !== view.plan.id));
+  };
+
+  const handleQuranRename = async () => {
+    if (!editingQuranPlan || !editName.trim()) return;
+    const patch: Record<string, string | null> = { plan_name: editName.trim() };
+    if (editEndDate && editEndDate !== editingQuranPlan.plan.end_date) patch.end_date = editEndDate;
+    const updated = await updateQuranPlan(editingQuranPlan.plan.id, patch);
+    if (!updated) return;
+    setEditingQuranPlan(null);
+    await refreshQuranPlan(updated.id);
+  };
+
   if (loading || authState.status === 'loading') {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
@@ -184,13 +267,38 @@ export function Plans() {
         <h1 className="text-2xl font-display font-bold text-gold-100">{t('plans.title')}</h1>
         {isAuthed && (
           <button
-            onClick={() => setShowCreate(true)}
+            onClick={() => (category === 'quran' ? setShowQuranCreate(true) : setShowCreate(true))}
             className="w-10 h-10 rounded-full bg-gold-400 text-midnight-950 flex items-center justify-center active:scale-90 transition-transform"
           >
             <Plus className="w-5 h-5" strokeWidth={2.5} />
           </button>
         )}
       </div>
+
+      {isAuthed && (
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={() => setCategory('prayer')}
+            className={`rounded-xl px-3 py-2.5 text-sm font-medium border transition-colors ${
+              category === 'prayer'
+                ? 'bg-gold-400/15 border-gold-400/50 text-gold-100'
+                : 'bg-midnight-800/60 border-midnight-700/50 text-midnight-300'
+            }`}
+          >
+            {t('quranPlans.categoryPrayer')}
+          </button>
+          <button
+            onClick={() => setCategory('quran')}
+            className={`rounded-xl px-3 py-2.5 text-sm font-medium border transition-colors ${
+              category === 'quran'
+                ? 'bg-gold-400/15 border-gold-400/50 text-gold-100'
+                : 'bg-midnight-800/60 border-midnight-700/50 text-midnight-300'
+            }`}
+          >
+            {t('quranPlans.categoryQuran')}
+          </button>
+        </div>
+      )}
 
       {errorMsg && (
         <div className="glass-card p-4 flex items-start gap-3 border-red-200">
@@ -219,6 +327,41 @@ export function Plans() {
             {t('auth.createAccount')}
           </button>
         </div>
+      ) : category === 'quran' ? (
+        quranLoading ? (
+          <div className="flex items-center justify-center min-h-[40vh]">
+            <div className="w-8 h-8 border-2 border-gold-400/30 border-t-gold-400 rounded-full animate-spin" />
+          </div>
+        ) : quranLoadError ? (
+          <div className="flex flex-col items-center justify-center min-h-[50vh] text-center space-y-4">
+            <p className="text-sm text-midnight-400">{t('plans.errorLoadPlans')}</p>
+            <button onClick={loadQuranPlans} className="btn-primary flex items-center gap-2">
+              <RefreshCw className="w-4 h-4" /> {t('home.retry')}
+            </button>
+          </div>
+        ) : quranViews.length === 0 ? (
+          <div className="flex flex-col items-center justify-center min-h-[40vh] text-center">
+            <p className="text-sm text-midnight-400 mb-4">{t('quranPlans.noQuranPlans')}</p>
+            <button onClick={() => setShowQuranCreate(true)} className="btn-primary flex items-center gap-2">
+              <Plus className="w-4 h-4" /> {t('quranPlans.createTitle')}
+            </button>
+          </div>
+        ) : (
+          quranViews.map((view) => (
+            <QuranPlanCard
+              key={view.plan.id}
+              view={view}
+              onRead={() => setReadingPlan(view.plan)}
+              onEdit={() => {
+                setEditingQuranPlan(view);
+                setEditName(view.plan.plan_name);
+                setEditEndDate(view.plan.end_date ?? '');
+              }}
+              onPauseResume={() => handleQuranPauseResume(view)}
+              onDelete={() => setQuranDeleteTarget(view)}
+            />
+          ))
+        )
       ) : loadError ? (
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center space-y-4">
           <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center border border-red-200">
@@ -384,7 +527,265 @@ export function Plans() {
         onCancel={() => setDeleteTarget(null)}
       />
 
+      <ConfirmDialog
+        open={quranDeleteTarget !== null}
+        title={t('counter.confirmTitle')}
+        message={t('quranPlans.confirmDelete')}
+        confirmText={t('common.yes')}
+        cancelText={t('common.cancel')}
+        onConfirm={() => quranDeleteTarget && handleQuranDelete(quranDeleteTarget)}
+        onCancel={() => setQuranDeleteTarget(null)}
+      />
+
+      {showQuranCreate && (
+        <QuranPlanCreateModal
+          onClose={() => setShowQuranCreate(false)}
+          onCreated={(plan) => {
+            setShowQuranCreate(false);
+            loadQuranPlans();
+          }}
+        />
+      )}
+
+      {editingQuranPlan && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-natural-ink/20 backdrop-blur-sm animate-fade-in"
+          onClick={() => setEditingQuranPlan(null)}
+        >
+          <div
+            className="glass-card max-w-sm w-full p-6 animate-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-display font-bold text-gold-100">{t('quranPlans.editTitle')}</h3>
+              <button onClick={() => setEditingQuranPlan(null)} className="text-midnight-400 hover:text-midnight-200">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="text-xs font-medium text-midnight-300 block mb-1">{t('quranPlans.planName')}</label>
+                <input
+                  type="text"
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  maxLength={150}
+                  className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl px-3 py-2.5 text-sm text-midnight-100 focus:outline-none focus:border-gold-400/50"
+                />
+              </div>
+              {editingQuranPlan.plan.end_date && (
+                <div>
+                  <label className="text-xs font-medium text-midnight-300 block mb-1">{t('quranPlans.endDateShort')}</label>
+                  <input
+                    type="date"
+                    value={editEndDate}
+                    min={editingQuranPlan.plan.end_date}
+                    onChange={(e) => setEditEndDate(e.target.value)}
+                    className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl px-3 py-2.5 text-sm text-midnight-100 focus:outline-none focus:border-gold-400/50"
+                  />
+                  <p className="text-[10px] text-midnight-500 mt-1">{t('quranPlans.endDateExtendOnly')}</p>
+                </div>
+              )}
+              <p className="text-[10px] text-midnight-500 leading-relaxed">{t('quranPlans.editProtectedNote')}</p>
+            </div>
+            <button
+              onClick={handleQuranRename}
+              disabled={!editName.trim()}
+              className="btn-primary w-full mt-4 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {t('common.confirm')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {readingPlan && (
+        <QuranPlanReader
+          plan={readingPlan}
+          progressRows={[]}
+          onClose={() => {
+            setReadingPlan(null);
+            loadQuranPlans();
+          }}
+          onPlanStateRefreshed={(plan, progress) => {
+            const rebuilt = buildPlanViews([plan], progress);
+            setQuranViews((prev) => prev.map((v) => (v.plan.id === plan.id ? rebuilt[0] : v)));
+          }}
+          onPlanUpdated={(plan) => {
+            setQuranViews((prev) =>
+              prev.map((v) =>
+                v.plan.id === plan.id
+                  ? { ...v, plan, effectiveStatus: v.effectiveStatus === 'paused' && plan.status !== 'paused' ? 'active' : v.effectiveStatus }
+                  : v
+              )
+            );
+          }}
+        />
+      )}
+
       <AuthModal open={showAuthModal} onClose={() => setShowAuthModal(false)} />
+    </div>
+  );
+}
+
+let surahMetaCache: import('@/lib/supabase').QuranSurah[] | null = null;
+
+async function loadSurahMeta(): Promise<import('@/lib/supabase').QuranSurah[]> {
+  if (!surahMetaCache) surahMetaCache = await fetchSurahList();
+  return surahMetaCache;
+}
+
+function viewSurahMeta(num: number | null): import('@/lib/supabase').QuranSurah | null {
+  return surahMetaCache?.find((s) => s.surah_number === num) ?? null;
+}
+
+function QuranPlanCard({
+  view,
+  onRead,
+  onEdit,
+  onPauseResume,
+  onDelete,
+}: {
+  view: QuranPlanView;
+  onRead: () => void;
+  onEdit: () => void;
+  onPauseResume: () => void;
+  onDelete: () => void;
+}) {
+  const { t, lang } = useI18n();
+  const { plan, summary, effectiveStatus, recommendedDaily } = view;
+  const locale = localeTag(lang);
+  const fmt = (d: string) =>
+    new Date(`${d}T00:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+
+  const statusKey: TranslationKey =
+    effectiveStatus === 'upcoming'
+      ? 'quranPlans.status.upcoming'
+      : effectiveStatus === 'active'
+        ? 'quranPlans.status.active'
+        : effectiveStatus === 'dailyDone'
+          ? 'quranPlans.status.dailyDone'
+          : effectiveStatus === 'notScheduled'
+            ? 'quranPlans.status.notScheduled'
+            : effectiveStatus === 'paused'
+              ? 'quranPlans.status.paused'
+              : effectiveStatus === 'expired'
+                ? 'quranPlans.status.expired'
+                : 'quranPlans.status.completed';
+
+  const typeKey: TranslationKey =
+    plan.plan_type === 'daily_ayah'
+      ? 'quranPlans.type.dailyAyah'
+      : plan.plan_type === 'recurring_surah'
+        ? 'quranPlans.type.recurringSurah'
+        : plan.plan_type === 'ayah_range'
+          ? 'quranPlans.type.ayahRange'
+          : plan.plan_type === 'khatm'
+            ? 'quranPlans.type.khatm'
+            : 'quranPlans.type.surahRepeat';
+
+  const surahMeta = viewSurahMeta(plan.surah_number);
+  const progressLabel =
+    plan.plan_type === 'khatm'
+      ? `${summary.totalAyahs.toLocaleString()} / 6,236`
+      : plan.plan_type === 'surah_repeat'
+        ? `${summary.totalRepetitions} / ${plan.target_count}`
+        : plan.plan_type === 'daily_ayah'
+          ? `${summary.todayAyahs} / ${plan.daily_ayah_target}`
+          : `${summary.totalRepetitions} ×`;
+
+  const remaining =
+    plan.plan_type === 'khatm'
+      ? Math.max(6236 - summary.totalAyahs, 0)
+      : plan.plan_type === 'surah_repeat'
+        ? Math.max((plan.target_count ?? 0) - summary.totalRepetitions, 0)
+        : null;
+
+  const canRead =
+    plan.status !== 'completed' &&
+    effectiveStatus !== 'expired' &&
+    effectiveStatus !== 'upcoming';
+
+  return (
+    <div className="glass-card p-4 space-y-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-base font-display font-bold text-gold-100 truncate">{plan.plan_name}</h3>
+          <p className="text-xs text-midnight-400">{t(typeKey)}</p>
+        </div>
+        <span
+          className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-medium border ${
+            effectiveStatus === 'active'
+              ? 'bg-emerald2-500/10 border-emerald2-500/30 text-emerald2-300'
+              : effectiveStatus === 'completed'
+                ? 'bg-gold-400/10 border-gold-400/30 text-gold-200'
+                : 'bg-midnight-800/60 border-midnight-700/50 text-midnight-400'
+          }`}
+        >
+          {t(statusKey)}
+        </span>
+      </div>
+
+      <div className="space-y-1 text-xs text-midnight-300">
+        <p>
+          {fmt(plan.start_date)}
+          {plan.end_date ? ` — ${fmt(plan.end_date)}` : ''}
+        </p>
+        {plan.surah_number != null && surahMeta && (
+          <p>
+            {t('quran.surah')} {plan.surah_number}: {surahMeta.name_latin}
+            {plan.plan_type === 'ayah_range' && plan.start_ayah != null && plan.end_ayah != null
+              ? ` · ${t('quran.ayah')} ${plan.start_ayah}–${plan.end_ayah}`
+              : ''}
+          </p>
+        )}
+        <p className="font-medium text-gold-100">{progressLabel}</p>
+        {remaining != null && (
+          <p className="text-midnight-400">
+            {t('quranPlans.remaining')} {remaining}
+          </p>
+        )}
+        {recommendedDaily != null && plan.status !== 'completed' && (
+          <p className="text-midnight-400">
+            {t('quranPlans.recommendedDaily')} ≈ {recommendedDaily}
+          </p>
+        )}
+      </div>
+
+      <div className="flex flex-wrap gap-2 pt-1">
+        {canRead && (
+          <button
+            onClick={onRead}
+            className="flex-1 min-w-[120px] flex items-center justify-center gap-1.5 rounded-xl bg-gold-400 text-midnight-950 py-2.5 text-sm font-medium active:scale-95 transition-transform"
+          >
+            <BookOpen className="w-4 h-4" />
+            {t('quranPlans.continueReading')}
+          </button>
+        )}
+        {plan.status !== 'completed' && effectiveStatus !== 'expired' && (
+          <button
+            onClick={onPauseResume}
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-900/60 border border-natural-border/60 px-3 py-2.5 text-sm font-medium text-natural-ink"
+          >
+            {plan.status === 'paused' ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+            {plan.status === 'paused' ? t('quranPlans.resume') : t('quranPlans.pause')}
+          </button>
+        )}
+        <button
+          onClick={onEdit}
+          className="flex items-center justify-center rounded-xl bg-emerald-900/60 border border-natural-border/60 px-3 py-2.5 text-sm font-medium text-natural-ink"
+          aria-label={t('quranPlans.editTitle')}
+        >
+          <Pencil className="w-4 h-4" />
+        </button>
+        <button
+          onClick={onDelete}
+          className="flex items-center justify-center rounded-xl bg-red-50 px-3 py-2.5 text-red-700"
+          aria-label={t('plans.deletePlan')}
+        >
+          <Trash2 className="w-4 h-4" />
+        </button>
+      </div>
     </div>
   );
 }
