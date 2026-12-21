@@ -262,11 +262,6 @@ export function deriveEffectiveStatus(plan: QuranReadingPlanRow, summary: QuranP
   if (plan.end_date && today > plan.end_date) return 'expired';
   if (plan.weekdays && !plan.weekdays.includes(isoWeekdayOf(today))) return 'notScheduled';
   if (
-    plan.plan_type === 'daily_ayah' &&
-    summary.todayAyahs >= (plan.daily_ayah_target ?? 1)
-  )
-    return 'dailyDone';
-  if (
     (plan.plan_type === 'recurring_surah' || plan.plan_type === 'ayah_range') &&
     summary.todayRepetitions >= 1
   )

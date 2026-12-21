@@ -277,8 +277,8 @@ export function QuranPlanReader({
     today >= plan.start_date &&
     !(plan.end_date && today > plan.end_date) &&
     !(plan.weekdays && !plan.weekdays.includes(isoWeekdayOf(today))) &&
-    summary.todayAyahs < (plan.daily_ayah_target ?? Number.MAX_SAFE_INTEGER) &&
-    summary.todayRepetitions < (plan.plan_type === 'daily_ayah' ? Number.MAX_SAFE_INTEGER : 1);
+    // daily_ayah target is a minimum, not a cap: keep reading after it is reached
+    (plan.plan_type === 'daily_ayah' || summary.todayRepetitions < 1);
 
   const toggleArabic = () => {
     if (showArabic && !showPronunciation && !(showTranslation && translationAvailable)) return;

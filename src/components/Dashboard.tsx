@@ -288,7 +288,12 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           <h2 className="text-sm font-semibold text-midnight-200 mb-1 px-1">
             {t('quranPlans.dashboardTitle')}
           </h2>
-          {quranToday.map((v) => (
+          {quranToday.map((v) => {
+            const dTarget = v.plan.daily_ayah_target ?? 0;
+            const dAdd = v.plan.plan_type === 'daily_ayah' ? Math.max(v.summary.todayAyahs - dTarget, 0) : 0;
+            const dAchieved =
+              v.plan.plan_type === 'daily_ayah' && dTarget > 0 && v.summary.todayAyahs >= dTarget;
+            return (
             <div key={v.plan.id} className="glass-card p-4 flex items-center gap-3">
               <BookOpen className="w-5 h-5 text-gold-400 shrink-0" />
               <div className="flex-1 min-w-0">
@@ -299,9 +304,15 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                     : v.plan.plan_type === 'surah_repeat'
                       ? `${v.summary.totalRepetitions} / ${v.plan.target_count}`
                       : v.plan.plan_type === 'daily_ayah'
-                        ? `${v.summary.todayAyahs} / ${v.plan.daily_ayah_target}`
+                        ? `${v.summary.todayAyahs} / ${dTarget}`
                         : `${v.summary.totalRepetitions} ×`}
                 </p>
+                {dAchieved && (
+                  <p className="text-[11px] text-emerald2-300 font-medium">
+                    {t('quranPlans.targetAchieved')}
+                    {dAdd > 0 ? ` · +${dAdd} ${t('quranPlans.additionalAyahs')}` : ''}
+                  </p>
+                )}
               </div>
               {v.effectiveStatus !== 'dailyDone' && (
                 <button
@@ -313,7 +324,8 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                 </button>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

@@ -103,14 +103,17 @@ export function QuranPlanCreateModal({ onClose, onCreated }: Props) {
       const target = parseInt(dailyTarget, 10);
       if (!Number.isFinite(target) || target < 1 || target > 6236)
         return 'quranPlans.error.invalidTarget';
+      if (!surah) return 'quranPlans.error.invalidSurah';
+      if (startAyah < 1 || startAyah > verseCount)
+        return 'quranPlans.error.invalidRange';
       return {
         plan_name: trimmedName,
         plan_type: 'daily_ayah',
         start_date: start,
         end_date: useEndDate ? endDate : null,
         timezone: tz,
-        surah_number: null,
-        start_ayah: null,
+        surah_number: surah.surah_number,
+        start_ayah: startAyah,
         end_ayah: null,
         target_count: null,
         daily_ayah_target: target,
@@ -361,9 +364,11 @@ export function QuranPlanCreateModal({ onClose, onCreated }: Props) {
             </div>
           )}
 
-          {(planType === 'recurring_surah' || planType === 'ayah_range' || planType === 'surah_repeat') && (
+          {planType !== 'khatm' && (
             <div>
-              <label className={`${labelCls} block mb-1`}>{t('quran.surah')}</label>
+              <label className={`${labelCls} block mb-1`}>
+                {planType === 'daily_ayah' ? t('quranPlans.startSurah') : t('quran.surah')}
+              </label>
               <select
                 value={surahNumber}
                 onChange={(e) => {
@@ -371,6 +376,7 @@ export function QuranPlanCreateModal({ onClose, onCreated }: Props) {
                   setSurahNumber(n);
                   const s = surahList.find((x) => x.surah_number === n);
                   setEndAyah(Math.min(endAyah, s?.verse_count ?? 7));
+                  if (planType === 'daily_ayah') setStartAyah(1);
                 }}
                 className={inputCls}
               >
@@ -405,6 +411,21 @@ export function QuranPlanCreateModal({ onClose, onCreated }: Props) {
                   );
                 })}
               </div>
+            </div>
+          )}
+
+          {planType === 'daily_ayah' && (
+            <div>
+              <label className={`${labelCls} block mb-1`}>{t('quranPlans.startAyah')}</label>
+              <select
+                value={startAyah}
+                onChange={(e) => setStartAyah(Number(e.target.value))}
+                className={inputCls}
+              >
+                {Array.from({ length: verseCount }, (_, i) => i + 1).map((a) => (
+                  <option key={a} value={a}>{a}</option>
+                ))}
+              </select>
             </div>
           )}
 

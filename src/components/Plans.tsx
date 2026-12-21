@@ -45,6 +45,11 @@ export function Plans() {
   const [editingQuranPlan, setEditingQuranPlan] = useState<QuranPlanView | null>(null);
   const [editName, setEditName] = useState('');
   const [editEndDate, setEditEndDate] = useState('');
+  const [editTarget, setEditTarget] = useState('1');
+  const [editSurahNumber, setEditSurahNumber] = useState(1);
+  const [editStartAyah, setEditStartAyah] = useState(1);
+  const [editSurahList, setEditSurahList] = useState<import('@/lib/supabase').QuranSurah[]>([]);
+  const [editError, setEditError] = useState<TranslationKey | null>(null);
   const [quranDeleteTarget, setQuranDeleteTarget] = useState<QuranPlanView | null>(null);
 
   const isAuthed = isAuthenticated(authState);
@@ -245,12 +250,48 @@ export function Plans() {
 
   const handleQuranRename = async () => {
     if (!editingQuranPlan || !editName.trim()) return;
-    const patch: Record<string, string | null> = { plan_name: editName.trim() };
-    if (editEndDate && editEndDate !== editingQuranPlan.plan.end_date) patch.end_date = editEndDate;
-    const updated = await updateQuranPlan(editingQuranPlan.plan.id, patch);
+    const p = editingQuranPlan.plan;
+    const patch: Record<string, string | number | null> = { plan_name: editName.trim() };
+    if (editEndDate && editEndDate !== p.end_date) patch.end_date = editEndDate;
+    if (quranCanEditDefinition(editingQuranPlan)) {
+      const target = parseInt(editTarget, 10);
+      if (!Number.isFinite(target) || target < 1 || target > 6236) {
+        setEditError('quranPlans.error.invalidTarget');
+        return;
+      }
+      const vCount = editSurahList.find((s) => s.surah_number === editSurahNumber)?.verse_count ?? 7;
+      if (editStartAyah < 1 || editStartAyah > vCount) {
+        setEditError('quranPlans.error.invalidRange');
+        return;
+      }
+      setEditError(null);
+      if (target !== (p.daily_ayah_target ?? 1)) patch.daily_ayah_target = target;
+      if (editSurahNumber !== (p.surah_number ?? 1)) {
+        patch.surah_number = editSurahNumber;
+        patch.start_ayah = editStartAyah;
+      } else if (editStartAyah !== (p.start_ayah ?? 1)) {
+        patch.start_ayah = editStartAyah;
+      }
+    } else {
+      setEditError(null);
+    }
+    const updated = await updateQuranPlan(p.id, patch);
     if (!updated) return;
     setEditingQuranPlan(null);
     await refreshQuranPlan(updated.id);
+  };
+
+  const openQuranEdit = (view: QuranPlanView) => {
+    setEditingQuranPlan(view);
+    setEditName(view.plan.plan_name);
+    setEditEndDate(view.plan.end_date ?? '');
+    setEditError(null);
+    if (quranCanEditDefinition(view)) {
+      setEditTarget(String(view.plan.daily_ayah_target ?? 1));
+      setEditSurahNumber(view.plan.surah_number ?? 1);
+      setEditStartAyah(view.plan.start_ayah ?? 1);
+      loadSurahMeta().then(setEditSurahList).catch(() => undefined);
+    }
   };
 
   if (loading || authState.status === 'loading') {
@@ -352,11 +393,7 @@ export function Plans() {
               key={view.plan.id}
               view={view}
               onRead={() => setReadingPlan(view.plan)}
-              onEdit={() => {
-                setEditingQuranPlan(view);
-                setEditName(view.plan.plan_name);
-                setEditEndDate(view.plan.end_date ?? '');
-              }}
+              onEdit={() => openQuranEdit(view)}
               onPauseResume={() => handleQuranPauseResume(view)}
               onDelete={() => setQuranDeleteTarget(view)}
             />
@@ -586,11 +623,61 @@ export function Plans() {
                   <p className="text-[10px] text-midnight-500 mt-1">{t('quranPlans.endDateExtendOnly')}</p>
                 </div>
               )}
+              {quranCanEditDefinition(editingQuranPlan) && (
+                <>
+                  <div>
+                    <label className="text-xs font-medium text-midnight-300 block mb-1">{t('quranPlans.startSurah')}</label>
+                    <select
+                      value={editSurahNumber}
+                      onChange={(e) => {
+                        const n = Number(e.target.value);
+                        setEditSurahNumber(n);
+                        const vc = editSurahList.find((s) => s.surah_number === n)?.verse_count ?? 7;
+                        setEditStartAyah((a) => Math.min(a, vc));
+                      }}
+                      className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl px-3 py-2.5 text-sm text-midnight-100 focus:outline-none focus:border-gold-400/50"
+                    >
+                      {editSurahList.map((s) => (
+                        <option key={s.surah_number} value={s.surah_number}>
+                          {s.surah_number}. {s.name_latin} — {s.name_ar} ({s.verse_count})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-midnight-300 block mb-1">{t('quranPlans.startAyah')}</label>
+                    <select
+                      value={editStartAyah}
+                      onChange={(e) => setEditStartAyah(Number(e.target.value))}
+                      className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl px-3 py-2.5 text-sm text-midnight-100 focus:outline-none focus:border-gold-400/50"
+                    >
+                      {Array.from(
+                        { length: editSurahList.find((s) => s.surah_number === editSurahNumber)?.verse_count ?? 7 },
+                        (_, i) => i + 1
+                      ).map((a) => (
+                        <option key={a} value={a}>{a}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-medium text-midnight-300 block mb-1">{t('quranPlans.dailyTarget')}</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={6236}
+                      value={editTarget}
+                      onChange={(e) => setEditTarget(e.target.value)}
+                      className="w-full bg-midnight-900/60 border border-midnight-700 rounded-xl px-3 py-2.5 text-sm text-midnight-100 focus:outline-none focus:border-gold-400/50"
+                    />
+                  </div>
+                </>
+              )}
+              {editError && <p className="text-xs text-red-400">{t(editError)}</p>}
               <p className="text-[10px] text-midnight-500 leading-relaxed">{t('quranPlans.editProtectedNote')}</p>
             </div>
             <button
               onClick={handleQuranRename}
-              disabled={!editName.trim()}
+              disabled={!editName.trim() || !!editError}
               className="btn-primary w-full mt-4 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {t('common.confirm')}
@@ -639,6 +726,14 @@ function viewSurahMeta(num: number | null): import('@/lib/supabase').QuranSurah 
   return surahMetaCache?.find((s) => s.surah_number === num) ?? null;
 }
 
+function quranCanEditDefinition(view: QuranPlanView): boolean {
+  return (
+    view.plan.plan_type === 'daily_ayah' &&
+    view.summary.totalAyahs === 0 &&
+    view.summary.totalRepetitions === 0
+  );
+}
+
 function QuranPlanCard({
   view,
   onRead,
@@ -685,13 +780,17 @@ function QuranPlanCard({
             : 'quranPlans.type.surahRepeat';
 
   const surahMeta = viewSurahMeta(plan.surah_number);
+  const dailyTarget = plan.daily_ayah_target ?? 0;
+  const dailyAdditional = plan.plan_type === 'daily_ayah' ? Math.max(summary.todayAyahs - dailyTarget, 0) : 0;
+  const dailyAchieved = dailyAdditional > 0 || (plan.plan_type === 'daily_ayah' && dailyTarget > 0 && summary.todayAyahs >= dailyTarget);
+  const dailyPercent = plan.plan_type === 'daily_ayah' && dailyTarget > 0 ? Math.round((summary.todayAyahs / dailyTarget) * 100) : null;
   const progressLabel =
     plan.plan_type === 'khatm'
       ? `${summary.totalAyahs.toLocaleString()} / 6,236`
       : plan.plan_type === 'surah_repeat'
         ? `${summary.totalRepetitions} / ${plan.target_count}`
         : plan.plan_type === 'daily_ayah'
-          ? `${summary.todayAyahs} / ${plan.daily_ayah_target}`
+          ? `${summary.todayAyahs} / ${dailyTarget}`
           : `${summary.totalRepetitions} ×`;
 
   const remaining =
@@ -739,7 +838,27 @@ function QuranPlanCard({
               : ''}
           </p>
         )}
-        <p className="font-medium text-gold-100">{progressLabel}</p>
+        {plan.plan_type === 'daily_ayah' && plan.surah_number != null && plan.start_ayah != null && (
+          <p>
+            {t('quranPlans.startAyah')} · {t('quran.ayah')} {plan.start_ayah}
+          </p>
+        )}
+        {plan.plan_type === 'daily_ayah' && summary.position && (
+          <p>
+            {t('quran.surah')} {summary.position.surah}
+            {surahMeta ? `: ${surahMeta.name_latin}` : ''} · {t('quran.ayah')} {summary.position.ayah}
+          </p>
+        )}
+        <p className="font-medium text-gold-100">
+          {progressLabel}
+          {dailyPercent != null ? ` · ${dailyPercent}%` : ''}
+        </p>
+        {plan.plan_type === 'daily_ayah' && dailyAchieved && (
+          <p className="text-emerald2-300 font-medium">
+            {t('quranPlans.targetAchieved')}
+            {dailyAdditional > 0 ? ` · +${dailyAdditional} ${t('quranPlans.additionalAyahs')}` : ''}
+          </p>
+        )}
         {remaining != null && (
           <p className="text-midnight-400">
             {t('quranPlans.remaining')} {remaining}
