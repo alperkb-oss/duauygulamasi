@@ -726,6 +726,10 @@ function viewSurahMeta(num: number | null): import('@/lib/supabase').QuranSurah 
   return surahMetaCache?.find((s) => s.surah_number === num) ?? null;
 }
 
+function surahMetaName(num: number | null): string {
+  return viewSurahMeta(num)?.name_latin ?? '';
+}
+
 function quranCanEditDefinition(view: QuranPlanView): boolean {
   return (
     view.plan.plan_type === 'daily_ayah' &&
@@ -840,13 +844,15 @@ function QuranPlanCard({
         )}
         {plan.plan_type === 'daily_ayah' && plan.surah_number != null && plan.start_ayah != null && (
           <p>
-            {t('quranPlans.startAyah')} · {t('quran.ayah')} {plan.start_ayah}
+            {t('quranPlans.startSurah')}: {surahMetaName(plan.surah_number)} {plan.surah_number} ·{' '}
+            {t('quranPlans.startAyah')} {plan.start_ayah}
           </p>
         )}
         {plan.plan_type === 'daily_ayah' && summary.position && (
           <p>
             {t('quran.surah')} {summary.position.surah}
-            {surahMeta ? `: ${surahMeta.name_latin}` : ''} · {t('quran.ayah')} {summary.position.ayah}
+            {surahMetaName(summary.position.surah) ? `: ${surahMetaName(summary.position.surah)}` : ''} ·{' '}
+            {t('quran.ayah')} {summary.position.ayah}
           </p>
         )}
         <p className="font-medium text-gold-100">

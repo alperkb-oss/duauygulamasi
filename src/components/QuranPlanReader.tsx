@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Check, AlertCircle, Loader2, Pause, Play, BookCheck } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Check, AlertCircle, Loader2, Pause, Play, BookCheck, BookOpen } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/translations';
 import type { QuranProgressRow, QuranReadingPlanRow, QuranSource, QuranSurah } from '@/lib/supabase';
@@ -67,11 +67,17 @@ export function QuranPlanReader({
   const [showPronunciation, setShowPronunciation] = useState(true);
   const [showTranslation, setShowTranslation] = useState(true);
 
-  const [revision, setRevision] = useState<number>(plan.revision);
+  // Local mirror of the plan row: the parent keeps the originally opened row,
+  // so status/revision changes must be tracked locally to stay consistent.
+  const [planState, setPlanState] = useState<QuranReadingPlanRow>(plan);
+  const [progressState, setProgressState] = useState<QuranProgressRow[]>(progressRows);
+  const [initDone, setInitDone] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; messageKey: TranslationKey } | null>(null);
   const requestSeq = useRef(0);
   const recoveringRef = useRef(false);
+  const userNavigatedRef = useRef(false);
 
   const dbLang = quranDbLanguageCode(lang);
   const translationSource = useMemo(
@@ -83,59 +89,103 @@ export function QuranPlanReader({
     dbLang !== 'ar' &&
     (sources === null || (!!translationSource && (load.status !== 'ready' || load.translations.length > 0)));
 
-  const [progressState, setProgressState] = useState<QuranProgressRow[]>(progressRows);
-  const summary = buildSummary(plan, progressState, planLocalDate(plan.timezone));
-  const today = planLocalDate(plan.timezone);
+  const summary = buildSummary(planState, progressState, planLocalDate(planState.timezone));
+  const today = planLocalDate(planState.timezone);
 
-  // Authoritative reading position for this plan
-  const pos = summary.position ?? { surah: plan.surah_number ?? 1, ayah: plan.start_ayah ?? 1, round: 1 };
-  const planSurah = plan.surah_number ?? 1;
-  const rangeEnd = plan.end_ayah ?? (surahList?.find((s) => s.surah_number === planSurah)?.verse_count ?? null);
+  // Single authoritative next-unread position. Falls back to the plan's
+  // configured start (or legacy Al-Fatiha 1) only when no progress exists.
+  const pos = summary.position ?? {
+    surah: planState.surah_number ?? 1,
+    ayah: planState.start_ayah ?? 1,
+    round: 1,
+  };
+  const planSurah = planState.surah_number ?? 1;
+  const rangeEnd =
+    planState.end_ayah ?? (surahList?.find((s) => s.surah_number === planSurah)?.verse_count ?? null);
   const surahMeta = surahList?.find((s) => s.surah_number === viewSurah) ?? null;
   const verseCount = surahMeta?.verse_count ?? 7;
 
   // Window upper bound: plan boundaries and the recitable ayah
   const effectiveEnd = useMemo(() => {
-    if (plan.plan_type === 'ayah_range' && viewSurah === planSurah && rangeEnd) return rangeEnd;
+    if (planState.plan_type === 'ayah_range' && viewSurah === planSurah && rangeEnd) return rangeEnd;
     if (
-      (plan.plan_type === 'recurring_surah' || plan.plan_type === 'surah_repeat') &&
+      (planState.plan_type === 'recurring_surah' || planState.plan_type === 'surah_repeat') &&
       viewSurah === planSurah &&
       surahMeta
     )
       return surahMeta.verse_count;
     return surahMeta?.verse_count ?? verseCount;
-  }, [plan, viewSurah, planSurah, rangeEnd, surahMeta, verseCount]);
+  }, [planState, viewSurah, planSurah, rangeEnd, surahMeta, verseCount]);
 
-  const nextRecordable = viewStart != null && viewSurah === pos.surah ? pos.ayah : null;
   const endAyah = useMemo(
     () => (viewStart != null ? Math.min(viewStart + WINDOW_SIZE - 1, effectiveEnd) : 0),
     [viewStart, effectiveEnd]
   );
   const hasOpeningBasmala = surahMeta?.has_opening_basmala === true && viewSurah !== 1;
 
-  // Initial position from authoritative plan state
-  useEffect(() => {
-    if (surahList && viewSurah == null) {
-      setViewSurah(pos.surah);
-      setViewStart(pos.ayah);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [surahList]);
+  // Recording safety invariant: the authoritative next-unread ayah must sit
+  // inside the currently displayed window AND its content must be loaded.
+  const authDisplayed =
+    viewSurah === pos.surah && viewStart != null && viewStart <= pos.ayah && endAyah >= pos.ayah;
+  const contentMatches =
+    load.status === 'ready' &&
+    load.surah.surah_number === pos.surah &&
+    load.verses.some((v) => v.ayah === pos.ayah);
+  const nextRecordable = authDisplayed ? pos.ayah : null;
 
+  const canRecordToday =
+    planState.status === 'active' &&
+    today >= planState.start_date &&
+    !(planState.end_date && today > planState.end_date) &&
+    !(planState.weekdays && !planState.weekdays.includes(isoWeekdayOf(today))) &&
+    // daily_ayah target is a minimum, not a cap: keep reading after it is reached
+    (planState.plan_type === 'daily_ayah' || summary.todayRepetitions < 1);
+
+  // Handler-level invariant: identical conditions are re-checked inside
+  // handleRecord before any RPC is sent.
+  const canRecord =
+    !!canRecordToday &&
+    initDone &&
+    !pending &&
+    !refreshing &&
+    load.status === 'ready' &&
+    authDisplayed &&
+    contentMatches;
+
+  // Mount-time authoritative initialization: fetch fresh plan + progress so a
+  // reopened reader starts at the persisted next-unread position, never at a
+  // stale start anchor or an empty progressRows prop.
   useEffect(() => {
     let cancelled = false;
+    setRefreshing(true);
     (async () => {
       try {
-        const [surahs, srcs] = await Promise.all([fetchSurahList(), fetchQuranSources()]);
+        const fresh = await refetchPlan(plan.id);
         if (cancelled) return;
-        setSurahList(surahs);
-        setSources(srcs);
-      } catch {
-        if (!cancelled) setListError(true);
+        if (fresh) {
+          setPlanState(fresh.plan);
+          setProgressState(fresh.progress);
+          onPlanStateRefreshed(fresh.plan, fresh.progress);
+        }
+      } finally {
+        if (!cancelled) {
+          setRefreshing(false);
+          setInitDone(true);
+        }
       }
     })();
     return () => {
       cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plan.id]);
+
+  // Lock background scroll while the reader overlay is open.
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
     };
   }, []);
 
@@ -183,36 +233,61 @@ export function QuranPlanReader({
     })();
   }, [viewSurah, viewStart, endAyah, hasOpeningBasmala, dbLang, translationSource, surahMeta]);
 
-  const goPrev = () => setViewStart((s) => (s != null && s > 1 ? s - 1 : s));
-  const goNext = () =>
+  const goPrev = () => {
+    userNavigatedRef.current = true;
+    setViewStart((s) => (s != null && s > 1 ? s - 1 : s));
+  };
+  const goNext = () => {
+    userNavigatedRef.current = true;
     setViewStart((s) => (s != null && s < effectiveEnd ? s + 1 : s));
+  };
+
+  const jumpToAuthoritative = () => {
+    userNavigatedRef.current = false;
+    setViewSurah(pos.surah);
+    setViewStart(pos.ayah);
+  };
 
   const refreshAuthoritative = useCallback(async () => {
     if (recoveringRef.current) return;
     recoveringRef.current = true;
+    setRefreshing(true);
     try {
-      const fresh = await refetchPlan(plan.id);
+      const fresh = await refetchPlan(planState.id);
       if (fresh) {
-        setRevision(fresh.plan.revision);
+        setPlanState(fresh.plan);
         setProgressState(fresh.progress);
         onPlanStateRefreshed(fresh.plan, fresh.progress);
       }
     } finally {
       recoveringRef.current = false;
+      setRefreshing(false);
     }
-  }, [plan.id, onPlanStateRefreshed]);
+  }, [planState.id, onPlanStateRefreshed]);
 
   const applyResponse = useCallback(
     (resp: QuranRpcResponse) => {
-      setRevision(resp.revision);
-      onPlanUpdated({
-        ...plan,
+      // The server is authoritative: adopt next_surah/next_ayah immediately so
+      // the displayed window follows the recorded position, then reconcile
+      // with a full authoritative refresh.
+      if (resp.next_surah != null && resp.next_ayah != null) {
+        userNavigatedRef.current = false;
+        setViewSurah(resp.next_surah);
+        setViewStart(resp.next_ayah);
+      }
+      setPlanState((p) => ({
+        ...p,
         revision: resp.revision,
-        status: (resp.status as QuranReadingPlanRow['status']) ?? plan.status,
+        status: (resp.status as QuranReadingPlanRow['status']) ?? p.status,
+      }));
+      onPlanUpdated({
+        ...planState,
+        revision: resp.revision,
+        status: (resp.status as QuranReadingPlanRow['status']) ?? planState.status,
       });
       refreshAuthoritative();
     },
-    [plan, onPlanUpdated, refreshAuthoritative]
+    [planState, onPlanUpdated, refreshAuthoritative]
   );
 
   const handleError = useCallback(
@@ -230,12 +305,20 @@ export function QuranPlanReader({
 
   const handleRecord = useCallback(
     async (action: 'read_ayah' | 'manual_surah') => {
-      if (pending || revision == null) return;
+      // Recording safety invariant enforced at handler level: identical
+      // conditions to the button's disabled state are re-checked here.
+      if (pending || refreshing || !initDone) return;
+      if (action === 'read_ayah') {
+        if (!canRecord) return;
+        if (viewSurah !== pos.surah || viewStart == null || pos.ayah < viewStart || pos.ayah > endAyah)
+          return;
+      }
+      if (action === 'manual_surah' && !canRecordToday) return;
       setPending(true);
       setFeedback(null);
       const outcome = await recordQuranProgress(
-        plan.id,
-        revision,
+        planState.id,
+        planState.revision,
         action,
         action === 'read_ayah' ? pos.surah : undefined,
         action === 'read_ayah' ? pos.ayah : undefined
@@ -248,14 +331,29 @@ export function QuranPlanReader({
       applyResponse(outcome.data);
       setFeedback({ kind: 'success', messageKey: 'quranPlans.recorded' });
     },
-    [pending, revision, plan.id, pos.surah, pos.ayah, handleError, applyResponse]
+    [
+      pending,
+      refreshing,
+      initDone,
+      canRecord,
+      canRecordToday,
+      viewSurah,
+      viewStart,
+      endAyah,
+      pos.surah,
+      pos.ayah,
+      planState.id,
+      planState.revision,
+      handleError,
+      applyResponse,
+    ]
   );
 
   const handlePauseResume = useCallback(
     async (action: 'pause' | 'resume') => {
-      if (pending || revision == null) return;
+      if (pending || refreshing || !initDone) return;
       setPending(true);
-      const outcome = await recordQuranProgress(plan.id, revision, action);
+      const outcome = await recordQuranProgress(planState.id, planState.revision, action);
       setPending(false);
       if (!outcome.ok) {
         await handleError(outcome.code);
@@ -263,8 +361,20 @@ export function QuranPlanReader({
       }
       applyResponse(outcome.data);
     },
-    [pending, revision, plan.id, handleError, applyResponse]
+    [pending, refreshing, initDone, planState.id, planState.revision, handleError, applyResponse]
   );
+
+  // Initial position: once authoritative initialization and the surah list
+  // are ready, open at the persisted next-unread position (never at a stale
+  // start anchor).
+  useEffect(() => {
+    if (initDone && surahList && viewSurah == null) {
+      userNavigatedRef.current = false;
+      setViewSurah(pos.surah);
+      setViewStart(pos.ayah);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initDone, surahList]);
 
   useEffect(() => {
     if (!feedback) return;
@@ -272,13 +382,14 @@ export function QuranPlanReader({
     return () => window.clearTimeout(timer);
   }, [feedback]);
 
-  const canRecordToday =
-    plan.status === 'active' &&
-    today >= plan.start_date &&
-    !(plan.end_date && today > plan.end_date) &&
-    !(plan.weekdays && !plan.weekdays.includes(isoWeekdayOf(today))) &&
-    // daily_ayah target is a minimum, not a cap: keep reading after it is reached
-    (plan.plan_type === 'daily_ayah' || summary.todayRepetitions < 1);
+  const progressLabel =
+    planState.plan_type === 'khatm'
+      ? `${summary.totalAyahs.toLocaleString()} / 6,236`
+      : planState.plan_type === 'surah_repeat'
+        ? `${summary.totalRepetitions} / ${planState.target_count}`
+        : planState.plan_type === 'daily_ayah'
+          ? `${summary.todayAyahs} / ${planState.daily_ayah_target}`
+          : `${summary.totalRepetitions} ×`;
 
   const toggleArabic = () => {
     if (showArabic && !showPronunciation && !(showTranslation && translationAvailable)) return;
@@ -293,17 +404,8 @@ export function QuranPlanReader({
     setShowTranslation((v) => !v);
   };
 
-  const progressLabel =
-    plan.plan_type === 'khatm'
-      ? `${summary.totalAyahs.toLocaleString()} / 6,236`
-      : plan.plan_type === 'surah_repeat'
-        ? `${summary.totalRepetitions} / ${plan.target_count}`
-        : plan.plan_type === 'daily_ayah'
-          ? `${summary.todayAyahs} / ${plan.daily_ayah_target}`
-          : `${summary.totalRepetitions} ×`;
-
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-natural-bg">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-natural-background">
       <div className="max-w-md mx-auto px-4 pt-6 pb-24 space-y-4 animate-fade-in">
         <div className="flex items-center gap-3">
           <button
@@ -314,7 +416,7 @@ export function QuranPlanReader({
             <ChevronLeft className="w-5 h-5 rtl:rotate-180" />
           </button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-lg font-display font-bold text-gold-100 truncate">{plan.plan_name}</h1>
+            <h1 className="text-lg font-display font-bold text-gold-100 truncate">{planState.plan_name}</h1>
             <p className="text-xs text-midnight-400">{progressLabel}</p>
           </div>
         </div>
@@ -341,14 +443,14 @@ export function QuranPlanReader({
                       {endAyah > (viewStart ?? 0) ? `–${endAyah}` : ''} / {verseCount}
                     </p>
                   </div>
-                  {plan.status !== 'completed' && (
+                  {planState.status !== 'completed' && (
                     <button
-                      onClick={() => handlePauseResume(plan.status === 'paused' ? 'resume' : 'pause')}
-                      disabled={pending}
+                      onClick={() => handlePauseResume(planState.status === 'paused' ? 'resume' : 'pause')}
+                      disabled={pending || refreshing}
                       className="flex items-center gap-1.5 rounded-xl bg-emerald-900/60 border border-natural-border/60 px-3 py-2 text-xs font-medium text-natural-ink disabled:opacity-40"
                     >
-                      {plan.status === 'paused' ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                      {plan.status === 'paused' ? t('quranPlans.resume') : t('quranPlans.pause')}
+                      {planState.status === 'paused' ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                      {planState.status === 'paused' ? t('quranPlans.resume') : t('quranPlans.pause')}
                     </button>
                   )}
                 </div>
@@ -464,27 +566,33 @@ export function QuranPlanReader({
 
                 {/* Explicit record actions — nothing records automatically */}
                 <div className="space-y-2">
-                  {plan.status === 'active' && canRecordToday && nextRecordable != null && (
+                  {planState.status === 'active' && canRecordToday && nextRecordable != null && (
                     <button
                       onClick={() => handleRecord('read_ayah')}
-                      disabled={pending}
+                      disabled={!canRecord}
                       className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      {pending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                      {pending || refreshing ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Check className="w-4 h-4" />
+                      )}
                       {t('quranPlans.ayahRead')} {nextRecordable}
                     </button>
                   )}
-                  {(plan.plan_type === 'recurring_surah' || plan.plan_type === 'surah_repeat') && plan.status === 'active' && canRecordToday && (
+                  {(planState.plan_type === 'recurring_surah' || planState.plan_type === 'surah_repeat') &&
+                    planState.status === 'active' &&
+                    canRecordToday && (
                     <button
                       onClick={() => handleRecord('manual_surah')}
-                      disabled={pending}
+                      disabled={!canRecord}
                       className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-900/60 border border-gold-400/30 py-3 text-sm font-medium text-gold-200 hover:bg-emerald-800/60 transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <BookCheck className="w-4 h-4" />
                       {t('quranPlans.manualSurah')}
                     </button>
                   )}
-                  {!canRecordToday && plan.status === 'active' && (
+                  {!canRecordToday && planState.status === 'active' && (
                     <p className="text-center text-xs text-midnight-400 py-2">{t('quranPlans.notRecordableNow')}</p>
                   )}
                 </div>
@@ -499,6 +607,18 @@ export function QuranPlanReader({
               </span>
               <NavBtn onClick={goNext} disabled={viewStart == null || viewStart >= effectiveEnd} label={t('quran.next')} icon={<ChevronRight className="w-4 h-4" />} />
             </div>
+
+            {/* Read-only browsing away from the authoritative position: offer a
+                way back to the next unread ayah */}
+            {surahList && viewSurah != null && !authDisplayed && canRecordToday && (
+              <button
+                onClick={jumpToAuthoritative}
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-900/60 border border-natural-border/60 py-2.5 text-xs font-medium text-natural-ink active:scale-95 transition-transform"
+              >
+                <BookOpen className="w-4 h-4" />
+                {t('quranPlans.continueReading')}
+              </button>
+            )}
 
             {feedback && (
               <div
