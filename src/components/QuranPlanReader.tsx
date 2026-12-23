@@ -72,9 +72,11 @@ export function QuranPlanReader({
   const [planState, setPlanState] = useState<QuranReadingPlanRow>(plan);
   const [progressState, setProgressState] = useState<QuranProgressRow[]>(progressRows);
   const [initDone, setInitDone] = useState(false);
+  const [initError, setInitError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'success' | 'error'; messageKey: TranslationKey } | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
   const requestSeq = useRef(0);
   const recoveringRef = useRef(false);
   const userNavigatedRef = useRef(false);
@@ -154,31 +156,48 @@ export function QuranPlanReader({
 
   // Mount-time authoritative initialization: fetch fresh plan + progress so a
   // reopened reader starts at the persisted next-unread position, never at a
-  // stale start anchor or an empty progressRows prop.
+  // stale start anchor or an empty progressRows prop. A failed fetch surfaces
+  // a localized error with a retry instead of an indefinite loading state.
+  const runInit = useCallback(async () => {
+    setRefreshing(true);
+    setInitError(false);
+    try {
+      const fresh = await refetchPlan(plan.id);
+      if (fresh) {
+        setPlanState(fresh.plan);
+        setProgressState(fresh.progress);
+        onPlanStateRefreshed(fresh.plan, fresh.progress);
+      } else {
+        setInitError(true);
+      }
+    } finally {
+      setRefreshing(false);
+      setInitDone(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [plan.id, onPlanStateRefreshed]);
+
+  useEffect(() => {
+    runInit();
+  }, [runInit]);
+
+  // Quran metadata (surah list + translation sources) for the reader.
   useEffect(() => {
     let cancelled = false;
-    setRefreshing(true);
     (async () => {
       try {
-        const fresh = await refetchPlan(plan.id);
+        const [surahs, srcs] = await Promise.all([fetchSurahList(), fetchQuranSources()]);
         if (cancelled) return;
-        if (fresh) {
-          setPlanState(fresh.plan);
-          setProgressState(fresh.progress);
-          onPlanStateRefreshed(fresh.plan, fresh.progress);
-        }
-      } finally {
-        if (!cancelled) {
-          setRefreshing(false);
-          setInitDone(true);
-        }
+        setSurahList(surahs);
+        setSources(srcs);
+      } catch {
+        if (!cancelled) setListError(true);
       }
     })();
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plan.id]);
+  }, []);
 
   // Lock background scroll while the reader overlay is open.
   useEffect(() => {
@@ -231,7 +250,7 @@ export function QuranPlanReader({
         if (seq === requestSeq.current) setLoad({ status: 'error', messageKey: 'quran.loadError' });
       }
     })();
-  }, [viewSurah, viewStart, endAyah, hasOpeningBasmala, dbLang, translationSource, surahMeta]);
+  }, [viewSurah, viewStart, endAyah, hasOpeningBasmala, dbLang, translationSource, surahMeta, retryToken]);
 
   const goPrev = () => {
     userNavigatedRef.current = true;
@@ -366,9 +385,16 @@ export function QuranPlanReader({
 
   // Initial position: once authoritative initialization and the surah list
   // are ready, open at the persisted next-unread position (never at a stale
-  // start anchor).
+  // start anchor). Validate against metadata; never render an invalid
+  // position.
   useEffect(() => {
     if (initDone && surahList && viewSurah == null) {
+      const meta = surahList.find((s) => s.surah_number === pos.surah);
+      const maxAyah = meta?.verse_count ?? 0;
+      if (!meta || pos.ayah < 1 || pos.ayah > maxAyah) {
+        setListError(true);
+        return;
+      }
       userNavigatedRef.current = false;
       setViewSurah(pos.surah);
       setViewStart(pos.ayah);
@@ -425,11 +451,41 @@ export function QuranPlanReader({
           <div className="flex flex-col items-center gap-3 py-12 text-center">
             <AlertCircle className="w-8 h-8 text-red-700" />
             <p className="text-sm text-midnight-300">{t('quran.loadError')}</p>
+            <button
+              onClick={() => {
+                setListError(false);
+                setViewSurah(null);
+                setViewStart(null);
+                setInitDone(false);
+                runInit();
+              }}
+              className="btn-primary px-6"
+            >
+              {t('home.retry')}
+            </button>
           </div>
         )}
 
         {!listError && (
           <>
+            {initError && (
+              <div className="flex flex-col items-center gap-3 py-12 text-center">
+                <AlertCircle className="w-8 h-8 text-red-700" />
+                <p className="text-sm text-midnight-300">{t('quran.loadError')}</p>
+                <button
+                  onClick={() => {
+                    setInitDone(false);
+                    runInit();
+                  }}
+                  className="btn-primary px-6"
+                >
+                  {t('home.retry')}
+                </button>
+              </div>
+            )}
+
+            {!initError && (
+              <>
             {surahList && viewSurah != null && (
               <div className="glass-card p-4">
                 <div className="flex items-center justify-between gap-3">
@@ -473,6 +529,12 @@ export function QuranPlanReader({
               <div className="flex flex-col items-center gap-3 py-8 text-center">
                 <AlertCircle className="w-8 h-8 text-red-700" />
                 <p className="text-sm text-midnight-300">{t(load.messageKey)}</p>
+                <button
+                  onClick={() => setRetryToken((n) => n + 1)}
+                  className="btn-primary px-6"
+                >
+                  {t('home.retry')}
+                </button>
               </div>
             )}
 
@@ -636,6 +698,8 @@ export function QuranPlanReader({
                 )}
                 <p className="text-xs text-midnight-200">{t(feedback.messageKey)}</p>
               </div>
+            )}
+              </>
             )}
           </>
         )}
