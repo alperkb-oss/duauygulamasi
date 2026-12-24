@@ -80,6 +80,7 @@ export function QuranPlanReader({
   const requestSeq = useRef(0);
   const recoveringRef = useRef(false);
   const userNavigatedRef = useRef(false);
+  const initializedPlanRef = useRef<string | null>(null);
 
   const dbLang = quranDbLanguageCode(lang);
   const translationSource = useMemo(
@@ -159,6 +160,11 @@ export function QuranPlanReader({
   // stale start anchor or an empty progressRows prop. A failed fetch surfaces
   // a localized error with a retry instead of an indefinite loading state.
   const runInit = useCallback(async () => {
+    // One authoritative init cycle per plan opening: a ref guard breaks the
+    // loop where an unstable parent callback identity would otherwise re-run
+    // this effect after every parent re-render.
+    if (initializedPlanRef.current === plan.id) return;
+    initializedPlanRef.current = plan.id;
     setRefreshing(true);
     setInitError(false);
     try {
@@ -174,9 +180,9 @@ export function QuranPlanReader({
       setRefreshing(false);
       setInitDone(true);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan.id, onPlanStateRefreshed]);
 
+  // Deliberate retry (user action) may reset the guard and re-run init.
   useEffect(() => {
     runInit();
   }, [runInit]);
@@ -457,6 +463,7 @@ export function QuranPlanReader({
                 setViewSurah(null);
                 setViewStart(null);
                 setInitDone(false);
+                initializedPlanRef.current = null;
                 runInit();
               }}
               className="btn-primary px-6"
@@ -475,6 +482,7 @@ export function QuranPlanReader({
                 <button
                   onClick={() => {
                     setInitDone(false);
+                    initializedPlanRef.current = null;
                     runInit();
                   }}
                   className="btn-primary px-6"
