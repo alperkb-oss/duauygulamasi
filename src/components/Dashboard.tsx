@@ -242,11 +242,13 @@ export function Dashboard({ onNavigate }: DashboardProps) {
       {/* Compact header with settings button */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <img
-            src="/wird_logo.png"
-            alt="wird"
-            className="h-20 w-20 rounded-2xl object-cover shadow-sm shrink-0"
-          />
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl shadow-sm">
+            <img
+              src="/wird_logo.png"
+              alt="wird"
+              className="absolute left-1/2 top-1/2 h-[108px] w-[108px] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
+            />
+          </div>
           <div className="min-w-0">
             <p className="text-xs text-midnight-400 uppercase tracking-wider font-medium truncate">
               {new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
