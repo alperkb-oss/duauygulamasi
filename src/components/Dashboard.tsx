@@ -245,7 +245,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           <img
             src="/wird_logo.png"
             alt="wird"
-            className="h-14 w-14 rounded-2xl object-contain shadow-sm shrink-0"
+            className="h-20 w-20 rounded-2xl object-cover shadow-sm shrink-0"
           />
           <div className="min-w-0">
             <p className="text-xs text-midnight-400 uppercase tracking-wider font-medium truncate">

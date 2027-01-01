@@ -53,6 +53,11 @@ export function IslamicDayInfo({ now }: IslamicDayInfoProps) {
   }
 
   const matches: MatchedIslamicEvent[] = getMatchingIslamicEvents(currentDate, support.calendar);
+  const hijriText = currentDate.toLocaleDateString(`${locale}-u-ca-${support.calendar}`, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
   const hijriDisplay = (m: MatchedIslamicEvent): string => {
     // Night events are observed on the civil date whose EVENING the Hijri
@@ -66,21 +71,25 @@ export function IslamicDayInfo({ now }: IslamicDayInfoProps) {
   };
 
   return (
-    <div className="relative inline-block" data-islamic-popover>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        onMouseEnter={() => setOpen(true)}
-        onFocus={() => setOpen(true)}
-        className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-start text-xs font-medium text-natural-teal hover:text-natural-ink transition-colors"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-      >
-        <MoonStar className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-        {matches.map((m) => (
-          <span key={m.event.id}>{t(m.event.nameKey)}</span>
-        ))}
-      </button>
+    <div className="relative inline-block space-y-0.5" data-islamic-popover>
+      <p className="flex items-center gap-1.5 text-xs text-midnight-400">
+        <MoonStar className="h-3.5 w-3.5 shrink-0 text-natural-teal" strokeWidth={2} />
+        <span>{hijriText}</span>
+      </p>
+
+      {matches.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          onMouseEnter={() => setOpen(true)}
+          onFocus={() => setOpen(true)}
+          className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-0.5 text-start text-xs font-medium text-natural-teal hover:text-natural-ink transition-colors"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+        >
+          <span>{matches.map((m) => t(m.event.nameKey)).join(' · ')}</span>
+        </button>
+      )}
 
       {open && (
         <div
