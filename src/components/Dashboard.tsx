@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Sun, Moon, ChevronRight, Calendar, Sparkles, TrendingUp, Settings as SettingsIcon, BookOpen, Library as LibraryIcon, Clock, CircleDot, Compass, AlertCircle, RefreshCw, ChevronDown } from 'lucide-react';
+import { IslamicDayInfo } from './IslamicDayInfo';
 import { supabase } from '@/lib/supabase';
 import type { ReadingPlan, PlanDetailWithProgress, UserDailyProgress } from '@/lib/supabase';
 import { DhikrCounter } from './DhikrCounter';
@@ -238,17 +239,20 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
   return (
     <div className="px-4 pt-6 pb-24 space-y-5 animate-fade-in">
-      {/* Header with settings button */}
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-xs text-midnight-400 uppercase tracking-wider font-medium">
-            {new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
-          </p>
+      {/* Compact header with settings button */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <img
             src="/wird_logo.png"
             alt="wird"
-            className="mt-2 h-20 w-20 rounded-2xl object-cover shadow-sm"
+            className="h-14 w-14 rounded-2xl object-contain shadow-sm shrink-0"
           />
+          <div className="min-w-0">
+            <p className="text-xs text-midnight-400 uppercase tracking-wider font-medium truncate">
+              {new Date().toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
+            </p>
+            <IslamicDayInfo />
+          </div>
         </div>
         <button
           onClick={() => onNavigate('settings')}

@@ -249,6 +249,45 @@ export type TranslationKey =
   | 'quranPlans.type.surahRepeat'
   | 'quranPlans.wed'
   | 'quranPlans.weekdays'
+  | 'islamic.hijriDate'
+  | 'islamic.unavailable'
+  | 'islamic.disclaimerTitle'
+  | 'islamic.disclaimerBody'
+  | 'islamic.eventInfo'
+  | 'islamic.event.regain'
+  | 'islamic.event.regain.desc'
+  | 'islamic.event.rajabStart'
+  | 'islamic.event.rajabStart.desc'
+  | 'islamic.event.miraj'
+  | 'islamic.event.miraj.desc'
+  | 'islamic.event.berat'
+  | 'islamic.event.berat.desc'
+  | 'islamic.event.ramadanStart'
+  | 'islamic.event.ramadanStart.desc'
+  | 'islamic.event.aliMartyrdom'
+  | 'islamic.event.aliMartyrdom.desc'
+  | 'islamic.event.kadir'
+  | 'islamic.event.kadir.desc'
+  | 'islamic.event.ramadanArefe'
+  | 'islamic.event.ramadanArefe.desc'
+  | 'islamic.event.eidFitr'
+  | 'islamic.event.eidFitr.desc'
+  | 'islamic.event.muharremMatemi'
+  | 'islamic.event.muharremMatemi.desc'
+  | 'islamic.event.hijriNewYear'
+  | 'islamic.event.hijriNewYear.desc'
+  | 'islamic.event.asure'
+  | 'islamic.event.asure.desc'
+  | 'islamic.event.mevlid'
+  | 'islamic.event.mevlid.desc'
+  | 'islamic.event.kurbanArefe'
+  | 'islamic.event.kurbanArefe.desc'
+  | 'islamic.event.gadirHum'
+  | 'islamic.event.gadirHum.desc'
+  | 'islamic.event.mubehale'
+  | 'islamic.event.mubehale.desc'
+  | 'islamic.event.eidAdha'
+  | 'islamic.event.eidAdha.desc'
   | 'counter.confirmTitle'
   | 'counter.confirmMessage'
   | 'counter.confirmYes'
@@ -751,6 +790,46 @@ const tr: TranslationDict = {
   'plans.errorLoadPlans': 'Planlar yüklenirken bir hata oluştu. Lütfen tekrar deneyin.',
   'home.errorLoadPlans': 'Veriler yüklenirken bir hata oluştu. Lütfen tekrar deneyin.',
   'home.retry': 'Tekrar Dene',
+  // islamic.* (Dashboard header, Hijri date & special days)
+  'islamic.hijriDate': 'Hicri Tarih',
+  'islamic.unavailable': 'Hicri tarih kullanılamıyor',
+  'islamic.disclaimerTitle': 'Hesaplama Yöntemi',
+  'islamic.disclaimerBody': 'Hicri tarihler, Ümmül-Kura takvimine (Suudi Arabistan sivil takvimi) göre cihazınızın saati kullanılarak hesaplanır. Yerel ay takvimi duyurularıyla bir gün farklılık gösterebilir. Ümmül-Kura takvimi her bölgede resmî değildir ve Diyanet İşleri Başkanlığı duyurularıyla her zaman örtüşmeyebilir.',
+  'islamic.eventInfo': 'Bilgi',
+  'islamic.event.regain': 'Regaib Kandili',
+  'islamic.event.regain.desc': 'Rajab ayının ilk cuma gecesidir. Bu gece duaların kabulüne vebere (bolluk) atfen "Regaib" denir. Müminler bu geceni namaz, dua ve tesbihiyle ihya etmeye çalışır.',
+  'islamic.event.rajabStart': 'Üç Aylar Başlangıcı',
+  'islamic.event.rajabStart.desc': 'Rajab ayının birinci günü. Üç aylar (Rajab, Shaban, Ramazan) başlamıştır; bu dönem mübarek ayların girişi olarak görülür.',
+  'islamic.event.miraj': 'Miraç Kandili',
+  'islamic.event.miraj.desc': 'Rajab ayının 27. gecesi. Hz. Muhammed’in (s.a.v.) Mescid-i Haram’dan Mescid-i Aksa’ya oradan da Sidretü’l-Münteha’ya yükselişi (Miraç) bu gecede vukuu bulmuştur.',
+  'islamic.event.berat': 'Berat Kandili',
+  'islamic.event.berat.desc': 'Shaban ayının 15. gecesi. Günahlardan arınma ve afv (beraet) anlamına gelir; bu gecede faziletlü ibadetler övülmüştür.',
+  'islamic.event.ramadanStart': 'Ramazan Başlangıcı',
+  'islamic.event.ramadanStart.desc': 'Ramazan ayının birinci günü. On bir aylık orucun bedeli kabul edilen bu ayda Kur’an-ı Kerim indirilmeye başlanmıştır.',
+  'islamic.event.aliMartyrdom': 'Hz. Ali’nin Şehadeti',
+  'islamic.event.aliMartyrdom.desc': 'Ramazan ayının 21. günü. Hz. Ali (r.a.) bu günde şehadet etmiştir; Şia ve Ehli Sünnet tarafından yad edilir.',
+  'islamic.event.kadir': 'Kadir Gecesi',
+  'islamic.event.kadir.desc': 'Ramazan ayının 27. gecesi. Kur’an-ı Kerim bu gecede indirilmeye başlanmış; Bin Aydan Hayırlıdır (Kadr Suresi 97:3). Gecenin hangi gece olduğu kesin bildirilmemiş olmakla beraber bu gece ittifakla önemsenmiştir.',
+  'islamic.event.ramadanArefe': 'Ramazan Bayramı Arefesi',
+  'islamic.event.ramadanArefe.desc': 'Ramazan ayının son günü. Ertesi gün Ramazan Bayramı’nın birinci günüdür.',
+  'islamic.event.eidFitr': 'Ramazan Bayramı',
+  'islamic.event.eidFitr.desc': 'Shawwal ayının 1-3. günleri. Ramazan orucunun ardından üç gün süren bayram; müminler bayram namazına ve ziyaretlere katılır.',
+  'islamic.event.muharremMatemi': 'Muharrem Matemi',
+  'islamic.event.muharremMatemi.desc': 'Muharrem ayının 1-12. günleri. Kerbela olayının yıldönümü bu günlere denk gelir; özellikle 10. gün (Aşure) Hz. Hüseyin’in (r.a.) şehadeti anılır.',
+  'islamic.event.hijriNewYear': 'Hicri Yılbaşı',
+  'islamic.event.hijriNewYear.desc': 'Muharrem ayının birinci günü. Hz. Muhammed’in (s.a.v.) Mekke’den Medine’ye hicretinin anısına Hicri takvimin başlangıcı sayılır.',
+  'islamic.event.asure': 'Aşure Günü',
+  'islamic.event.asure.desc': 'Muharrem ayının 10. günü. Tarihte pek çok mühim olayın bu günde gerçekleştiği rivayet edilir; orucu faziletlidir.',
+  'islamic.event.mevlid': 'Mevlid Kandili',
+  'islamic.event.mevlid.desc': 'Rabi’ul-evvel ayının 12. gecesi (Jaferi mezhebinde 17. gece). Hz. Muhammed’in (s.a.v.) dünyaya teşrif etmiş olduğu gece olarak idrak edilir.',
+  'islamic.event.kurbanArefe': 'Kurban Bayramı Arefesi',
+  'islamic.event.kurbanArefe.desc': 'Zilhicce ayının 9. günü. Ertesi gün Kurban Bayramı’nın birinci günüdür; Arefe duasının yapıldığı gün olarak da bilinir.',
+  'islamic.event.gadirHum': 'Gadir-i Hum',
+  'islamic.event.gadirHum.desc': 'Zilhicce ayının 18. günü. Gadir-i Hum hadisesinin yıldönümü; Şia tarafından önemli bir gün olarak kabul edilir.',
+  'islamic.event.mubehale': 'Mübahele Günü',
+  'islamic.event.mubehale.desc': 'Zilhicce ayının 24. günü. Necran Hıristiyanları ile Hz. Muhammed (s.a.v.) arasındaki mübahele hadisesinin yıldönümü.',
+  'islamic.event.eidAdha': 'Kurban Bayramı',
+  'islamic.event.eidAdha.desc': 'Zilhicce ayının 10-13. günleri. Dört gün süren bayram; kurban kesimi ve bayram namazıyla ihya edilir.',
   'home.repetitionsCompleted': 'tekrar tamamlandı',
   'counter.errorUpdate': 'Güncelleme başarısız oldu. Sayacınız senkronize edilemedi.',
   'prayerTimes.selectCountry': 'Ülke Seçin',
@@ -1119,6 +1198,46 @@ const en: TranslationDict = {
   'plans.errorLoadPlans': 'An error occurred while loading plans. Please try again.',
   'home.errorLoadPlans': 'An error occurred while loading data. Please try again.',
   'home.retry': 'Retry',
+  // islamic.* (Dashboard header, Hijri date & special days)
+  'islamic.hijriDate': 'Hijri Date',
+  'islamic.unavailable': 'Hijri date unavailable',
+  'islamic.disclaimerTitle': 'Calculation Method',
+  'islamic.disclaimerBody': 'Hijri dates are calculated using the Um al-Qura calendar (Saudi civil calendar) and your device’s clock. They may differ by one day from local moon-sighting announcements. The Um al-Qura calendar is not official in every region and does not always match Diyanet (Turkish Presidency of Religious Affairs) announcements.',
+  'islamic.eventInfo': 'Info',
+  'islamic.event.regain': 'Regaib Night',
+  'islamic.event.regain.desc': 'The night of the first Friday of the month of Rajab. It is called "Regaib" (bounty/generosity) in reference to the acceptance of prayers on this night. Believers strive to spend it in prayer, supplication, and remembrance.',
+  'islamic.event.rajabStart': 'Beginning of the Three Sacred Months',
+  'islamic.event.rajabStart.desc': 'The first day of Rajab. The three months (Rajab, Shaban, Ramadan) have begun; this period is regarded as the gateway to the blessed months.',
+  'islamic.event.miraj': 'Night of Mi’raj (Miraj Kandili)',
+  'islamic.event.miraj.desc': 'The 27th night of Rajab. The night on which the Prophet Muhammad (pbuh) journeyed from the Sacred Mosque to Al-Aqsa Mosque and then ascended to Sidrat al-Muntaha (the Mi’raj).',
+  'islamic.event.berat': 'Night of Bara’ah (Berat Kandili)',
+  'islamic.event.berat.desc': 'The 15th night of Shaban. It signifies purification from sins and deliverance (bara’ah); virtuous worship on this night is commended.',
+  'islamic.event.ramadanStart': 'Beginning of Ramadan',
+  'islamic.event.ramadanStart.desc': 'The first day of Ramadan, the month in which the Holy Quran began to be revealed and whose fasting is regarded as equivalent to the reward of fasting ten other months.',
+  'islamic.event.aliMartyrdom': 'Martyrdom of Hazrat Ali',
+  'islamic.event.aliMartyrdom.desc': 'The 21st day of Ramadan. Hazrat Ali (may Allah be pleased with him) was martyred on this day; it is commemorated by both Shia and Sunni Muslims.',
+  'islamic.event.kadir': 'Night of Power (Kadir Gecesi)',
+  'islamic.event.kadir.desc': 'The 27th night of Ramadan, on which the Holy Quran began to be revealed. Better than a thousand months (Surah Al-Qadr 97:3). Although the exact night is not definitively known, it is universally held in high regard.',
+  'islamic.event.ramadanArefe': 'Eve of Eid al-Fitr',
+  'islamic.event.ramadanArefe.desc': 'The last day of Ramadan. The following day is the first day of Eid al-Fitr.',
+  'islamic.event.eidFitr': 'Eid al-Fitr (Ramazan Bayramı)',
+  'islamic.event.eidFitr.desc': 'The 1st to 3rd of Shawwal. A three-day festival following the Ramadan fast; believers attend Eid prayers and visit one another.',
+  'islamic.event.muharremMatemi': 'Muharram Mourning',
+  'islamic.event.muharremMatemi.desc': 'The 1st to 12th of Muharram. The anniversary of the tragedy of Karbala falls within these days, especially the 10th day (Ashura), when the martyrdom of Hazrat Husayn (may Allah be pleased with him) is remembered.',
+  'islamic.event.hijriNewYear': 'Hijri New Year',
+  'islamic.event.hijriNewYear.desc': 'The first day of Muharram. It is regarded as the beginning of the Hijri calendar, commemorating the Prophet Muhammad’s (pbuh) migration from Mecca to Medina.',
+  'islamic.event.asure': 'Day of Ashura',
+  'islamic.event.asure.desc': 'The 10th day of Muharram. It is narrated that many significant events in history occurred on this day; its fast is highly virtuous.',
+  'islamic.event.mevlid': 'Mawlid al-Nabi (Mevlid Kandili)',
+  'islamic.event.mevlid.desc': 'The 12th night of Rabi’ al-Awwal (17th in the Ja’fari school). It is observed as the night on which the Prophet Muhammad (pbuh) came into the world.',
+  'islamic.event.kurbanArefe': 'Eve of Eid al-Adha',
+  'islamic.event.kurbanArefe.desc': 'The 9th day of Dhu al-Hijjah. The following day is the first day of Eid al-Adha; it is also known as the day of Arafah supplication.',
+  'islamic.event.gadirHum': 'Gadir-i Hum',
+  'islamic.event.gadirHum.desc': 'The 18th day of Dhu al-Hijjah, the anniversary of the event of Gadir-i Hum; it is considered an important day by Shia Muslims.',
+  'islamic.event.mubehale': 'Day of Mubahala',
+  'islamic.event.mubehale.desc': 'The 24th day of Dhu al-Hijjah, the anniversary of the mutual imprecation (mubahala) between the Prophet Muhammad (pbuh) and the Christians of Najran.',
+  'islamic.event.eidAdha': 'Eid al-Adha (Kurban Bayramı)',
+  'islamic.event.eidAdha.desc': 'The 10th to 13th of Dhu al-Hijjah. A four-day festival marked by the sacrifice and Eid prayers.',
   'home.repetitionsCompleted': 'repetitions completed',
   'counter.errorUpdate': 'Update failed. Your counter could not be synchronized.',
   'prayerTimes.selectCountry': 'Select Country',
@@ -1487,6 +1606,46 @@ const ar: TranslationDict = {
   'plans.errorLoadPlans': 'حدث خطأ أثناء تحميل الخطط. يرجى المحاولة مرة أخرى.',
   'home.errorLoadPlans': 'حدث خطأ أثناء تحميل البيانات. يرجى المحاولة مرة أخرى.',
   'home.retry': 'إعادة المحاولة',
+  // islamic.* (Dashboard header, Hijri date & special days)
+  'islamic.hijriDate': 'التاريخ الهجري',
+  'islamic.unavailable': 'التاريخ الهجري غير متوفر',
+  'islamic.disclaimerTitle': 'طريقة الحساب',
+  'islamic.disclaimerBody': 'تُحسب التواريخ الهجرية وفق تقويم أم القرى (التقويم المدني السعودي) وساعة جهازك. قد تختلف بيوم واحد عن إعلانات رؤية الهلال المحلية. وتقويم أم القرى ليس رسميًا في كل منطقة وقد لا يطابق دائمًا إعلانات رئاسة الشؤون الدينية التركية (ديانيت).',
+  'islamic.eventInfo': 'معلومة',
+  'islamic.event.regain': 'ليلة الرغائب',
+  'islamic.event.regain.desc': 'ليلة أول جمعة من شهر رجب. سُميت بالرغائب لإفراج الله فيها عن العطاء والفضول، ويُستحب إحياؤها بالصلاة والدعاء والذكر.',
+  'islamic.event.rajabStart': 'بداية الأشهر الحرم الثلاثة',
+  'islamic.event.rajabStart.desc': 'اليوم الأول من شهر رجب. بدأت الأشهر الثلاثة (رجب وشعبان ورمضان) وتُعد فترة مقدسة.',
+  'islamic.event.miraj': 'ليلة الإسراء والمعراج',
+  'islamic.event.miraj.desc': 'الليلة السابعة والعشرون من رجب. الليلة التي أسري بالنبي محمد (صلى الله عليه وسلم) من المسجد الحرام إلى المسجد الأقصى ثم عرج إلى سدرة المنتهى.',
+  'islamic.event.berat': 'ليلة النصف من شعبان',
+  'islamic.event.berat.desc': 'الليلة الخامسة عشرة من شعبان. تُعرف بليلة البراءة والتطهر من الذنوب، ويُستحب إحياؤها بالعبادة.',
+  'islamic.event.ramadanStart': 'بداية رمضان',
+  'islamic.event.ramadanStart.desc': 'اليوم الأول من شهر رمضان، الشهر الذي بدأ فيه نزول القرآن الكريم ووُضع فيه صيام شهرين عشر شهرًا.',
+  'islamic.event.aliMartyrdom': 'استشهاد الإمام علي',
+  'islamic.event.aliMartyrdom.desc': 'اليوم الحادي والعشرون من رمضان. استُشهد فيه الإمام علي (رضي الله عنه) ويُذكره الشيعة والسنة.',
+  'islamic.event.kadir': 'ليلة القدر',
+  'islamic.event.kadir.desc': 'الليلة السابعة والعشرون من رمضان. بدأ فيها نزول القرآن الكريم وهي خير من ألف شهر (سورة القدر 97:3). وإن لم يُحدد ليلتها على وجه القطع فإنها محل اتفاق على فضلها.',
+  'islamic.event.ramadanArefe': 'يوم عيد الفطر الأول (عرفة)',
+  'islamic.event.ramadanArefe.desc': 'اليوم الأخير من شهر رمضان، ويوماً بعده أول أيام عيد الفطر.',
+  'islamic.event.eidFitr': 'عيد الفطر',
+  'islamic.event.eidFitr.desc': 'الأيام الأولى إلى الثالثة من شوال. عيد يمتد ثلاثة أيام بعد صيام رمضان يحتفل فيه المسلمون بصلاة العيد والزيارات.',
+  'islamic.event.muharremMatemi': 'مآتم محرم',
+  'islamic.event.muharremMatemi.desc': 'الأيام الأولى إلى الثانية عشرة من محرم. تقع ذكرى واقعة كربلاء في هذه الأيام، وخاصة اليوم العاشر (عاشوراء) الذي استُشهد فيه الإمام الحسين (رضي الله عنه).',
+  'islamic.event.hijriNewYear': 'رأس السنة الهجرية',
+  'islamic.event.hijriNewYear.desc': 'اليوم الأول من محرم. يُعد بداية التقويم الهجري تخليدًا لذكرى هجرة النبي محمد (صلى الله عليه وسلم) من مكة إلى المدينة.',
+  'islamic.event.asure': 'يوم عاشوراء',
+  'islamic.event.asure.desc': 'اليوم العاشر من محرم. ورد أن أحداثًا مهمة في التاريخ وقعت فيه، وصيامه عظيم الفضل.',
+  'islamic.event.mevlid': 'المولد النبوي',
+  'islamic.event.mevlid.desc': 'الليلة الثانية عشرة من ربيع الأول (السابعة عشرة عند الجعفريين). الليلة التي وُلد فيها النبي محمد (صلى الله عليه وسلم).',
+  'islamic.event.kurbanArefe': 'يوم عرفة (عيد الأضحى)',
+  'islamic.event.kurbanArefe.desc': 'اليوم التاسع من ذي الحجة. الغد هو أول أيام عيد الأضحى، ويُعرف أيضًا بيوم دعاء عرفة.',
+  'islamic.event.gadirHum': 'عيد الغدير',
+  'islamic.event.gadirHum.desc': 'اليوم الثامن عشر من ذي الحجة، ذكرى حادثة الغدير، وهو يوم مهم عند الشيعة.',
+  'islamic.event.mubehale': 'يوم المباهلة',
+  'islamic.event.mubehale.desc': 'اليوم الرابع والعشرون من ذي الحجة، ذكرى مباهلة النبي محمد (صلى الله عليه وسلم) نصارى نجران.',
+  'islamic.event.eidAdha': 'عيد الأضحى',
+  'islamic.event.eidAdha.desc': 'الأيام العاشرة إلى الثالثة عشرة من ذي الحجة. عيد يمتد أربعة أيام يُعال فيه بالذبح وصلاة العيد.',
   'home.repetitionsCompleted': 'تكرار مكتمل',
   'counter.errorUpdate': 'فشل التحديث. تعذر مزامنة العداد.',
   'prayerTimes.selectCountry': 'اختر الدولة',
@@ -1855,6 +2014,46 @@ const de: TranslationDict = {
   'plans.errorLoadPlans': 'Beim Laden der Pläne ist ein Fehler aufgetreten. Bitte erneut versuchen.',
   'home.errorLoadPlans': 'Beim Laden der Daten ist ein Fehler aufgetreten. Bitte erneut versuchen.',
   'home.retry': 'Erneut versuchen',
+  // islamic.* (Dashboard header, Hijri date & special days)
+  'islamic.hijriDate': 'Hidschri-Datum',
+  'islamic.unavailable': 'Hidschri-Datum nicht verfügbar',
+  'islamic.disclaimerTitle': 'Berechnungsmethode',
+  'islamic.disclaimerBody': 'Hidschri-Daten werden nach dem Umm-al-Qura-Kalender (dem saudi-arabischen Zivilkalender) und der Uhr Ihres Geräts berechnet. Sie können um einen Tag von örtlichen Mondsichel-Ankündigungen abweichen. Der Umm-al-Qura-Kalender ist nicht in jeder Region offiziell und stimmt nicht immer mit den Ankündigungen des türkischen Diyanet überein.',
+  'islamic.eventInfo': 'Info',
+  'islamic.event.regain': 'Regaib-Nacht',
+  'islamic.event.regain.desc': 'Die Nacht des ersten Freitags im Monat Radschab. Sie wird „Regaib“ (Gnade/Huld) genannt in Anspielung auf die Erhörung der Gebete in dieser Nacht. Gläubige verbringen sie bevorzugt mit Gebet, Bittgebet und Dhikr.',
+  'islamic.event.rajabStart': 'Beginn der drei heiligen Monate',
+  'islamic.event.rajabStart.desc': 'Der erste Tag des Radschab. Die drei Monate (Radschab, Schaban, Ramadan) haben begonnen; diese Zeit gilt als Eintritt in die gesegneten Monate.',
+  'islamic.event.miraj': 'Miraç-Kandili (Nacht der Himmelfahrt)',
+  'islamic.event.miraj.desc': 'Die 27. Nacht des Radschab. In dieser Nacht reiste der Prophet Muhammad (s.a.w.) von der Heiligen Moschee zur Al-Aqsa-Moschee und stieg von dort bis zur Sidrat al-Muntaha auf.',
+  'islamic.event.berat': 'Berat-Kandili (Nacht der Vergebung)',
+  'islamic.event.berat.desc': 'Die 15. Nacht des Schaban. Sie steht für Reinheit von Sünden und Vergebung; frommes Handeln in dieser Nacht wird empfohlen.',
+  'islamic.event.ramadanStart': 'Beginn des Ramadan',
+  'islamic.event.ramadanStart.desc': 'Der erste Tag des Ramadan. In diesem Monat begann die Offenbarung des Heiligen Korans, und das Fasten in ihm gilt als gleich dem Fasten von zehn anderen Monaten.',
+  'islamic.event.aliMartyrdom': 'Märtyrertod von Hazrat Ali',
+  'islamic.event.aliMartyrdom.desc': 'Der 21. Tag des Ramadan. Hazrat Ali (möge Allah mit ihm zufrieden sein) erlitt an diesem Tag den Märtyrertod; er wird von Schia und Sunna gleichermaßen gedacht.',
+  'islamic.event.kadir': 'Kadir-Gecesi (Nacht der Bestimmung)',
+  'islamic.event.kadir.desc': 'Die 27. Nacht des Ramadan. In dieser Nacht begann die Offenbarung des Heiligen Korans; sie ist besser als tausend Monate (Sure Al-Qadr 97:3). Auch wenn die genaue Nacht nicht sicher bekannt ist, ist ihr Wert unbestritten.',
+  'islamic.event.ramadanArefe': 'Vortag des Ramazan-Bayramı',
+  'islamic.event.ramadanArefe.desc': 'Der letzte Tag des Ramadan. Der folgende Tag ist der erste Tag des Ramazan-Bayramı (Zuckerfest).',
+  'islamic.event.eidFitr': 'Ramazan-Bayramı (Zuckerfest)',
+  'islamic.event.eidFitr.desc': 'Der 1. bis 3. Tag des Schawwal. Ein dreitägiges Fest nach dem Ramadan-Fasten; Gläubige besuchen das Festgebet und einander.',
+  'islamic.event.muharremMatemi': 'Muharram-Trauer',
+  'islamic.event.muharremMatemi.desc': 'Der 1. bis 12. Tag des Muharram. Der Jahrestag der Tragödie von Kerbela fällt in diese Tage, besonders der 10. Tag (Aschura), an dem des Märtyrertods von Hazrat Husayn (m.A.i.) gedacht wird.',
+  'islamic.event.hijriNewYear': 'Hidschri-Neujahr',
+  'islamic.event.hijriNewYear.desc': 'Der erste Tag des Muharram. Er gilt als Beginn des Hidschri-Kalenders zur Erinnerung an die Hidschra des Propheten Muhammad (s.a.w.) von Mekka nach Medina.',
+  'islamic.event.asure': 'Aschura-Tag',
+  'islamic.event.asure.desc': 'Der 10. Tag des Muharram. Es wird überliefert, dass viele wichtige Ereignisse an diesem Tag stattfanden; sein Fasten ist hochverdienstvoll.',
+  'islamic.event.mevlid': 'Mevlid-Kandili (Geburtstag des Propheten)',
+  'islamic.event.mevlid.desc': 'Die 12. Nacht des Rabi’ al-awwal (im Dschafaritischen die 17.). Sie wird als die Nacht begangen, in der der Prophet Muhammad (s.a.w.) zur Welt kam.',
+  'islamic.event.kurbanArefe': 'Vortag des Kurban-Bayramı',
+  'islamic.event.kurbanArefe.desc': 'Der 9. Tag des Dhu l-Hiddscha. Der folgende Tag ist der erste Tag des Kurban-Bayramı (Opferfest); er ist auch als Tag der Arafa-Bittgebete bekannt.',
+  'islamic.event.gadirHum': 'Gadir-i Hum',
+  'islamic.event.gadirHum.desc': 'Der 18. Tag des Dhu l-Hiddscha, der Jahrestag des Ereignisses von Gadir-i Hum; er gilt bei Schiiten als wichtiger Tag.',
+  'islamic.event.mubehale': 'Tag der Mubahala',
+  'islamic.event.mubehale.desc': 'Der 24. Tag des Dhu l-Hiddscha, der Jahrestag der Mubahala (gegenseitigen Verfluchung) zwischen dem Propheten Muhammad (s.a.w.) und den Christen von Nadschran.',
+  'islamic.event.eidAdha': 'Kurban-Bayramı (Opferfest)',
+  'islamic.event.eidAdha.desc': 'Der 10. bis 13. Tag des Dhu l-Hiddscha. Ein viertägiges Fest mit Opfertier-Schlachtung und Festgebet.',
   'home.repetitionsCompleted': 'Wiederholungen abgeschlossen',
   'counter.errorUpdate': 'Aktualisierung fehlgeschlagen. Ihr Zähler konnte nicht synchronisiert werden.',
   'prayerTimes.selectCountry': 'Land auswählen',
@@ -2223,6 +2422,46 @@ const fr: TranslationDict = {
   'plans.errorLoadPlans': 'Une erreur est survenue lors du chargement des plans. Veuillez réessayer.',
   'home.errorLoadPlans': 'Une erreur est survenue lors du chargement des données. Veuillez réessayer.',
   'home.retry': 'Réessayer',
+  // islamic.* (Dashboard header, Hijri date & special days)
+  'islamic.hijriDate': 'Date hégirienne',
+  'islamic.unavailable': 'Date hégirienne indisponible',
+  'islamic.disclaimerTitle': 'Méthode de calcul',
+  'islamic.disclaimerBody': 'Les dates hégiriennes sont calculées selon le calendrier Oumm al-Qoura (calendrier civil saoudien) et l’horloge de votre appareil. Elles peuvent différer d’un jour par rapport aux annonces locales d’observation du croissant lunaire. Le calendrier Oumm al-Qoura n’est pas officiel dans toutes les régions et ne coïncide pas toujours avec les annonces du Diyanet turc.',
+  'islamic.eventInfo': 'Info',
+  'islamic.event.regain': 'Nuit du Raghaib',
+  'islamic.event.regain.desc': 'La nuit du premier vendredi du mois de Rajab. Elle est appelée « Raghaib » (grâce/libéralité) en référence à l’exaucement des prières en cette nuit. Les croyants s’efforcent de la passer en prière, invocation et dhikr.',
+  'islamic.event.rajabStart': 'Début des trois mois sacrés',
+  'islamic.event.rajabStart.desc': 'Le premier jour de Rajab. Les trois mois (Rajab, Chaban, Ramadan) ont commencé ; cette période est considérée comme l’entrée dans les mois bénis.',
+  'islamic.event.miraj': 'Nuit de l’Ascension (Miraj Kandili)',
+  'islamic.event.miraj.desc': 'La 27e nuit de Rajab. Nuit où le Prophète Muhammad (paix sur lui) voyagea de la Mosquée sacrée à la Mosquée Al-Aqsa, puis s’éleva jusqu’au Sidrat al-Mountaha.',
+  'islamic.event.berat': 'Nuit du Mi-Cent de Chaban (Berat Kandili)',
+  'islamic.event.berat.desc': 'La 15e nuit de Chaban. Elle évoque la purification des péchés et la délivrance ; l’adoration vertueuse en cette nuit est recommandée.',
+  'islamic.event.ramadanStart': 'Début du Ramadan',
+  'islamic.event.ramadanStart.desc': 'Le premier jour du Ramadan, mois durant lequel le Saint Coran a commencé à être révélé et dont le jeûne équivaut à la récompense de dix autres mois.',
+  'islamic.event.aliMartyrdom': 'Martyre de Hazrat Ali',
+  'islamic.event.aliMartyrdom.desc': 'Le 21e jour du Ramadan. Hazrat Ali (que Dieu l’agrée) a été martyrisé ce jour-là ; il est commémoré par les chiites et les sunnites.',
+  'islamic.event.kadir': 'Nuit du Destin (Kadir Gecesi)',
+  'islamic.event.kadir.desc': 'La 27e nuit du Ramadan, durant laquelle le Saint Coran a commencé à être révélé. Meilleure que mille mois (sourate Al-Qadr 97:3). Bien que la nuit exacte ne soit pas connue avec certitude, sa valeur fait l’unanimité.',
+  'islamic.event.ramadanArefe': 'Veille de l’Aïd el-Fitr',
+  'islamic.event.ramadanArefe.desc': 'Le dernier jour du Ramadan. Le lendemain est le premier jour de l’Aïd el-Fitr.',
+  'islamic.event.eidFitr': 'Aïd el-Fitr (Ramazan Bayramı)',
+  'islamic.event.eidFitr.desc': 'Du 1er au 3e jour de Chawwal. Fête de trois jours après le jeûne du Ramadan ; les croyants assistent à la prière de l’Aïd et se rendent visite.',
+  'islamic.event.muharremMatemi': 'Deuils de Muharram',
+  'islamic.event.muharremMatemi.desc': 'Du 1er au 12e jour de Muharram. L’anniversaire de la tragédie de Kerbela tombe dans ces jours, en particulier le 10e jour (Achoura), jour du martyre de Hazrat Husayn (que Dieu l’agrée).',
+  'islamic.event.hijriNewYear': 'Nouvel An hégirien',
+  'islamic.event.hijriNewYear.desc': 'Le premier jour de Muharram. Il marque le début du calendrier hégirien, en mémoire de l’Hégire du Prophète Muhammad (paix sur lui) de La Mecque à Médine.',
+  'islamic.event.asure': 'Jour d’Achoura',
+  'islamic.event.asure.desc': 'Le 10e jour de Muharram. Il est rapporté que de nombreux événements importants s’y sont produits ; son jeûne est très méritoire.',
+  'islamic.event.mevlid': 'Mawlid an-Nabawi (Mevlid Kandili)',
+  'islamic.event.mevlid.desc': 'La 12e nuit de Rabi al-awwal (17e pour l’école ja’farite). Elle est célébrée comme la nuit où le Prophète Muhammad (paix sur lui) est venu au monde.',
+  'islamic.event.kurbanArefe': 'Veille de l’Aïd el-Kebir',
+  'islamic.event.kurbanArefe.desc': 'Le 9e jour de Dhu al-Hijja. Le lendemain est le premier jour de l’Aïd el-Kebir ; c’est aussi le jour des invocations d’Arafat.',
+  'islamic.event.gadirHum': 'Gadir-i Hum',
+  'islamic.event.gadirHum.desc': 'Le 18e jour de Dhu al-Hijja, anniversaire de l’événement de Gadir-i Hum ; il est considéré comme un jour important par les chiites.',
+  'islamic.event.mubehale': 'Jour de la Moubâhala',
+  'islamic.event.mubehale.desc': 'Le 24e jour de Dhu al-Hijja, anniversaire de la moubâhala (imprécation mutuelle) entre le Prophète Muhammad (paix sur lui) et les chrétiens de Najran.',
+  'islamic.event.eidAdha': 'Aïd el-Kebir (Kurban Bayramı)',
+  'islamic.event.eidAdha.desc': 'Du 10e au 13e jour de Dhu al-Hijja. Fête de quatre jours marquée par le sacrifice et la prière de l’Aïd.',
   'home.repetitionsCompleted': 'répétitions terminées',
   'counter.errorUpdate': 'Échec de la mise à jour. Votre compteur n\'a pas pu être synchronisé.',
   'prayerTimes.selectCountry': 'Sélectionner un pays',
